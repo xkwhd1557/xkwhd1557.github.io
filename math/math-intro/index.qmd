@@ -105,4 +105,4 @@ print(len(open_lockers(1000)))
 
 ### 연결되는 개념
 * $\leftarrow$ **이전 개념:** [과목 전체 목차](../index.qmd)
-* $\rightarrow$ **다음 개념:** 1 수학이라는 학문 (추후 작성 예정)
+* $\rightarrow$ **다음 개념:** [1 수학이라는 학문](01-what-is-mathematics/index.qmd)
