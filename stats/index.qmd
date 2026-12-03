@@ -58,6 +58,10 @@ sidebar: false
 ### [보험수학](actuarial-math/index.qmd)
 [![보험수학](../images/placeholder.svg)](actuarial-math/index.qmd)
 :::
+::: {.subject-card}
+### [확률 계산 툴킷](prob-toolkit/index.qmd)
+[![확률 계산 툴킷](../images/placeholder.svg)](prob-toolkit/index.qmd)
+:::
 :::
 
 ## 심화 (Advanced)

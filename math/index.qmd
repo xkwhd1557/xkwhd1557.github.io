@@ -35,6 +35,10 @@ sidebar: false
 ### [수학 학술 논문 작성법](scientific-writing/index.qmd)
 [![수학 학술 논문 작성법](../images/placeholder.svg)](scientific-writing/index.qmd)
 :::
+::: {.subject-card}
+### [수학 계산 툴킷](math-toolkit/index.qmd)
+[![수학 계산 툴킷](../images/placeholder.svg)](math-toolkit/index.qmd)
+:::
 :::
 
 ## 핵심 수학 (Core)

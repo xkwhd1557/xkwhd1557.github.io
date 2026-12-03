@@ -21,6 +21,7 @@ CATEGORIES = [
                 ("math-programming", "수학적 프로그래밍 (Python)"),
                 ("latex", "LaTeX"),
                 ("scientific-writing", "수학 학술 논문 작성법"),
+                ("math-toolkit", "수학 계산 툴킷"),
             ]),
             ("핵심 (Core)", [
                 ("complex-analysis", "복소해석학"),
@@ -68,6 +69,7 @@ CATEGORIES = [
                 ("math-stats", "수리통계학"),
                 ("stochastic-simulation", "확률적 시뮬레이션"),
                 ("actuarial-math", "보험수학"),
+                ("prob-toolkit", "확률 계산 툴킷"),
             ]),
             ("심화 (Advanced)", [
                 ("stochastic-calculus", "확률해석학"),

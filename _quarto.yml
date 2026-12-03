@@ -39,6 +39,8 @@ website:
             href: math/latex/index.qmd
           - text: "수학 학술 논문 작성법"
             href: math/scientific-writing/index.qmd
+          - text: "수학 계산 툴킷"
+            href: math/math-toolkit/index.qmd
           - text: "---"
           - text: "핵심 수학 (Core)"
           - text: "복소해석학"
@@ -115,6 +117,8 @@ website:
             href: stats/stochastic-simulation/index.qmd
           - text: "보험수학"
             href: stats/actuarial-math/index.qmd
+          - text: "확률 계산 툴킷"
+            href: stats/prob-toolkit/index.qmd
           - text: "---"
           - text: "심화 (Advanced)"
           - text: "확률해석학"
@@ -330,6 +334,14 @@ website:
       contents:
         - href: math/scientific-writing/index.qmd
           contents: "math/scientific-writing/**"
+    - id: "math-math-toolkit"
+      title: "수학 계산 툴킷"
+      style: "docked"
+      collapse-level: 4
+      search: true
+      contents:
+        - href: math/math-toolkit/index.qmd
+          contents: "math/math-toolkit/**"
     - id: "math-complex-analysis"
       title: "복소해석학"
       style: "docked"
@@ -623,6 +635,14 @@ website:
       contents:
         - href: stats/actuarial-math/index.qmd
           contents: "stats/actuarial-math/**"
+    - id: "stats-prob-toolkit"
+      title: "확률 계산 툴킷"
+      style: "docked"
+      collapse-level: 4
+      search: true
+      contents:
+        - href: stats/prob-toolkit/index.qmd
+          contents: "stats/prob-toolkit/**"
     - id: "stats-stochastic-calculus"
       title: "확률해석학"
       style: "docked"
