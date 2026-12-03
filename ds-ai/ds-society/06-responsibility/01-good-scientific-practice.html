@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-11-30">
+<meta name="description" content="위조·변조·표절과 부당한 저자 표시 같은 연구부정행위, 한국의 미성년 공저자 사건, 여러 번 검정해 유의한 것만 보고하는 분석 관행의 위험, 연구 데이터의 보관과 FAIR 원칙, 윤리 심의, 부실 학술지와 학회, 연구에서 생성형 AI를 쓰는 원칙을 다룹니다.">
+
+<title>6.1 좋은 학술 관행 – Study Archive</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../ds-ai/ds-society/06-responsibility/02-ethical-judgment.html" rel="next">
+<link href="../../../ds-ai/ds-society/06-responsibility/index.html" rel="prev">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-d741fbf684bae6235bc295f2a21d46f9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="6.1 좋은 학술 관행 – Study Archive">
+<meta property="og:description" content="위조·변조·표절과 부당한 저자 표시 같은 연구부정행위, 한국의 미성년 공저자 사건, 여러 번 검정해 유의한 것만 보고하는 분석 관행의 위험, 연구 데이터의 보관과 FAIR 원칙, 윤리 심의, 부실 학술지와 학회, 연구에서 생성형 AI를 쓰는 원칙을 다룹니다.">
+<meta property="og:site_name" content="Study Archive">
+<meta name="twitter:title" content="6.1 좋은 학술 관행 – Study Archive">
+<meta name="twitter:description" content="위조·변조·표절과 부당한 저자 표시 같은 연구부정행위, 한국의 미성년 공저자 사건, 여러 번 검정해 유의한 것만 보고하는 분석 관행의 위험, 연구 데이터의 보관과 FAIR 원칙, 윤리 심의, 부실 학술지와 학회, 연구에서 생성형 AI를 쓰는 원칙을 다룹니다.">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Study Archive</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../articles/index.html"> 
+<span class="menu-text">일반 아티클</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">수학</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-">    
+        <li>
+    <a class="dropdown-item" href="../../../math/index.html">
+ <span class="dropdown-text">📋 수학 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../math/math-intro/index.html">
+ <span class="dropdown-text">대학 수학 입문</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/analysis/index.html">
+ <span class="dropdown-text">해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/linear-algebra/index.html">
+ <span class="dropdown-text">선형대수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/discrete-math/index.html">
+ <span class="dropdown-text">이산수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/math-programming/index.html">
+ <span class="dropdown-text">수학적 프로그래밍 (Python)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/latex/index.html">
+ <span class="dropdown-text">LaTeX</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/scientific-writing/index.html">
+ <span class="dropdown-text">수학 학술 논문 작성법</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/math-toolkit/index.html">
+ <span class="dropdown-text">수학 계산 툴킷</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 수학 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../math/complex-analysis/index.html">
+ <span class="dropdown-text">복소해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/ode/index.html">
+ <span class="dropdown-text">상미분방정식</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/dynamical-systems/index.html">
+ <span class="dropdown-text">동적 시스템</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/measure-theory/index.html">
+ <span class="dropdown-text">측도론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/pde-intro/index.html">
+ <span class="dropdown-text">기초 편미분방정식</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/general-topology/index.html">
+ <span class="dropdown-text">일반위상수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/algebra/index.html">
+ <span class="dropdown-text">대수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/number-theory/index.html">
+ <span class="dropdown-text">정수론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/geometry/index.html">
+ <span class="dropdown-text">기하학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/mathematical-logic/index.html">
+ <span class="dropdown-text">수리논리학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/set-theory/index.html">
+ <span class="dropdown-text">공리적 집합론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/numerical-methods/index.html">
+ <span class="dropdown-text">수치적 방법론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/optimization/index.html">
+ <span class="dropdown-text">수학적 최적화</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../math/functional-analysis/index.html">
+ <span class="dropdown-text">함수해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/topological-vector-spaces/index.html">
+ <span class="dropdown-text">위상벡터공간론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/pde-advanced/index.html">
+ <span class="dropdown-text">편미분방정식</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/manifold-analysis/index.html">
+ <span class="dropdown-text">다양체 해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/rkhs/index.html">
+ <span class="dropdown-text">RKHS 이론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/differential-geometry/index.html">
+ <span class="dropdown-text">미분기하학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/numerical-ode/index.html">
+ <span class="dropdown-text">수치적 상미분방정식</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/scientific-computing/index.html">
+ <span class="dropdown-text">과학계산</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/inverse-problems/index.html">
+ <span class="dropdown-text">역문제</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--1" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">확률과 통계</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--1">    
+        <li>
+    <a class="dropdown-item" href="../../../stats/index.html">
+ <span class="dropdown-text">📋 확률과 통계 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../stats/prob-theory/index.html">
+ <span class="dropdown-text">기초 확률론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/basic-stats/index.html">
+ <span class="dropdown-text">기초 통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/linear-models/index.html">
+ <span class="dropdown-text">기초 선형 모델</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stat-programming/index.html">
+ <span class="dropdown-text">통계적 프로그래밍</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../stats/measure-prob/index.html">
+ <span class="dropdown-text">측도론적 확률론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stochastic-convergence/index.html">
+ <span class="dropdown-text">확률적 수렴과 오차 분석</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stochastic-processes/index.html">
+ <span class="dropdown-text">확률과정론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/math-stats/index.html">
+ <span class="dropdown-text">수리통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stochastic-simulation/index.html">
+ <span class="dropdown-text">확률적 시뮬레이션</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/actuarial-math/index.html">
+ <span class="dropdown-text">보험수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/prob-toolkit/index.html">
+ <span class="dropdown-text">확률 계산 툴킷</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../stats/stochastic-calculus/index.html">
+ <span class="dropdown-text">확률해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/markov-processes/index.html">
+ <span class="dropdown-text">마르코프 프로세스</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/diffusion-models/index.html">
+ <span class="dropdown-text">디퓨전 모델</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/gaussian-processes/index.html">
+ <span class="dropdown-text">가우시안 프로세스</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/non-euclidean-stats/index.html">
+ <span class="dropdown-text">비유클리드 통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stats-for-stoch-proc/index.html">
+ <span class="dropdown-text">확률과정의 통계추론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/nonparametric-stats/index.html">
+ <span class="dropdown-text">비모수 통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/topological-data-analysis/index.html">
+ <span class="dropdown-text">위상수학적 데이터 분석</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/statistical-learning-theory/index.html">
+ <span class="dropdown-text">통계적 학습 이론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/statistical-inverse-problems/index.html">
+ <span class="dropdown-text">통계적 역문제</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/statistical-modelling/index.html">
+ <span class="dropdown-text">통계적 모델링</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/asymptotic-statistics/index.html">
+ <span class="dropdown-text">점근 통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/time-series-foundations/index.html">
+ <span class="dropdown-text">시계열 분석의 통계적 기초</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--2" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">컴퓨터 공학</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--2">    
+        <li>
+    <a class="dropdown-item" href="../../../cs/index.html">
+ <span class="dropdown-text">📋 컴퓨터 공학 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../cs/cs-intro/index.html">
+ <span class="dropdown-text">컴퓨터 과학 원론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../cs/c-programming/index.html">
+ <span class="dropdown-text">C언어</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../cs/algorithms-data-structures/index.html">
+ <span class="dropdown-text">알고리즘과 자료구조</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../cs/theoretical-cs/index.html">
+ <span class="dropdown-text">이론 컴퓨터과학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../cs/database-systems/index.html">
+ <span class="dropdown-text">데이터베이스 시스템</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../cs/formal-systems/index.html">
+ <span class="dropdown-text">형식 시스템</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../cs/advanced/index.html">
+ <span class="dropdown-text">심화 과정 (준비 중)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-ai" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">데이터 사이언스·AI</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-ai">    
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/index.html">
+ <span class="dropdown-text">📋 데이터 사이언스·AI 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/ds-intro/index.html">
+ <span class="dropdown-text">데이터 사이언스 개론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/ds-society/index.html">
+ <span class="dropdown-text">데이터 사이언스와 사회</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/ai-math-intro/index.html">
+ <span class="dropdown-text">고등학교 인공지능 수학</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/numerical-optimization/index.html">
+ <span class="dropdown-text">수치적 방법론과 최적화</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/machine-learning/index.html">
+ <span class="dropdown-text">머신러닝</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/deep-learning-cv/index.html">
+ <span class="dropdown-text">딥러닝과 컴퓨터 비전</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/ai-intro/index.html">
+ <span class="dropdown-text">인공지능 원론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/data-analysis-inference/index.html">
+ <span class="dropdown-text">수리적 데이터 분석과 통계적 추론</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/statistical-foundations/index.html">
+ <span class="dropdown-text">데이터 사이언스의 통계적 기초</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/mathematical-foundations/index.html">
+ <span class="dropdown-text">머신러닝의 수리적 기초</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/advanced-linear-algebra/index.html">
+ <span class="dropdown-text">데이터 사이언스를 위한 선형대수학</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--3" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">경영/경제</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--3">    
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/index.html">
+ <span class="dropdown-text">📋 경영/경제 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/biz-intro/index.html">
+ <span class="dropdown-text">경영학 원론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/econ-intro/index.html">
+ <span class="dropdown-text">경제학 원론</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/accounting/index.html">
+ <span class="dropdown-text">회계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/production-logistics/index.html">
+ <span class="dropdown-text">생산물류관리</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/decision-theory/index.html">
+ <span class="dropdown-text">의사결정론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/microeconomics/index.html">
+ <span class="dropdown-text">미시경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/macroeconomics/index.html">
+ <span class="dropdown-text">거시경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/finance-investment/index.html">
+ <span class="dropdown-text">재무와 투자론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/monetary-economics/index.html">
+ <span class="dropdown-text">화폐금융론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/labor-economics/index.html">
+ <span class="dropdown-text">노동경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/game-theory/index.html">
+ <span class="dropdown-text">게임이론 개론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/supply-chain/index.html">
+ <span class="dropdown-text">공급망 관리 (SCM)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/market-research/index.html">
+ <span class="dropdown-text">시장조사론의 기초</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/time-series/index.html">
+ <span class="dropdown-text">시계열 분석</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/econometrics/index.html">
+ <span class="dropdown-text">계량경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/insurance-economics/index.html">
+ <span class="dropdown-text">보험경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/quantitative-risk/index.html">
+ <span class="dropdown-text">계량 리스크 관리</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/corporate-finance/index.html">
+ <span class="dropdown-text">기업재무론</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--4" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">의학통계·바이오메트리</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--4">    
+        <li>
+    <a class="dropdown-item" href="../../../biostat/index.html">
+ <span class="dropdown-text">📋 의학통계·바이오메트리 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biostat/biostat-intro/index.html">
+ <span class="dropdown-text">의학통계학 개론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biostat/epidemiology/index.html">
+ <span class="dropdown-text">역학 연구방법론</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biostat/clinical-trials/index.html">
+ <span class="dropdown-text">임상시험 통계방법론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biostat/survival-analysis/index.html">
+ <span class="dropdown-text">생존분석</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biostat/bioinformatics/index.html">
+ <span class="dropdown-text">생물정보통계학</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biostat/causal-inference/index.html">
+ <span class="dropdown-text">인과추론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biostat/longitudinal-data/index.html">
+ <span class="dropdown-text">종단적 데이터 분석</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-language" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">🌐 Language</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-language">    
+        <li>
+    <a class="dropdown-item" href="../../../index.html">
+ <span class="dropdown-text">한국어 (KO)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../lang/en-coming-soon.html">
+ <span class="dropdown-text">English (EN)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../lang/de-coming-soon.html">
+ <span class="dropdown-text">Deutsch (DE)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/xkwhd1557/xkwhd1557.github.io"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../ds-ai/ds-society/index.html">데이터 사이언스와 사회(Data Science and Society)</a></li><li class="breadcrumb-item"><a href="../../../ds-ai/ds-society/06-responsibility/index.html">6 데이터 사이언티스트의 책임</a></li><li class="breadcrumb-item"><a href="../../../ds-ai/ds-society/06-responsibility/01-good-scientific-practice.html">6.1 좋은 학술 관행</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../ds-ai/ds-society/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">데이터 사이언스와 사회(Data Science and Society)</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="true" aria-label="Toggle section: 데이터 사이언스와 사회(Data Science and Society)">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../ds-ai/ds-society/01-ethics-foundations/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">1 데이터 사이언스의 윤리</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: 1 데이터 사이언스의 윤리">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-society/01-ethics-foundations/01-morality-and-ethics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.1 도덕과 윤리</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-society/01-ethics-foundations/02-ethical-theories.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.2 규칙이냐 결과냐: 윤리 이론들</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-society/01-ethics-foundations/03-computer-and-professional-ethics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.3 컴퓨터 윤리와 직업 윤리</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../ds-ai/ds-society/02-privacy-security/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">2 프라이버시와 정보보호의 기초</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: 2 프라이버시와 정보보호의 기초">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-society/02-privacy-security/01-privacy-and-self-determination.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.1 프라이버시와 정보 자기결정권</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-society/02-privacy-security/02-security-goals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.2 정보 보안의 보호 목표</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../ds-ai/ds-society/03-gdpr/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">3 GDPR과 데이터 보호 실무</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: 3 GDPR과 데이터 보호 실무">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-society/03-gdpr/01-personal-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.1 개인정보란 무엇인가</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-society/03-gdpr/02-principles-and-legal-bases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.2 처리 원칙과 적법 근거</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-society/03-gdpr/03-data-subject-rights.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.3 정보주체의 권리</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-society/03-gdpr/04-dpia-and-dpo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.4 영향평가와 정보보호책임자</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../ds-ai/ds-society/04-regulation/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">4 AI·플랫폼·저작권 규제</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: 4 AI·플랫폼·저작권 규제">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-society/04-regulation/01-ai-act.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.1 EU AI 법과 한국 AI 기본법</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-society/04-regulation/02-dsa-dma.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.2 플랫폼 규제: DSA와 DMA</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-society/04-regulation/03-data-code-law.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.3 데이터와 코드의 법</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../ds-ai/ds-society/05-data-and-society/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">5 데이터와 사회</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: 5 데이터와 사회">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-society/05-data-and-society/01-social-history.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.1 데이터 사이언스의 사회사</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-society/05-data-and-society/02-surveillance-and-recommendation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.2 감시, 익명성, 추천 알고리즘</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-society/05-data-and-society/03-it-and-environment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.3 정보기술과 환경</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../ds-ai/ds-society/06-responsibility/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">6 데이터 사이언티스트의 책임</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: 6 데이터 사이언티스트의 책임">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-society/06-responsibility/01-good-scientific-practice.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">6.1 좋은 학술 관행</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-society/06-responsibility/02-ethical-judgment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.2 윤리적 판단 연습</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#들어가며" id="toc-들어가며" class="nav-link active" data-scroll-target="#들어가며">들어가며</a></li>
+  <li><a href="#연구부정행위" id="toc-연구부정행위" class="nav-link" data-scroll-target="#연구부정행위">연구부정행위</a></li>
+  <li><a href="#저자-자격" id="toc-저자-자격" class="nav-link" data-scroll-target="#저자-자격">저자 자격</a>
+  <ul class="collapse">
+  <li><a href="#누가-저자가-될-수-있는가" id="toc-누가-저자가-될-수-있는가" class="nav-link" data-scroll-target="#누가-저자가-될-수-있는가">누가 저자가 될 수 있는가</a></li>
+  <li><a href="#한국의-미성년-공저자-사건" id="toc-한국의-미성년-공저자-사건" class="nav-link" data-scroll-target="#한국의-미성년-공저자-사건">한국의 미성년 공저자 사건</a></li>
+  </ul></li>
+  <li><a href="#통계적-결과를-왜곡하는-관행" id="toc-통계적-결과를-왜곡하는-관행" class="nav-link" data-scroll-target="#통계적-결과를-왜곡하는-관행">통계적 결과를 왜곡하는 관행</a></li>
+  <li><a href="#연구-데이터-관리" id="toc-연구-데이터-관리" class="nav-link" data-scroll-target="#연구-데이터-관리">연구 데이터 관리</a>
+  <ul class="collapse">
+  <li><a href="#기록하고-보관하고-공유하기" id="toc-기록하고-보관하고-공유하기" class="nav-link" data-scroll-target="#기록하고-보관하고-공유하기">기록하고, 보관하고, 공유하기</a></li>
+  <li><a href="#사람을-대상으로-하는-연구" id="toc-사람을-대상으로-하는-연구" class="nav-link" data-scroll-target="#사람을-대상으로-하는-연구">사람을 대상으로 하는 연구</a></li>
+  </ul></li>
+  <li><a href="#부실-학술지와-부실-학회" id="toc-부실-학술지와-부실-학회" class="nav-link" data-scroll-target="#부실-학술지와-부실-학회">부실 학술지와 부실 학회</a></li>
+  <li><a href="#연구에서-생성형-ai-쓰기" id="toc-연구에서-생성형-ai-쓰기" class="nav-link" data-scroll-target="#연구에서-생성형-ai-쓰기">연구에서 생성형 AI 쓰기</a></li>
+  <li><a href="#정리" id="toc-정리" class="nav-link" data-scroll-target="#정리">정리</a>
+  <ul class="collapse">
+  <li><a href="#연결되는-개념" id="toc-연결되는-개념" class="nav-link" data-scroll-target="#연결되는-개념">연결되는 개념</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../ds-ai/ds-society/index.html">데이터 사이언스와 사회(Data Science and Society)</a></li><li class="breadcrumb-item"><a href="../../../ds-ai/ds-society/06-responsibility/index.html">6 데이터 사이언티스트의 책임</a></li><li class="breadcrumb-item"><a href="../../../ds-ai/ds-society/06-responsibility/01-good-scientific-practice.html">6.1 좋은 학술 관행</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">6.1 좋은 학술 관행</h1>
+<p class="subtitle lead">6장 데이터 사이언티스트의 책임 · 믿을 수 있는 결과를 만드는 일</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">데이터 사이언스·AI</div>
+    <div class="quarto-category">데이터 사이언스와 사회</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    위조·변조·표절과 부당한 저자 표시 같은 연구부정행위, 한국의 미성년 공저자 사건, 여러 번 검정해 유의한 것만 보고하는 분석 관행의 위험, 연구 데이터의 보관과 FAIR 원칙, 윤리 심의, 부실 학술지와 학회, 연구에서 생성형 AI를 쓰는 원칙을 다룹니다.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">November 30, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="들어가며" class="level2">
+<h2 class="anchored" data-anchor-id="들어가며">들어가며</h2>
+<p>과학은 스스로를 바로잡는 체계라고 합니다. 잘못된 결과는 다른 연구자들의 검증과 재현을 거치며 결국 드러난다는 뜻입니다. 그런데 이 체계는 한 가지 전제 위에서만 작동합니다. 연구자들이 <strong>정직하게</strong> 보고한다는 전제입니다. 모든 결과를 처음부터 다시 검증할 수는 없으므로, 과학자들은 서로의 보고를 기본적으로 믿고 그 위에 다음 연구를 쌓습니다. <a href="../../../ds-ai/ds-society/06-responsibility/index.html">소개 글</a>에서 본 사건이 그토록 큰 피해를 남긴 것은, 조작된 결과 위에 다른 연구자들의 시간과 연구비, 그리고 환자들의 희망이 쌓였기 때문입니다.</p>
+<p>이 글에서는 이 신뢰를 지키기 위한 <strong>좋은 학술 관행</strong>(good scientific practice)을 정리합니다. 독일연구재단(DFG)은 2019년 좋은 학술 관행을 위한 19개의 지침을 담은 강령을 발표했고, 독일의 대학과 연구기관은 DFG의 연구비를 받으려면 이 강령을 내부 규정으로 받아들여야 합니다.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> 한국에도 교육부의 「연구윤리 확보를 위한 지침」이 있습니다.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> 두 체계의 내용은 대부분 겹칩니다. 이 글에서는 두 체계를 함께 참고하되, 데이터 사이언티스트에게 특히 중요한 부분에 초점을 맞추겠습니다.</p>
+</section>
+<section id="연구부정행위" class="level2">
+<h2 class="anchored" data-anchor-id="연구부정행위">연구부정행위</h2>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>정의 6.1.1 (연구부정행위)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>연구의 제안, 수행, 결과 보고 과정에서 이루어지는 다음과 같은 행위를 <strong>연구부정행위</strong>(research misconduct)라고 합니다.</p>
+<ol type="1">
+<li><strong>위조</strong>(fabrication): 존재하지 않는 데이터나 연구 결과를 만들어 내는 것</li>
+<li><strong>변조</strong>(falsification): 연구 재료, 장비, 과정을 조작하거나 데이터를 임의로 바꾸거나 삭제해 결과를 왜곡하는 것</li>
+<li><strong>표절</strong>(plagiarism): 다른 사람의 아이디어, 연구 내용, 결과를 적절한 출처 표시 없이 자신의 것처럼 쓰는 것</li>
+<li><strong>부당한 저자 표시</strong>: 연구에 기여한 사람을 저자에서 빼거나, 기여하지 않은 사람을 저자로 올리는 것</li>
+<li><strong>부당한 중복게재</strong>: 자신의 이전 연구 결과를 출처 표시 없이 새로운 것처럼 다시 발표하는 것</li>
+</ol>
+</div>
+</div>
+<p>1~3번은 국제적으로 흔히 <strong>FFP</strong>라고 줄여 부르는 핵심 연구부정행위이고, 4~5번은 한국 연구윤리 지침이 명시적으로 함께 규정하는 행위입니다. 한국 지침은 여기에 더해 연구부정행위에 대한 조사를 방해하는 행위도 연구부정행위로 봅니다.</p>
+<p>데이터 사이언티스트에게 가장 가까운 것은 2번 <strong>변조</strong>입니다. 위조처럼 없는 데이터를 꾸며 내는 일은 드물지만, 변조의 경계는 생각보다 흐릿합니다. 이상치를 제거하는 것은 정당한 전처리일까요, 결과에 불리한 데이터를 지우는 변조일까요? 답은 <strong>이유와 기록</strong>에 달려 있습니다. 미리 정한 기준에 따라 이상치를 제거하고, 그 기준과 제거된 데이터를 보고하면 정당한 분석입니다. 결과를 본 뒤 원하는 결론에 방해가 되는 관측값만 골라 지우고 그 사실을 숨기면 변조입니다.</p>
+</section>
+<section id="저자-자격" class="level2">
+<h2 class="anchored" data-anchor-id="저자-자격">저자 자격</h2>
+<section id="누가-저자가-될-수-있는가" class="level3">
+<h3 class="anchored" data-anchor-id="누가-저자가-될-수-있는가">누가 저자가 될 수 있는가</h3>
+<p>DFG 강령은 연구 출판물의 내용에 <strong>진정하고 확인 가능한 기여</strong>를 한 사람만 저자가 될 수 있다고 정합니다. 연구의 구상과 설계, 데이터의 수집과 분석, 결과의 해석, 원고 작성 등에 실질적으로 기여해야 합니다. 그리고 저자로 이름을 올린 사람은 모두 최종 원고에 동의해야 하며, 출판물의 내용에 대해 함께 책임을 집니다.</p>
+<p>반대로 연구비를 따 온 것, 연구실의 책임자라는 것, 장비를 빌려준 것만으로는 저자가 될 수 없습니다. 이렇게 실질적인 기여 없이 이름을 올리는 것을 <strong>명예 저자</strong>(honorary authorship)라고 하며, 부당한 저자 표시에 해당합니다. 기여는 했지만 저자의 조건에는 못 미치는 사람은 감사의 글에 밝히면 됩니다.</p>
+<p>데이터 사이언티스트는 이 문제에 자주 부딪힙니다. 다른 분야의 연구자와 공동 연구를 할 때 분석을 모두 맡았는데도 감사의 글에만 이름이 오르는 경우도 있고, 반대로 데이터를 조금 정리해 준 것만으로 저자에 올려 주겠다는 제안을 받기도 합니다. 저자 순서와 기여 범위는 연구를 <strong>시작할 때</strong> 미리 이야기해 두는 것이 가장 좋습니다.</p>
+</section>
+<section id="한국의-미성년-공저자-사건" class="level3">
+<h3 class="anchored" data-anchor-id="한국의-미성년-공저자-사건">한국의 미성년 공저자 사건</h3>
+<p>부당한 저자 표시가 한국 사회에서 크게 문제 된 것은 입시와 연결되면서였습니다. 한때 대학 입시에서 고등학생의 논문 실적이 평가 요소로 쓰이자, 일부 교수들이 연구에 기여하지 않은 자신의 미성년 자녀를 논문 공저자로 올린 사례들이 드러났습니다.</p>
+<p>교육부는 2019년 5월, 2007년 이후 전국 50개 대학의 교수 87명이 139편의 논문에 자녀를 공저자로 올렸다는 조사 결과를 발표했습니다.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> 같은 해 10월 특별감사 결과에서는 확인된 미성년 공저자 논문이 자녀 외의 경우까지 포함해 모두 794편으로 늘어났고, 그 가운데 6개 대학 교수 10명의 논문 12편이 연구부정행위로 판정되었습니다.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> 부당하게 저자로 올라간 논문을 대학 편입학에 활용한 사실이 확인되어 입학 취소가 통보된 경우도 있었습니다. 이 무렵 연구윤리 지침이 보완되어 미성년 저자는 논문에 소속과 학년을 밝히도록 했고, 이후에도 교수가 미성년 자녀와 함께 연구할 때 미리 알리도록 하는 등 제도가 강화되었습니다.</p>
+<p>이 사건은 부당한 저자 표시가 단지 학계 내부의 문제가 아니라는 것을 보여 줍니다. 논문의 저자 목록은 채용, 승진, 입시, 연구비 배분의 근거로 쓰입니다. 그 목록이 거짓이면, 그것을 믿고 내려진 모든 결정이 왜곡됩니다.</p>
+</section>
+</section>
+<section id="통계적-결과를-왜곡하는-관행" class="level2">
+<h2 class="anchored" data-anchor-id="통계적-결과를-왜곡하는-관행">통계적 결과를 왜곡하는 관행</h2>
+<p>연구부정행위만큼 노골적이지는 않지만, 데이터 사이언스에서 훨씬 흔하게 일어나는 문제가 있습니다. 분석 과정에서의 <strong>선택</strong>이 결과를 왜곡하는 경우입니다.</p>
+<p>데이터를 분석하는 사람에게는 수많은 선택지가 있습니다. 어떤 결과 변수를 볼지, 어떤 공변량을 통제할지, 이상치를 어떻게 처리할지, 어떤 하위 집단을 따로 볼지. 이 선택들을 결과를 보면서 하나씩 바꾸어 보다가 유의한 결과가 나오는 조합을 골라 보고하면, 실제로는 아무 효과가 없어도 ‘유의한’ 결과를 얻기가 매우 쉬워집니다. 이것을 흔히 <strong>p-해킹</strong>(p-hacking)이라고 부르고, 통계학자 앤드루 젤먼은 분석자가 의도하지 않았더라도 데이터를 보고 분석 경로를 고르는 상황 자체를 <strong>갈림길의 정원</strong>(garden of forking paths)이라는 비유로 설명했습니다.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<p>얼마나 쉬운지 시뮬레이션으로 확인해 보겠습니다. 가상의 연구 2,000개가 있고, 각 연구는 처치군과 대조군 50명씩을 비교합니다. 연구마다 결과 변수를 20개씩 측정하는데, <strong>모든 결과 변수에서 처치 효과는 실제로 0</strong>입니다. 이때 미리 정한 결과 변수 하나만 검정하는 경우와, 20개를 모두 검정해 그 가운데 하나라도 유의하면 그것을 보고하는 경우를 비교합니다.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">1557</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>n_studies <span class="op">=</span> <span class="dv">2000</span>   <span class="co"># 가상의 연구 2,000개</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>n_per_group <span class="op">=</span> <span class="dv">50</span>   <span class="co"># 각 연구의 처치군·대조군 크기</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>n_outcomes <span class="op">=</span> <span class="dv">20</span>    <span class="co"># 연구마다 살펴보는 결과 변수의 수</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 모든 결과 변수에서 처치 효과는 실제로 0이다</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>hits_first, hits_any <span class="op">=</span> <span class="dv">0</span>, <span class="dv">0</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(n_studies):</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    treat <span class="op">=</span> rng.normal(size<span class="op">=</span>(n_per_group, n_outcomes))</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    ctrl <span class="op">=</span> rng.normal(size<span class="op">=</span>(n_per_group, n_outcomes))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> stats.ttest_ind(treat, ctrl).pvalue          <span class="co"># 결과 변수마다 p값 20개</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    hits_first <span class="op">+=</span> p[<span class="dv">0</span>] <span class="op">&lt;</span> <span class="fl">0.05</span>                        <span class="co"># 미리 정한 하나만 검정</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    hits_any <span class="op">+=</span> (p <span class="op">&lt;</span> <span class="fl">0.05</span>).<span class="bu">any</span>()                     <span class="co"># 20개 중 하나라도 유의하면 보고</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"미리 정한 결과 변수 하나만 검정: </span><span class="sc">{</span>hits_first <span class="op">/</span> n_studies<span class="sc">:.1%}</span><span class="ss">"</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"20개 중 유의한 것을 골라 보고:   </span><span class="sc">{</span>hits_any <span class="op">/</span> n_studies<span class="sc">:.1%}</span><span class="ss">"</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"이론값 1 - 0.95^20:              </span><span class="sc">{</span><span class="dv">1</span> <span class="op">-</span> <span class="fl">0.95</span><span class="op">**</span><span class="dv">20</span><span class="sc">:.1%}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>미리 정한 결과 변수 하나만 검정: 4.4%
+20개 중 유의한 것을 골라 보고:   64.6%
+이론값 1 - 0.95^20:              64.2%</code></pre>
+<p>미리 정한 결과 변수 하나만 검정하면, 효과가 없는데도 유의하게 나오는 비율은 4.4%로 유의수준 5%와 거의 같습니다. 검정이 약속한 대로 작동하는 것입니다. 하지만 20개 가운데 유의한 것을 골라 보고하면, 그 비율은 64.6%로 치솟습니다. 결과 변수들이 서로 독립이라면 이론적으로 <span class="math inline">\(1 - 0.95^{20} \approx 64.2\%\)</span>가 되어 시뮬레이션과 잘 맞습니다. 효과가 전혀 없는 처치로도, 연구 세 개 가운데 두 개는 ’유의한 발견’을 보고할 수 있는 셈입니다.</p>
+<p>이것이 단지 이론적인 걱정이 아니라는 것은 <strong>재현성 위기</strong>(replication crisis)가 보여 주었습니다. 2015년 대규모 공동 연구진이 주요 심리학 학술지에 실린 연구 100편을 다시 수행했을 때, 원래 연구에서는 대부분 유의했던 결과가 재현 연구에서는 약 3분의 1 남짓만 유의하게 나왔습니다.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<p>이 문제에 대한 처방은 이미 <a href="../../../ds-ai/ds-intro/index.html">데이터 사이언스 개론</a>과 통계학 수업에서 배우는 것들입니다.</p>
+<ul>
+<li><strong>사전 등록</strong>(preregistration): 데이터를 보기 전에 가설, 주 결과 변수, 분석 방법을 미리 공개적으로 등록합니다.</li>
+<li><strong>다중 비교 보정</strong>: 여러 검정을 할 때는 본페로니 보정이나 거짓 발견률(FDR) 제어 같은 방법으로 유의수준을 조정합니다.</li>
+<li><strong>모든 분석의 보고</strong>: 유의하지 않았던 분석까지 포함해, 시도한 분석을 투명하게 보고합니다.</li>
+<li><strong>탐색과 확증의 구분</strong>: 데이터를 보며 찾아낸 패턴은 ’탐색적 발견’으로 보고하고, 새 데이터로 확인하기 전까지는 확정된 결론으로 다루지 않습니다.</li>
+</ul>
+<p>머신러닝에서도 같은 문제가 다른 모습으로 나타납니다. 시험 데이터의 성능을 보면서 모델과 하이퍼파라미터를 계속 바꾸면, 시험 데이터에 과적합되어 실제 성능을 과대평가하게 됩니다. 시험 데이터는 마지막에 <strong>한 번만</strong> 보아야 한다는 원칙은 사전 등록과 같은 생각입니다.</p>
+</section>
+<section id="연구-데이터-관리" class="level2">
+<h2 class="anchored" data-anchor-id="연구-데이터-관리">연구 데이터 관리</h2>
+<section id="기록하고-보관하고-공유하기" class="level3">
+<h3 class="anchored" data-anchor-id="기록하고-보관하고-공유하기">기록하고, 보관하고, 공유하기</h3>
+<p>좋은 학술 관행에서 데이터 사이언티스트와 가장 직접적으로 닿아 있는 것은 연구 데이터의 관리입니다. DFG 강령은 연구의 모든 단계를 다른 사람이 이해하고 검증할 수 있도록 <strong>기록</strong>하고, 연구 결과의 바탕이 된 원자료와 연구 데이터를 원칙적으로 <strong>10년</strong> 동안 보관하도록 정합니다. 연구 결과가 의심받을 때, 그것을 확인할 수 있는 유일한 길은 원래의 데이터와 분석 과정입니다.</p>
+<p>데이터 사이언스에서 ’기록’은 구체적으로 다음과 같은 것들입니다. 원자료를 직접 고치지 않고 보존하기, 전처리부터 결과까지 모든 단계를 <strong>코드</strong>로 남기기, 코드의 변경 이력을 버전 관리 시스템으로 관리하기, 난수를 쓰는 분석이라면 <strong>시드</strong>를 고정하고 기록하기, 사용한 라이브러리의 버전을 기록하기. 이 블로그의 모든 시뮬레이션이 시드를 밝히고 실제 출력을 그대로 보여 주는 것도 같은 이유입니다.</p>
+<p>데이터를 공유할 때 널리 쓰이는 기준이 <strong>FAIR 원칙</strong>입니다.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>원칙 6.1.2 (FAIR 원칙)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>연구 데이터는 다음 네 가지를 갖추도록 관리해야 합니다.</p>
+<ol type="1">
+<li><strong>찾을 수 있어야 합니다</strong>(Findable): 고유하고 영구적인 식별자와 풍부한 메타데이터가 있어 검색할 수 있어야 합니다.</li>
+<li><strong>접근할 수 있어야 합니다</strong>(Accessible): 표준화된 방법으로 데이터나 적어도 메타데이터에 접근할 수 있어야 합니다.</li>
+<li><strong>상호운용할 수 있어야 합니다</strong>(Interoperable): 널리 쓰이는 형식과 어휘를 써서 다른 데이터와 결합할 수 있어야 합니다.</li>
+<li><strong>재사용할 수 있어야 합니다</strong>(Reusable): 이용 조건(라이선스)과 출처, 생성 과정이 명확해 다른 사람이 다시 쓸 수 있어야 합니다.</li>
+</ol>
+</div>
+</div>
+<p>FAIR는 “모든 데이터를 공개하라”는 뜻이 아닙니다. 개인정보가 담긴 데이터는 공개할 수 없지만, 그런 데이터도 메타데이터를 공개하고 접근 조건을 명확히 하면 FAIR할 수 있습니다. 여기서 <a href="../../../ds-ai/ds-society/03-gdpr/index.html">3장</a>의 개인정보 보호 규칙이 다시 등장합니다.</p>
+</section>
+<section id="사람을-대상으로-하는-연구" class="level3">
+<h3 class="anchored" data-anchor-id="사람을-대상으로-하는-연구">사람을 대상으로 하는 연구</h3>
+<p>사람에게서 데이터를 모으는 연구에는 추가적인 책임이 따릅니다. 한국에서는 생명윤리 및 안전에 관한 법률에 따라 사람을 대상으로 하는 연구는 원칙적으로 연구를 시작하기 전에 소속 기관의 <strong>기관생명윤리위원회</strong>(IRB) 심의를 받아야 합니다. 설문조사처럼 연구 대상자에게 위험이 적은 연구는 심의를 면제받을 수 있지만, 면제 여부도 연구자가 스스로 판단하지 않고 위원회의 확인을 받는 것이 일반적입니다. 독일에서는 의학 연구에 대해 윤리위원회의 심의가 법으로 정해져 있고, 다른 분야에서도 많은 대학이 자체 윤리위원회를 두고 있습니다.</p>
+<p>개인정보 보호법은 연구를 위해 특별한 길을 열어 두었습니다. <a href="../../../ds-ai/ds-society/03-gdpr/02-principles-and-legal-bases.html">3.2</a>에서 본 것처럼 GDPR은 과학적 연구 목적의 추가 처리를 적절한 보호 조치 아래에서 원래 목적과 양립하는 것으로 보고(제89조), 한국 개인정보 보호법도 과학적 연구를 위해서는 <strong>가명정보</strong>를 정보주체의 동의 없이 처리할 수 있도록 합니다(제28조의2). 이 특례는 연구를 쉽게 해 주지만, 그만큼 연구자가 보호 조치를 제대로 지킬 책임도 커집니다.</p>
+</section>
+</section>
+<section id="부실-학술지와-부실-학회" class="level2">
+<h2 class="anchored" data-anchor-id="부실-학술지와-부실-학회">부실 학술지와 부실 학회</h2>
+<p>연구 결과를 어디에 발표하느냐도 좋은 학술 관행의 일부입니다. 제대로 된 동료 심사 없이 게재료만 받으면 논문을 실어 주는 학술지, 형식적인 발표 기회를 주고 등록비를 받는 학회를 <strong>부실 학술지</strong>, <strong>부실 학회</strong>라고 합니다. 흔히 약탈적(predatory) 학술지나 학회라고도 부릅니다.</p>
+<p>한국에서는 2018년 언론 보도로 대표적인 부실 학회 운영 단체에 국내 연구자들이 대거 참가해 왔다는 사실이 알려지면서 큰 문제가 되었습니다. 교육부의 조사 결과, 2014년 7월 이후 전국 90개 대학의 교원 574명이 이런 부실 학회에 모두 808차례 참석한 것으로 드러났고, 국가 연구비로 출장비를 쓴 경우에는 회수 조치가 이루어졌습니다.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<p>부실 학술지와 학회는 연구자 개인의 평판을 해칠 뿐 아니라, 검증되지 않은 결과를 ’논문’의 외양으로 퍼뜨려 과학 전체의 신뢰를 떨어뜨립니다. 처음 보는 학술지에서 투고 요청 메일이 오거나, 놀랍도록 빠른 심사와 게재를 약속한다면 의심해 보아야 합니다. 학술지가 주요 색인에 등재되어 있는지, 편집위원이 실제 그 분야의 연구자인지, 동료 심사 과정이 투명한지를 확인하는 것이 좋습니다.</p>
+</section>
+<section id="연구에서-생성형-ai-쓰기" class="level2">
+<h2 class="anchored" data-anchor-id="연구에서-생성형-ai-쓰기">연구에서 생성형 AI 쓰기</h2>
+<p>마지막으로 새로운 질문이 있습니다. 논문을 쓰거나 코드를 짤 때, 데이터를 분석할 때 생성형 AI를 써도 될까요?</p>
+<p>DFG는 2023년 이에 관한 입장을 발표했습니다.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> 핵심은 세 가지입니다. 첫째, 생성형 AI를 쓰는 것 자체를 금지하지는 않습니다. 둘째, 연구 결과를 만드는 데 생성형 AI를 썼다면, 어떤 도구를 어떤 목적으로 썼는지 <strong>밝혀야</strong> 합니다. 셋째, 생성형 AI는 <strong>저자가 될 수 없습니다</strong>. 저자는 출판물의 내용에 책임을 지는 사람인데, AI는 책임을 질 수 없기 때문입니다. 또한 연구비 신청서를 심사할 때는 기밀 유지를 위해 생성형 AI를 써서는 안 된다고 밝혔습니다. 대부분의 주요 학술지와 출판 윤리 단체도 비슷한 원칙을 따릅니다.</p>
+<p>이 원칙들은 앞에서 본 좋은 학술 관행에서 자연스럽게 따라 나옵니다. AI가 만든 문장을 출처 없이 자기 것처럼 쓰는 것은 표절과 같은 구조의 문제이고, AI가 지어낸 참고문헌이나 수치를 확인하지 않고 쓰는 것은 위조가 될 수 있습니다. 결과에 대한 책임은 어떤 도구를 썼든 <strong>연구자에게</strong> 있습니다.</p>
+</section>
+<section id="정리" class="level2">
+<h2 class="anchored" data-anchor-id="정리">정리</h2>
+<p>이 글에서 살펴본 내용은 다음과 같습니다.</p>
+<ul>
+<li>과학의 자기 교정은 연구자들의 <strong>정직한 보고</strong>라는 신뢰 위에서만 작동합니다.</li>
+<li><strong>연구부정행위</strong>에는 위조, 변조, 표절, 부당한 저자 표시, 부당한 중복게재가 있습니다. 데이터 처리에서 정당한 전처리와 변조를 가르는 것은 <strong>이유와 기록</strong>입니다.</li>
+<li>저자는 <strong>실질적인 기여</strong>를 한 사람이어야 합니다. 한국의 미성년 공저자 사건은 부당한 저자 표시가 입시와 채용 같은 사회적 결정까지 왜곡함을 보여 줍니다.</li>
+<li>결과를 보며 분석 경로를 고르면 효과가 없어도 ‘유의한’ 결과를 얻기 쉽습니다. 20개 결과 변수 가운데 유의한 것을 골라 보고하면 거짓 발견률이 약 <strong>64%</strong>에 이릅니다. 사전 등록, 다중 비교 보정, 투명한 보고가 처방입니다.</li>
+<li>연구 데이터와 코드는 다른 사람이 검증할 수 있도록 <strong>기록하고 보관</strong>해야 하며, 공유할 때는 <strong>FAIR 원칙</strong>을 따릅니다.</li>
+<li>부실 학술지와 학회를 피하고, 생성형 AI를 썼다면 <strong>밝히되 책임은 스스로</strong> 져야 합니다.</li>
+</ul>
+<hr>
+<section id="연결되는-개념" class="level3">
+<h3 class="anchored" data-anchor-id="연결되는-개념">연결되는 개념</h3>
+<ul>
+<li><span class="math inline">\(\leftarrow\)</span> <strong>이전 개념:</strong> <a href="../../../ds-ai/ds-society/06-responsibility/index.html">6 데이터 사이언티스트의 책임</a></li>
+<li><span class="math inline">\(\rightarrow\)</span> <strong>다음 개념:</strong> <a href="../../../ds-ai/ds-society/06-responsibility/02-ethical-judgment.html">6.2 윤리적 판단 연습</a></li>
+</ul>
+
+
+</section>
+</section>
+
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>Deutsche Forschungsgemeinschaft, <em>Leitlinien zur Sicherung guter wissenschaftlicher Praxis. Kodex</em>, 2019. 저자 자격은 지침 14, 연구 데이터의 보관은 지침 17에서 다룹니다.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>교육부, 「연구윤리 확보를 위한 지침」(교육부 훈령). 현행 지침은 국가법령정보센터(law.go.kr)에서 확인할 수 있습니다.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>교육부, 미성년 공저자 논문 및 부실학회 참가 실태조사 결과 발표, 2019년 5월 13일; 『뉴시스』, 2019년 5월 13일.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>교육부, 미성년 공저자 논문 관련 특별감사 결과 발표, 2019년 10월 17일; 『뉴데일리』, 2019년 10월 18일.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>A. Gelman and E. Loken, “The Statistical Crisis in Science”, <em>American Scientist</em> 102(6), 2014, 460–465.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Open Science Collaboration, “Estimating the reproducibility of psychological science”, <em>Science</em> 349(6251), 2015, aac4716.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>M. D. Wilkinson et al., “The FAIR Guiding Principles for scientific data management and stewardship”, <em>Scientific Data</em> 3, 2016, 160018.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>교육부, 미성년 공저자 논문 및 부실학회 참가 실태조사 결과 발표, 2019년 5월 13일; 『뉴시스』, 2019년 5월 13일.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>Deutsche Forschungsgemeinschaft, 생성형 모델이 학문에 미치는 영향에 관한 입장문, 2023년 9월.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const categoryLinks = {
+    "수학": "/math/index.html",
+    "확률과 통계": "/stats/index.html",
+    "컴퓨터 공학": "/cs/index.html",
+    "데이터 사이언스·AI": "/ds-ai/index.html",
+    "경영/경제": "/biz-econ/index.html",
+    "의학통계·바이오메트리": "/biostat/index.html"
+  };
+  document.querySelectorAll('.navbar-nav .nav-item.dropdown > a.nav-link').forEach(function(el) {
+    const label = el.textContent.trim();
+    if (categoryLinks[label]) {
+      el.setAttribute('href', categoryLinks[label]);
+      el.addEventListener('click', function(e) {
+        if (window.innerWidth >= 992) {
+          window.location.href = categoryLinks[label];
+        }
+      });
+    }
+  });
+
+  /* ---------------------------------------------------------------
+     메가 메뉴: 드롭다운을 그룹(헤더 단위)별 가로 열로 재배치
+     - 첫 헤더 이전 항목(예: "전체 과목 보기")은 상단 한 줄로
+     - 한 그룹의 과목이 MAX_ROWS 개를 넘으면 그 그룹 안에서 열을 나눔
+     --------------------------------------------------------------- */
+  const MAX_ROWS = 7;      // 한 열에 들어갈 최대 과목 수
+  const EDGE = 16;         // 화면 가장자리 여백(px)
+
+  document.querySelectorAll('.navbar .nav-item.dropdown > .dropdown-menu').forEach(function(menu) {
+    const items = Array.from(menu.children);
+    if (items.filter(function(li) { return li.classList.contains('dropdown-header'); }).length < 2) return;
+
+    const top = document.createElement('li');
+    top.className = 'mega-top';
+    const groupsWrap = document.createElement('li');
+    groupsWrap.className = 'mega-groups';
+
+    let current = null;
+    items.forEach(function(li) {
+      if (li.querySelector('.dropdown-divider')) { li.remove(); return; }
+      if (li.classList.contains('dropdown-header')) {
+        const group = document.createElement('div');
+        group.className = 'mega-group';
+        const header = document.createElement('div');
+        header.className = 'dropdown-header';
+        header.textContent = li.textContent.trim();
+        const list = document.createElement('ul');
+        list.className = 'mega-items';
+        group.appendChild(header);
+        group.appendChild(list);
+        groupsWrap.appendChild(group);
+        current = list;
+        li.remove();
+        return;
+      }
+      if (current) {
+        current.appendChild(li);
+      } else {
+        top.appendChild(li.querySelector('a') || li);
+        li.remove();
+      }
+    });
+
+    groupsWrap.querySelectorAll('.mega-items').forEach(function(list) {
+      const n = list.children.length;
+      const cols = Math.max(1, Math.ceil(n / MAX_ROWS));
+      list.style.setProperty('--mega-rows', Math.ceil(n / cols));
+    });
+
+    menu.innerHTML = '';
+    if (top.children.length) menu.appendChild(top);
+    menu.appendChild(groupsWrap);
+    menu.classList.add('mega-menu');
+  });
+
+  /* 펼친 메뉴가 화면 오른쪽 밖으로 나가지 않도록 위치 보정 */
+  function fitToViewport(menu) {
+    if (window.innerWidth < 992) { menu.style.left = ''; return; }
+    menu.style.left = '0px';
+    const rect = menu.getBoundingClientRect();
+    if (rect.width === 0) return;
+    let shift = 0;
+    const overflow = rect.right - (window.innerWidth - EDGE);
+    if (overflow > 0) shift = -overflow;
+    if (rect.left + shift < EDGE) shift = EDGE - rect.left;
+    menu.style.left = shift + 'px';
+  }
+
+  document.querySelectorAll('.navbar .nav-item.dropdown').forEach(function(item) {
+    const menu = item.querySelector(':scope > .dropdown-menu.mega-menu');
+    if (!menu) return;
+    const fit = function() { requestAnimationFrame(function() { fitToViewport(menu); }); };
+    item.addEventListener('mouseenter', fit);
+    item.addEventListener('focusin', fit);
+    item.addEventListener('shown.bs.dropdown', fit);
+  });
+});
+</script>
+<script>
+/* 좌측 사이드바 맨 위 과목명: "한국어(English)" → 한국어 / English 두 줄로 나눠 표시 */
+document.addEventListener("DOMContentLoaded", function () {
+  var el = document.querySelector("#quarto-sidebar .sidebar-menu-container > ul > li > .sidebar-item-container .menu-text, #quarto-sidebar .sidebar-menu-container > ul > li > .sidebar-item-text .menu-text");
+  if (!el) return;
+  var m = el.textContent.trim().match(/^(.+?)\s*\((.+)\)$/);
+  if (!m) return;
+  el.textContent = m[1];
+  var en = document.createElement("span");
+  en.className = "menu-subtitle";
+  en.textContent = m[2];
+  el.appendChild(en);
+});
+</script>
+<script data-goatcounter="https://xkwhd1557.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/xkwhd1557\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../../ds-ai/ds-society/06-responsibility/index.html" class="pagination-link" aria-label="6 데이터 사이언티스트의 책임">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">6 데이터 사이언티스트의 책임</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../../ds-ai/ds-society/06-responsibility/02-ethical-judgment.html" class="pagination-link" aria-label="6.2 윤리적 판단 연습">
+        <span class="nav-page-text">6.2 윤리적 판단 연습</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 xkwhd1557 · 글은 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko">CC BY-NC-ND 4.0</a>에 따라 이용할 수 있습니다.<br> <a href="../../../privacy.html">개인정보 처리방침</a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

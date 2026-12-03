@@ -6,7 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-10-31">
+<meta name="dcterms.date" content="2026-11-30">
+<meta name="description" content="결정론적인 해석학의 도구로 확률이 결정하는 세계를 다루는 측도론적 확률론을 소개합니다. 측도론이 왜 필요한지, 측도와 적분부터 마르코프 연쇄까지 다섯 부의 구성과 사전 지식을 정리합니다.">
 
 <title>측도론적 확률론(Measure-Theoretic Probability) – Study Archive</title>
 <style>
@@ -26,6 +27,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -47,7 +83,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-d739a02a1af33765fc6ff0a69ae6860b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-d741fbf684bae6235bc295f2a21d46f9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -76,12 +112,41 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <meta property="og:title" content="측도론적 확률론(Measure-Theoretic Probability) – Study Archive">
-<meta property="og:description" content="이 과목은 무엇을 다루는가">
+<meta property="og:description" content="결정론적인 해석학의 도구로 확률이 결정하는 세계를 다루는 측도론적 확률론을 소개합니다. 측도론이 왜 필요한지, 측도와 적분부터 마르코프 연쇄까지 다섯 부의 구성과 사전 지식을 정리합니다.">
 <meta property="og:site_name" content="Study Archive">
 <meta name="twitter:title" content="측도론적 확률론(Measure-Theoretic Probability) – Study Archive">
-<meta name="twitter:description" content="이 과목은 무엇을 다루는가">
+<meta name="twitter:description" content="결정론적인 해석학의 도구로 확률이 결정하는 세계를 다루는 측도론적 확률론을 소개합니다. 측도론이 왜 필요한지, 측도와 적분부터 마르코프 연쇄까지 다섯 부의 구성과 사전 지식을 정리합니다.">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -117,6 +182,10 @@ ul.task-list li input[type="checkbox"] {
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">기초 (Foundations)</li>
         <li>
+    <a class="dropdown-item" href="../../math/math-intro/index.html">
+ <span class="dropdown-text">대학 수학 입문</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../../math/analysis/index.html">
  <span class="dropdown-text">해석학</span></a>
   </li>  
@@ -139,6 +208,10 @@ ul.task-list li input[type="checkbox"] {
         <li>
     <a class="dropdown-item" href="../../math/scientific-writing/index.html">
  <span class="dropdown-text">수학 학술 논문 작성법</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../math/math-toolkit/index.html">
+ <span class="dropdown-text">수학 계산 툴킷</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">핵심 수학 (Core)</li>
@@ -286,6 +359,10 @@ ul.task-list li input[type="checkbox"] {
         <li>
     <a class="dropdown-item" href="../../stats/actuarial-math/index.html">
  <span class="dropdown-text">보험수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../stats/prob-toolkit/index.html">
+ <span class="dropdown-text">확률 계산 툴킷</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">심화 (Advanced)</li>
@@ -642,16 +719,65 @@ ul.task-list li input[type="checkbox"] {
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../stats/measure-prob/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">측도론적 확률론(Measure-Theoretic Probability)</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="true" aria-label="Toggle section: 측도론적 확률론(Measure-Theoretic Probability)">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
       <span class="sidebar-item-text sidebar-link text-start">
- <span class="menu-text">측도론적 확률론(Measure-Theoretic Probability)</span></span>
+ <span class="menu-text">1부 측도와 적분</span></span>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">2부 확률공간과 확률변수</span></span>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">3부 극한정리</span></span>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">4부 조건부 기대값과 마틴게일</span></span>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">5부 마르코프 연쇄와 확률과정</span></span>
+  </li>
+      </ul>
   </li>
     </ul>
     </div>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#값이-정해진-수열과-까-보기-전에는-모르는-수열" id="toc-값이-정해진-수열과-까-보기-전에는-모르는-수열" class="nav-link active" data-scroll-target="#값이-정해진-수열과-까-보기-전에는-모르는-수열">값이 정해진 수열과 까 보기 전에는 모르는 수열</a></li>
+  <li><a href="#확률을-넓이로-정의하려다-생긴-문제" id="toc-확률을-넓이로-정의하려다-생긴-문제" class="nav-link" data-scroll-target="#확률을-넓이로-정의하려다-생긴-문제">확률을 넓이로 정의하려다 생긴 문제</a></li>
+  <li><a href="#운전하는-데-엔진의-원리까지-알아야-할까" id="toc-운전하는-데-엔진의-원리까지-알아야-할까" class="nav-link" data-scroll-target="#운전하는-데-엔진의-원리까지-알아야-할까">운전하는 데 엔진의 원리까지 알아야 할까</a></li>
+  <li><a href="#이-과목의-구성" id="toc-이-과목의-구성" class="nav-link" data-scroll-target="#이-과목의-구성">이 과목의 구성</a>
+  <ul class="collapse">
+  <li><a href="#부-측도와-적분" id="toc-부-측도와-적분" class="nav-link" data-scroll-target="#부-측도와-적분">1부 측도와 적분</a></li>
+  <li><a href="#부-확률공간과-확률변수" id="toc-부-확률공간과-확률변수" class="nav-link" data-scroll-target="#부-확률공간과-확률변수">2부 확률공간과 확률변수</a></li>
+  <li><a href="#부-극한정리" id="toc-부-극한정리" class="nav-link" data-scroll-target="#부-극한정리">3부 극한정리</a></li>
+  <li><a href="#부-조건부-기대값과-마틴게일" id="toc-부-조건부-기대값과-마틴게일" class="nav-link" data-scroll-target="#부-조건부-기대값과-마틴게일">4부 조건부 기대값과 마틴게일</a></li>
+  <li><a href="#부-마르코프-연쇄와-확률과정" id="toc-부-마르코프-연쇄와-확률과정" class="nav-link" data-scroll-target="#부-마르코프-연쇄와-확률과정">5부 마르코프 연쇄와 확률과정</a></li>
+  <li><a href="#전체-흐름" id="toc-전체-흐름" class="nav-link" data-scroll-target="#전체-흐름">전체 흐름</a></li>
+  </ul></li>
+  <li><a href="#읽기-전에-필요한-사전-지식" id="toc-읽기-전에-필요한-사전-지식" class="nav-link" data-scroll-target="#읽기-전에-필요한-사전-지식">읽기 전에: 필요한 사전 지식</a></li>
+  <li><a href="#이-과목-다음에는" id="toc-이-과목-다음에는" class="nav-link" data-scroll-target="#이-과목-다음에는">이 과목 다음에는</a>
+  <ul class="collapse">
+  <li><a href="#연결되는-개념" id="toc-연결되는-개념" class="nav-link" data-scroll-target="#연결되는-개념">연결되는 개념</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -666,6 +792,11 @@ ul.task-list li input[type="checkbox"] {
   </div>
   </div>
 
+<div>
+  <div class="description">
+    결정론적인 해석학의 도구로 확률이 결정하는 세계를 다루는 측도론적 확률론을 소개합니다. 측도론이 왜 필요한지, 측도와 적분부터 마르코프 연쇄까지 다섯 부의 구성과 사전 지식을 정리합니다.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -674,7 +805,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">October 31, 2026</p>
+      <p class="date">November 30, 2026</p>
     </div>
   </div>
   
@@ -686,11 +817,136 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>이 과목의 소개 글은 준비 중입니다.</p>
+<section id="값이-정해진-수열과-까-보기-전에는-모르는-수열" class="level2">
+<h2 class="anchored" data-anchor-id="값이-정해진-수열과-까-보기-전에는-모르는-수열">값이 정해진 수열과 까 보기 전에는 모르는 수열</h2>
+<p>해석학에서 가장 먼저 만나는 대상 중 하나는 수열입니다. 예를 들어 <span class="math inline">\(x_k := 1/k\)</span>로 수열을 정의하면, <span class="math inline">\(x_1 = 1\)</span>, <span class="math inline">\(x_2 = 1/2\)</span>, <span class="math inline">\(x_3 = 1/3\)</span>처럼 모든 항이 처음부터 하나의 값으로 정해져 있습니다. <span class="math inline">\(x_{1000}\)</span>의 값을 아직 계산해 보지 않았더라도, 그 값이 무엇인지는 이미 결정되어 있습니다. 이렇게 한 번 정의하면 모든 것이 확정되는 대상을 <strong>결정론적</strong>(deterministic)이라고 합니다. 해석학, 선형대수학처럼 우리가 지금까지 공부한 수학은 대부분 이런 결정론적인 대상을 다룹니다.</p>
+<p>이제 다른 수열을 하나 생각해 보겠습니다. 동전을 계속 던지면서, <span class="math inline">\(k\)</span>번째 던지기에서 앞면이 나오면 <span class="math inline">\(X_k = 1\)</span>, 뒷면이 나오면 <span class="math inline">\(X_k = 0\)</span>이라고 적습니다. 이 수열 <span class="math inline">\(X_1, X_2, X_3, \ldots\)</span>는 정의는 분명한데, <span class="math inline">\(X_{1000}\)</span>이 <span class="math inline">\(0\)</span>일지 <span class="math inline">\(1\)</span>일지는 실제로 던져 보기 전까지 알 수 없습니다. 같은 실험을 처음부터 다시 하면 전혀 다른 수열이 나올 수도 있습니다. 이렇게 값이 미리 정해져 있지 않은 대상을 <strong>비결정론적</strong>(nondeterministic)이라고 하고, 그중에서도 값이 <strong>확률</strong>에 따라 정해지는 대상을 다루는 것이 확률론입니다.</p>
+<p>여기서 질문이 하나 생깁니다. 정해지지 않은 것을 어떻게 수학으로 다룰 수 있을까요? 수학의 도구는 함수, 집합, 극한, 적분처럼 모두 결정론적인 것들인데 말입니다.</p>
+<p>현대 확률론의 답은 의외로 단순합니다. <strong>우연을 한 곳에 몰아넣는 것</strong>입니다. 일어날 수 있는 모든 결과를 모은 집합을 <span class="math inline">\(\Omega\)</span>라고 하고, 그 원소 <span class="math inline">\(\omega\)</span> 하나가 “실험을 한 번 했을 때 실제로 벌어진 일 전체”를 나타낸다고 생각합니다. 그러면 <span class="math inline">\(X_k\)</span>는 더 이상 정체를 알 수 없는 무언가가 아니라 <span class="math inline">\(\omega\)</span>를 받아 <span class="math inline">\(0\)</span> 또는 <span class="math inline">\(1\)</span>을 돌려주는 평범한 <strong>함수</strong> <span class="math inline">\(X_k(\omega)\)</span>가 됩니다. 불확실한 것은 오직 “어떤 <span class="math inline">\(\omega\)</span>가 뽑혔는가” 하나뿐이고, 일단 <span class="math inline">\(\omega\)</span>가 정해지면 수열 전체가 결정론적인 수열처럼 하나로 정해집니다.</p>
+<p>컴퓨터로 동전 던지기를 흉내 내는 코드가 이 구조를 잘 보여 줍니다.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> coin_tosses(seed, n<span class="op">=</span><span class="dv">10</span>):</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    rng <span class="op">=</span> np.random.default_rng(seed)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> rng.integers(<span class="dv">0</span>, <span class="dv">2</span>, size<span class="op">=</span>n)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(coin_tosses(<span class="dv">1557</span>))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(coin_tosses(<span class="dv">1557</span>))</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(coin_tosses(<span class="dv">88848</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>[0 1 0 1 1 1 0 1 1 0]
+[0 1 0 1 1 1 0 1 1 0]
+[1 0 0 0 0 0 1 0 1 0]</code></pre>
+<p>함수 <code>coin_tosses</code> 자체는 완전히 결정론적이어서, 같은 시드(seed)를 넣으면 몇 번을 실행해도 똑같은 결과가 나옵니다. 결과가 달라지는 것은 시드를 바꿨을 때뿐입니다. 시드를 <span class="math inline">\(\omega\)</span>에, 출력된 0과 1의 열을 <span class="math inline">\(X_1(\omega), \ldots, X_{10}(\omega)\)</span>에 대응시키면, “확률변수는 우연히 고른 <span class="math inline">\(\omega\)</span>에 결정론적인 함수를 적용한 것”이라는 그림이 그대로 드러납니다. 물론 컴퓨터의 난수는 진짜 우연이 아니므로 어디까지나 비유이지만, 구조는 정확히 같습니다.</p>
+<p>이 과목에서 하는 일은 결국 이것입니다. 해석학에서 익힌 결정론적인 도구들을 가지고, 확률이 결정하는 비결정론적인 세계를 정확하게 다룰 수 있는 틀을 만드는 것입니다. 그리고 그 틀을 세우는 데 필요한 핵심 재료가 <strong>측도</strong>(measure)입니다.</p>
+</section>
+<section id="확률을-넓이로-정의하려다-생긴-문제" class="level2">
+<h2 class="anchored" data-anchor-id="확률을-넓이로-정의하려다-생긴-문제">확률을 넓이로 정의하려다 생긴 문제</h2>
+<p>확률을 수학적으로 정의하려는 시도는 오래되었습니다. 가장 먼저 자리 잡은 것은 지금도 고등학교에서 배우는 <strong>고전적 확률</strong>입니다. 일어날 수 있는 경우가 모두 똑같이 그럴듯하다면, 사건 <span class="math inline">\(A\)</span>의 확률을</p>
+<p><span class="math display">\[P(A) = \frac{A\text{가 일어나는 경우의 수}}{\text{전체 경우의 수}}\]</span></p>
+<p>로 정하는 방식입니다. 주사위나 카드처럼 경우의 수를 셀 수 있는 실험에는 이것으로 충분했고, 파스칼과 페르마가 1654년에 편지를 주고받으며 도박 문제를 풀던 시절의 확률론은 대부분 이런 셈의 문제였습니다.</p>
+<p>그런데 세상에는 경우의 수를 셀 수 없는 실험도 많습니다. 의자 위에 올라가 깃털 하나를 떨어뜨린다고 해 봅시다. 깃털이 바닥의 어느 지점에 떨어질지는 바람과 공기 저항에 따라 매번 달라지고, 떨어질 수 있는 지점은 셀 수 없이 많습니다. 이럴 때 자연스러운 생각은 경우의 수 대신 <strong>넓이</strong>를 쓰는 것입니다. 깃털이 떨어질 수 있는 전체 영역 <span class="math inline">\(\Omega\)</span> 중에서 특정한 영역 <span class="math inline">\(A\)</span>에 떨어질 확률을</p>
+<p><span class="math display">\[P(A) = \frac{A\text{의 넓이}}{\Omega\text{의 넓이}}\]</span></p>
+<p>로 정하는 것입니다. 이것을 <strong>기하학적 확률</strong>(geometric probability)이라고 합니다. 문제에 따라 넓이 대신 길이나 부피를 쓸 수도 있습니다. 바닥에 그어진 평행선 위로 바늘을 던졌을 때 바늘이 선에 걸칠 확률을 묻는 뷔퐁의 바늘 문제<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>가 대표적인 예입니다. 이 방식은 꽤 유연해서, 한동안은 이산적인 실험은 경우의 수로, 연속적인 실험은 넓이로 다루면 확률을 빠짐없이 정의할 수 있다고 여겨졌습니다.</p>
+<p>하지만 이 정의에는 눈에 잘 띄지 않는 전제가 하나 숨어 있습니다. <strong>모든 사건 <span class="math inline">\(A\)</span>에 대해 그 넓이를 잴 수 있어야 한다</strong>는 것입니다. 직사각형이나 원의 넓이는 문제가 없습니다. 그런데 사건이 복잡한 모양의 집합이라면 어떨까요? 구간 <span class="math inline">\([0, 1]\)</span>에서 유리수만 골라 모은 집합의 길이는 얼마일까요? 혹은 반대로 무리수만 모은 집합의 길이는요? 직관만으로는 답하기 어렵습니다.</p>
+<p>같은 문제는 해석학 쪽에서도 따로 불거지고 있었습니다. 리만 적분은 구간을 잘게 나누어 “밑변의 길이 × 높이”인 직사각형들을 더하는 방식이라, 밑변이 구간일 때만 제대로 작동합니다. 구멍이 숭숭 뚫린 집합 위에서 적분하려고 하면 밑변의 길이를 무엇으로 정해야 할지부터 막힙니다. 그래서 수학자들은 한 걸음 물러나 근본적인 질문을 던졌습니다. 실수의 <strong>모든</strong> 부분집합에 “길이”를 줄 수 있을까? 다만 그 길이는 우리가 직관적으로 기대하는 성질을 갖춰야 합니다. 구간 <span class="math inline">\([a, b]\)</span>의 길이는 <span class="math inline">\(b - a\)</span>여야 하고, 겹치지 않는 조각들의 길이는 더해져야 하며, 집합을 평행이동해도 길이가 변하지 않아야 합니다. 이 질문을 <strong>측도 문제</strong>(measure problem)라고 합니다.</p>
+<p>결론부터 말하면, 그런 길이는 존재하지 않습니다. 1905년 비탈리(Giuseppe Vitali)는 이 성질들을 모두 만족하는 길이를 줄 수 없는 실수의 부분집합을 직접 만들어 보였습니다.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> 이 사실은 확률론에 곧바로 문제를 일으킵니다. 넓이로 확률을 정의한다면, 넓이를 잴 수 없는 사건에는 확률을 줄 수 없기 때문입니다.</p>
+<p>해결책은 “모든 집합”이라는 욕심을 내려놓는 데서 나왔습니다. 모든 집합의 길이를 잴 수는 없지만, 우리가 실제로 다루고 싶은 집합들, 즉 구간과 그것들을 셀 수 있을 만큼 합치고 빼서 만들 수 있는 집합들의 길이는 문제없이 잴 수 있습니다. 그렇다면 <strong>어떤 집합들을 잴 것인지</strong>를 먼저 정하고, 그 집합들 위에서만 길이를 정의하면 됩니다. 르베그(Henri Lebesgue)는 이런 생각으로 길이와 적분의 이론을 새로 세웠고,<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> 이것이 오늘날의 측도론이 되었습니다.</p>
+<p>확률론에서도 다른 길이 시도되었습니다. 실험을 한없이 반복했을 때 사건이 일어나는 비율의 극한을 확률로 정의하자는 생각이었습니다. 직관적으로는 그럴듯하지만, 그 극한이 왜, 언제 존재하는지에 답하기가 어려웠고, 반복할 수 없는 일의 확률에는 쓸 수도 없었습니다. 결국 1933년 콜모고로프(Andrey Kolmogorov)가 확률을 “전체의 크기가 1인 측도”로 정의하면서 논쟁이 정리되었습니다.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> 이 정의는 고전적 확률과 기하학적 확률을 모두 특수한 경우로 품을 뿐 아니라, 측도론이 그동안 쌓아 온 도구를 확률론이 그대로 쓸 수 있게 해 주었습니다. 이 과목의 이름에 “측도론적”이라는 말이 붙는 이유가 여기에 있습니다.</p>
+</section>
+<section id="운전하는-데-엔진의-원리까지-알아야-할까" class="level2">
+<h2 class="anchored" data-anchor-id="운전하는-데-엔진의-원리까지-알아야-할까">운전하는 데 엔진의 원리까지 알아야 할까</h2>
+<p>그렇다면 확률을 다루는 모든 사람이 측도론을 알아야 할까요? 솔직히 말하면 그렇지는 않습니다.</p>
+<p>자동차를 운전하는 데에는 엔진이 어떻게 돌아가는지 몰라도 됩니다. 핸들을 돌리면 방향이 바뀌고 페달을 밟으면 속도가 붙는다는 것만 알면 충분히 운전할 수 있습니다. 확률도 마찬가지입니다. 확률을 계산하고, 기대값과 분산을 구하고, 중심극한정리로 오차를 어림하고, 시뮬레이션을 돌리는 일은 측도론 없이도 대부분 해낼 수 있습니다. 실제로 통계학, 공학, 경제학에서 확률을 다루는 많은 사람들이 측도론을 따로 배우지 않고도 훌륭하게 일합니다.</p>
+<p>하지만 자동차가 <strong>왜</strong> 그렇게 움직이는지 이해하고 싶다면, 혹은 엔진을 고치거나 새로 설계하고 싶다면 이야기가 달라집니다. 그때는 엔진의 작동 방식을 알아야 합니다. 확률론에서 그런 질문들은 이런 것들입니다.</p>
+<ul>
+<li>동전을 <strong>무한 번</strong> 던지는 실험은 수학적으로 존재하기는 할까요? 존재한다면 그 표본공간은 어떻게 생겼을까요?</li>
+<li>큰 수의 법칙이 말하는 “거의 확실하게 수렴한다”는 정확히 무슨 뜻이고, 왜 성립할까요?</li>
+<li>극한과 기대값의 순서는 언제 바꿔도 될까요?</li>
+<li>연속확률변수에서는 한 점의 확률이 0인데, “<span class="math inline">\(Y = y\)</span>라는 조건에서의 <span class="math inline">\(X\)</span>의 분포”는 어떻게 정의할 수 있을까요?</li>
+<li>확률변수의 수열이 “수렴한다”는 말에는 왜 여러 가지 뜻이 있고, 그 뜻들은 서로 어떤 관계일까요?</li>
+</ul>
+<p>이런 질문에 엄밀하게 답하려면 측도론의 언어가 꼭 필요합니다. 그리고 이 질문들은 확률해석학, 마르코프 연쇄 몬테카를로, 점근 통계학처럼 확률을 깊이 쓰는 분야로 갈수록 피할 수 없게 됩니다. 이 과목은 운전법이 아니라 엔진의 원리를 배우는 과목입니다.</p>
+</section>
+<section id="이-과목의-구성" class="level2">
+<h2 class="anchored" data-anchor-id="이-과목의-구성">이 과목의 구성</h2>
+<p>이 과목은 대학에서 보통 두세 학기에 걸쳐 나누어 배우는 내용을 하나로 묶었습니다. 그래서 분량이 많고, 전체를 다섯 부로 나누었습니다. 왼쪽 사이드바도 이 다섯 부로 나뉘어 있어서, 지금 읽고 있는 부만 펼쳐 보입니다.</p>
+<section id="부-측도와-적분" class="level3">
+<h3 class="anchored" data-anchor-id="부-측도와-적분">1부 측도와 적분</h3>
+<p>확률이라는 말은 거의 나오지 않고, <strong>길이를 재는 법</strong>부터 처음으로 돌아가 다시 세우는 부입니다. 어떤 집합을 잴 것인지를 정하는 <strong>σ-대수</strong>에서 출발해 <strong>측도</strong>를 정의합니다. 실수 위의 측도는 단조증가하는 함수 <span class="math inline">\(G\)</span> 하나에서 만듭니다. 먼저 구간 <span class="math inline">\((a, b]\)</span>의 크기를 <span class="math inline">\(G(b) - G(a)\)</span>로 정하고, 구간의 크기만 정해 두면 나머지 집합의 크기까지 자동으로 정해진다는 <strong>카라테오도리 확장 정리</strong>로 이를 넓혀 <strong>르베그-스틸체스 측도</strong>를 얻습니다. <span class="math inline">\(G(x) = x\)</span>로 두면 구간의 길이를 그대로 재는 <strong>르베그 측도</strong>가 되고, <span class="math inline">\(G\)</span>로 분포함수를 고르면 2부에서 다룰 실수 위의 확률분포가 됩니다. 길이를 잴 수 없는 <strong>비탈리 집합</strong>과 길이가 0인데도 셀 수 없이 많은 점을 가진 <strong>칸토어 집합</strong>도 여기서 만납니다. 이어서 <strong>가측함수</strong>와 <strong>측도에 대한 적분</strong>을 정의합니다. 르베그 측도에 대한 적분이 르베그 적분이고, 르베그-스틸체스 측도에 대한 적분이 르베그-스틸체스 적분입니다. 그다음 극한과 적분의 순서를 바꿀 수 있게 해 주는 <strong>단조 수렴 정리</strong>와 <strong>지배 수렴 정리</strong>를 다룹니다. <strong>밀도</strong>와 <strong>상측도</strong>, 여러 차원으로 넓히는 <strong>곱측도</strong>와 <strong>푸비니 정리</strong>, 그리고 <strong><span class="math inline">\(L^p\)</span> 공간</strong>까지 다루고 나면, 이후 모든 이야기를 적을 문법이 갖춰집니다.</p>
+</section>
+<section id="부-확률공간과-확률변수" class="level3">
+<h3 class="anchored" data-anchor-id="부-확률공간과-확률변수">2부 확률공간과 확률변수</h3>
+<p>1부에서 만든 도구 위에 확률을 올리는 부입니다. <strong>확률</strong>은 전체의 크기가 1인 측도일 뿐이라는 관점에서 출발해, 주사위나 동전 같은 <strong>이산 확률공간</strong>도 처음부터 측도의 언어로 정의합니다. 그러면 이산적인 실험과 연속적인 실험이 따로 노는 두 이야기가 아니라 하나의 틀 안의 두 예시가 됩니다. 앞에서 이야기한 기하학적 확률도 여기서 정확한 모습으로 다시 만납니다. <strong>조건부 확률</strong>, <strong>베이즈 정리</strong>, <strong>독립</strong>을 다룬 다음, <strong>확률변수</strong>를 가측함수로, <strong>분포</strong>를 상측도로 정의하고, <strong>분포함수</strong>와 이산·연속·특이 분포를 살펴봅니다. <strong>기대값</strong>은 확률측도에 대한 적분이 되고, <strong>분산</strong>, <strong>공분산</strong>, 여러 <strong>주요 분포</strong>, 독립 확률변수의 합과 <strong>합성곱</strong>으로 이어집니다. 동전을 무한 번 던지는 실험이 수학적으로 존재한다는 것도 2부의 마지막에서 확인합니다.</p>
+</section>
+<section id="부-극한정리" class="level3">
+<h3 class="anchored" data-anchor-id="부-극한정리">3부 극한정리</h3>
+<p>같은 실험을 한없이 반복하면 무슨 일이 생기는지를 다루는 부로, 확률론의 고전적인 중심부입니다. <strong>마르코프 부등식</strong>과 <strong>체비셰프 부등식</strong> 같은 확률 부등식, <strong>보렐-칸텔리 보조정리</strong>와 <strong>0-1 법칙</strong>에서 시작해, 확률변수가 “수렴한다”는 말의 네 가지 뜻(<strong>거의 확실한 수렴</strong>, <strong>확률수렴</strong>, <strong>평균수렴</strong>, <strong>분포수렴</strong>)을 정리합니다. 그 위에서 <strong>큰 수의 법칙</strong>, <strong>약수렴</strong>과 <strong>특성함수</strong>, 그리고 <strong>중심극한정리</strong>를 증명하고, 정규근사가 얼마나 정확한지를 말하는 <strong>베리-에센 정리</strong>와 <strong>반복 로그 법칙</strong>까지 나아갑니다. <strong>균등 적분가능성</strong>과, 드물게 일어나는 일의 확률이 얼마나 빨리 작아지는지를 다루는 <strong>큰 편차</strong> 이론(<strong>체르노프 부등식</strong>, <strong>호에프딩 부등식</strong>, <strong>크라메르 정리</strong>)으로 3부를 마칩니다.</p>
+</section>
+<section id="부-조건부-기대값과-마틴게일" class="level3">
+<h3 class="anchored" data-anchor-id="부-조건부-기대값과-마틴게일">4부 조건부 기대값과 마틴게일</h3>
+<p>여기서 잠깐 측도론으로 돌아갑니다. 한 측도를 다른 측도의 밀도로 나타낼 수 있는 조건을 말해 주는 <strong>라돈-니코딤 정리</strong>는 1부에 넣을 수도 있었지만, 이 정리가 정말로 필요해지는 곳이 바로 여기이기 때문에 이 자리에 두었습니다. 이 정리 덕분에 “주어진 정보 아래에서의 평균”인 <strong>조건부 기대값</strong>을 일반적으로 정의할 수 있고, 한 점의 확률이 0이어도 조건부 분포를 말할 수 있게 해 주는 <strong>정칙 조건부 분포</strong>도 다룹니다. 이어서 서로 영향을 주고받는 실험을 무한히 이어 붙여도 수학적으로 문제가 없다는 것을 보장하는 <strong>콜모고로프 확장 정리</strong>와 함께, 시간에 따라 움직이는 우연을 적는 <strong>확률과정</strong>의 기본 언어(<strong>필트레이션</strong>, <strong>정지 시간</strong>)를 마련하고, <strong>랜덤 워크</strong>와 <strong>분기 과정</strong>을 예로 살펴봅니다. 마지막으로 “공정한 게임”을 수학적으로 표현한 <strong>마틴게일</strong>과 그 <strong>수렴 정리</strong>, <strong>선택적 정지 정리</strong>를 다룹니다.</p>
+</section>
+<section id="부-마르코프-연쇄와-확률과정" class="level3">
+<h3 class="anchored" data-anchor-id="부-마르코프-연쇄와-확률과정">5부 마르코프 연쇄와 확률과정</h3>
+<p>이 과목을 시작하며 꺼냈던 비결정론적인 수열 <span class="math inline">\(X_1, X_2, \ldots\)</span>가 시간에 따라 움직이는 모습을 본격적으로 다루는 부입니다. 다음 상태가 지금 상태에만 달려 있는 <strong>마르코프 연쇄</strong>를 도입하고, 연쇄가 오래 움직이면 <strong>정상분포</strong>로 수렴하는 이유, 출발점으로 다시 돌아오는지를 묻는 <strong>재귀</strong>와 <strong>일시성</strong>, 그리고 원하는 분포에서 표본을 뽑는 <strong>메트로폴리스-헤이스팅스 알고리즘</strong>과 <strong>깁스 샘플러</strong>를 다룹니다. 이어서 시간에 따른 평균이 공간 전체의 평균과 같아지는 조건을 말하는 <strong>에르고딕 정리</strong>를 살펴보고, 연속적인 시간으로 넘어가는 다리로 <strong>푸아송 과정</strong>과 <strong>브라운 운동</strong>을 소개하며 과목을 마칩니다.</p>
+</section>
+<section id="전체-흐름" class="level3">
+<h3 class="anchored" data-anchor-id="전체-흐름">전체 흐름</h3>
+<p>다섯 부를 한 줄로 요약하면 <strong>측도론 → 측도 위의 확률론 → 다시 짧은 측도론 → 더 깊은 확률론과 확률과정</strong>입니다. 측도론을 한꺼번에 다 배우고 확률론으로 넘어가는 대신, 도구가 정말로 필요해지는 순간에 그 도구를 꺼내도록 순서를 짰습니다. 1부는 2부와 3부를 쓰는 데 필요한 만큼의 측도론이고, 4부 앞머리의 라돈-니코딤 정리와 콜모고로프 확장 정리는 조건부 기대값과 확률과정을 다루기 직전에 등장합니다. 그리고 5부에서 마침내, 처음에 “결정론적인 도구로 비결정론적인 세계를 다룬다”고 했던 것이 무엇을 뜻했는지를 직접 확인하게 됩니다.</p>
+</section>
+</section>
+<section id="읽기-전에-필요한-사전-지식" class="level2">
+<h2 class="anchored" data-anchor-id="읽기-전에-필요한-사전-지식">읽기 전에: 필요한 사전 지식</h2>
+<p><strong>꼭 필요한 것</strong></p>
+<ul>
+<li><a href="../../math/analysis/index.html">해석학</a>: 수열과 급수의 수렴, 상극한과 하극한, 연속성, 리만 적분, 그리고 거리공간에서의 열린 집합 정도의 위상 개념을 자유롭게 다룰 수 있어야 합니다. 이 과목의 증명은 대부분 해석학의 언어로 쓰입니다.</li>
+<li><a href="../../math/linear-algebra/index.html">선형대수학</a>: 벡터공간, 행렬, 내적 정도를 알면 됩니다. 다변량 정규분포, <span class="math inline">\(L^2\)</span> 공간, 마르코프 연쇄의 전이행렬에서 쓰입니다.</li>
+</ul>
+<p><strong>있으면 좋지만 없어도 되는 것</strong></p>
+<ul>
+<li><a href="../../stats/prob-theory/index.html">기초 확률론</a>, <a href="../../stats/basic-stats/index.html">기초 통계학</a>: 확률 계산과 주요 분포, 기대값과 분산, 큰 수의 법칙과 중심극한정리를 직관적으로 한 번 만나 본 적이 있다면, 이 과목에서 같은 개념을 엄밀하게 다시 만날 때 훨씬 수월합니다. 하지만 이 과목은 모든 것을 처음부터 다시 정의하므로, 이 과목들을 듣지 않았더라도 내용을 따라오는 데에는 전혀 문제가 없습니다.</li>
+<li><a href="../../math/measure-theory/index.html">측도론</a>: 측도론은 몰라도 됩니다. 해석학에서 측도론을 배울 때는 보통 일반적인 공간 위에서 측도를 추상적으로 구성하는 데 무게를 두는 반면, 이 과목은 실수 위의 분포함수에서 출발해 측도를 만드는 <strong>르베그-스틸체스</strong>(Lebesgue–Stieltjes) 방식으로 확률에 필요한 측도론을 다시 전개합니다. 큰 틀은 같고 거기에 이르는 길이 조금 다를 뿐이라, 측도론을 이미 아신다면 1부를 복습 삼아 빠르게 넘기셔도 되고, 처음이라면 1부부터 차근차근 따라오시면 됩니다.</li>
+</ul>
+</section>
+<section id="이-과목-다음에는" class="level2">
+<h2 class="anchored" data-anchor-id="이-과목-다음에는">이 과목 다음에는</h2>
+<p>측도론적 확률론은 확률과 통계의 거의 모든 심화 과목이 기대는 토대입니다. 이 과목을 마치면 다음과 같은 과목으로 나아갈 수 있습니다.</p>
+<ul>
+<li><a href="../../stats/stochastic-convergence/index.html">확률적 수렴과 오차 분석</a>: 3부의 수렴 개념과 극한정리를 다시 꺼내, 그것으로 오차의 크기와 수렴 속도를 어떻게 재는지 정리합니다.</li>
+<li><a href="../../stats/math-stats/index.html">수리통계학</a>: 2부와 3부의 확률변수, 기대값, 수렴 개념이 추정량과 검정을 평가하는 언어가 됩니다.</li>
+<li><a href="../../stats/asymptotic-statistics/index.html">점근 통계학</a>: 3부의 분포수렴과 중심극한정리를 바탕으로 표본이 클 때 추정량이 어떻게 행동하는지를 다룹니다.</li>
+<li><a href="../../stats/stochastic-simulation/index.html">확률적 시뮬레이션</a>: 큰 수의 법칙과 중심극한정리가 몬테카를로 방법의 이론적 근거가 되고, 5부의 마르코프 연쇄 몬테카를로로 이어집니다.</li>
+<li><a href="../../stats/stochastic-processes/index.html">확률과정론</a>: 4부와 5부에서 시작한 확률과정을 연속적인 시간으로 넓히고, 브라운 운동을 본격적으로 다룹니다.</li>
+<li><a href="../../stats/markov-processes/index.html">마르코프 프로세스</a>: 5부의 이산 시간 마르코프 연쇄를 연속 시간과 일반적인 상태공간으로 넓힙니다.</li>
+<li><a href="../../stats/stochastic-calculus/index.html">확률해석학</a>: 4부의 조건부 기대값과 마틴게일, 5부의 브라운 운동 위에 확률적분과 확률미분방정식을 세웁니다.</li>
+<li><a href="../../stats/time-series-foundations/index.html">시계열 분석의 통계적 기초</a>: 5부의 정상과정과 에르고딕 정리가 시간에 따라 쌓이는 데이터를 분석하는 출발점이 됩니다.</li>
+<li><a href="../../stats/stats-for-stoch-proc/index.html">확률과정의 통계추론</a>: 관측된 확률과정의 경로로부터 모형의 매개변수를 추정하는 문제를 다룹니다.</li>
+<li><a href="../../stats/gaussian-processes/index.html">가우시안 프로세스</a>: 2부의 다변량 정규분포와 4부의 콜모고로프 확장 정리 위에서 함수 위의 확률분포를 다룹니다.</li>
+<li><a href="../../stats/statistical-learning-theory/index.html">통계적 학습 이론</a>: 3부의 호에프딩 부등식 같은 집중 부등식이 학습 알고리즘의 일반화 오차를 보장하는 도구가 됩니다.</li>
+<li><a href="../../ds-ai/statistical-foundations/index.html">데이터 사이언스의 통계적 기초</a>: 이 과목의 확률론을 바탕으로 데이터 사이언스의 통계 모형을 엄밀하게 다룹니다.</li>
+</ul>
+<hr>
+<section id="연결되는-개념" class="level3">
+<h3 class="anchored" data-anchor-id="연결되는-개념">연결되는 개념</h3>
+<ul>
+<li><span class="math inline">\(\leftarrow\)</span> <strong>이전 개념:</strong> <a href="../../stats/index.html">과목 전체 목차</a></li>
+<li><span class="math inline">\(\rightarrow\)</span> <strong>다음 개념:</strong> 1 σ-대수와 측도 (추후 작성 예정)</li>
+</ul>
 
 
+</section>
+</section>
 
-</main> <!-- /main -->
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>G.-L. Leclerc de Buffon, “Essai d’arithmétique morale”, <em>Histoire naturelle, générale et particulière, Supplément</em> 4, Paris: Imprimerie royale, 1777.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>G. Vitali, <em>Sul problema della misura dei gruppi di punti di una retta</em>, Bologna: Tipografia Gamberini e Parmeggiani, 1905.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>H. Lebesgue, “Intégrale, longueur, aire”, <em>Annali di Matematica Pura ed Applicata</em> 7(1), 1902, 231–359.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>A. N. Kolmogorov, <em>Grundbegriffe der Wahrscheinlichkeitsrechnung</em>, Berlin: Springer, 1933.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main> <!-- /main -->
 <script>
 document.addEventListener("DOMContentLoaded", function() {
   const categoryLinks = {
