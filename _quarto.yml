@@ -541,11 +541,48 @@ website:
     - id: "stats-measure-prob"
       title: "측도론적 확률론"
       style: "docked"
-      collapse-level: 4
+      collapse-level: 2
       search: true
       contents:
         - href: stats/measure-prob/index.qmd
-          contents: "stats/measure-prob/**"
+          contents:
+            - section: "1부 측도와 적분"
+              contents:
+                - auto: "stats/measure-prob/01-sigma-algebras-and-measures"
+                - auto: "stats/measure-prob/02-construction-of-measures"
+                - auto: "stats/measure-prob/03-measurable-functions-integration"
+                - auto: "stats/measure-prob/04-densities-image-measures"
+                - auto: "stats/measure-prob/05-product-measures-fubini"
+                - auto: "stats/measure-prob/06-lp-spaces"
+            - section: "2부 확률공간과 확률변수"
+              contents:
+                - auto: "stats/measure-prob/07-probability-spaces"
+                - auto: "stats/measure-prob/08-random-variables-distributions"
+                - auto: "stats/measure-prob/09-expectation-moments"
+                - auto: "stats/measure-prob/10-important-distributions"
+                - auto: "stats/measure-prob/11-independence"
+            - section: "3부 극한정리"
+              contents:
+                - auto: "stats/measure-prob/12-inequalities-zero-one"
+                - auto: "stats/measure-prob/13-convergence-of-random-variables"
+                - auto: "stats/measure-prob/14-laws-of-large-numbers"
+                - auto: "stats/measure-prob/15-weak-convergence"
+                - auto: "stats/measure-prob/16-characteristic-functions"
+                - auto: "stats/measure-prob/17-central-limit-theorem"
+                - auto: "stats/measure-prob/18-uniform-integrability"
+                - auto: "stats/measure-prob/19-large-deviations"
+            - section: "4부 조건부 기대값과 마틴게일"
+              contents:
+                - auto: "stats/measure-prob/20-radon-nikodym"
+                - auto: "stats/measure-prob/21-conditional-expectation"
+                - auto: "stats/measure-prob/22-regular-conditional-distributions"
+                - auto: "stats/measure-prob/23-stochastic-processes-basics"
+                - auto: "stats/measure-prob/24-martingales"
+            - section: "5부 마르코프 연쇄와 확률과정"
+              contents:
+                - auto: "stats/measure-prob/25-markov-chains"
+                - auto: "stats/measure-prob/26-ergodic-theory"
+                - auto: "stats/measure-prob/27-poisson-brownian"
     - id: "stats-stochastic-convergence"
       title: "확률적 수렴과 오차 분석"
       style: "docked"

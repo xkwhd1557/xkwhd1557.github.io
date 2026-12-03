@@ -327,3 +327,65 @@ h3.home-category {
 #quarto-sidebar .sidebar-section.depth2 .sidebar-link.active .menu-text {
   font-weight: 600;
 }
+
+/* ---------------------------------------------------------------
+   부(part) 라벨이 있는 과목 사이드바 (측도론적 확률론)
+   과목명 > 1부 (링크 없는 작은 머리말) > 1 장 > 1.1 절
+   아직 장이 없는 부는 옅은 색으로 표시합니다.
+   사이드바에 링크 없는 부 라벨이 있을 때만 적용되므로
+   다른 과목의 사이드바에는 영향이 없습니다.
+   --------------------------------------------------------------- */
+#quarto-sidebar:has(.sidebar-section.depth1 > li > .sidebar-item-container > a.sidebar-item-text:not([href]), .sidebar-section.depth1 > li > span.sidebar-item-text) {
+  /* 부 */
+  .sidebar-section.depth1 > li {
+    margin-top: 0.9rem;
+  }
+  .sidebar-section.depth1 > li > .sidebar-item-container .menu-text {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #2b7a78;
+  }
+  /* 아직 장이 하나도 없는 부: 같은 모양, 옅은 색 */
+  .sidebar-section.depth1 > li > span.sidebar-item-text {
+    display: block;
+    padding-top: 0.1rem;
+    padding-bottom: 0.1rem;
+  }
+  .sidebar-section.depth1 > li > span.sidebar-item-text .menu-text {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #9bbfbd;
+  }
+
+  /* 장 */
+  .sidebar-section.depth2 {
+    margin: 0.2rem 0 0 0;
+    padding-left: 0;
+    border-left: none;
+  }
+  .sidebar-section.depth2 > li {
+    margin-top: 0.35rem;
+  }
+  .sidebar-section.depth2 > li > .sidebar-item-container .menu-text {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #17252a;
+  }
+
+  /* 절 */
+  .sidebar-section.depth3 {
+    margin: 0.2rem 0 0.4rem 0.2rem;
+    padding-left: 0.8rem;
+    border-left: 2px solid #cfe6e5;
+  }
+  .sidebar-section.depth3 .menu-text {
+    font-size: 0.87rem;
+    font-weight: 400;
+    color: #4a5a5e;
+  }
+  .sidebar-section.depth3 .sidebar-link.active .menu-text {
+    font-weight: 600;
+  }
+}
