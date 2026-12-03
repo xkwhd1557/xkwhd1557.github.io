@@ -12,6 +12,10 @@ sidebar: false
 
 ::: {.subject-grid}
 ::: {.subject-card}
+### [대학 수학 입문](math-intro/index.qmd)
+[![대학 수학 입문](../images/placeholder.svg)](math-intro/index.qmd)
+:::
+::: {.subject-card}
 ### [해석학](analysis/index.qmd)
 [![해석학](../images/placeholder.svg)](analysis/index.qmd)
 :::

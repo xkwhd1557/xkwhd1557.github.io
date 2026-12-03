@@ -27,6 +27,8 @@ website:
             href: math/index.qmd
           - text: "---"
           - text: "기초 (Foundations)"
+          - text: "대학 수학 입문"
+            href: math/math-intro/index.qmd
           - text: "해석학"
             href: math/analysis/index.qmd
           - text: "선형대수학"
@@ -286,6 +288,14 @@ website:
         href: https://github.com/xkwhd1557/xkwhd1557.github.io
 
   sidebar:
+    - id: "math-math-intro"
+      title: "대학 수학 입문"
+      style: "docked"
+      collapse-level: 4
+      search: true
+      contents:
+        - href: math/math-intro/index.qmd
+          contents: "math/math-intro/**"
     - id: "math-analysis"
       title: "해석학"
       style: "docked"

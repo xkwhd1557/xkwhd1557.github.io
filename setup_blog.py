@@ -15,6 +15,7 @@ CATEGORIES = [
         "en_title": "Mathematics",
         "levels": [
             ("기초 (Foundations)", [
+                ("math-intro", "대학 수학 입문"),
                 ("analysis", "해석학"),
                 ("linear-algebra", "선형대수학"),
                 ("discrete-math", "이산수학"),

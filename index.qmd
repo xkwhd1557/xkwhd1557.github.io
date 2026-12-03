@@ -34,6 +34,10 @@ listing:
 
 ::: {.subject-grid}
 ::: {.subject-card}
+#### [대학 수학 입문](math/math-intro/index.qmd)
+[![대학 수학 입문](images/placeholder.svg)](math/math-intro/index.qmd)
+:::
+::: {.subject-card}
 #### [해석학](math/analysis/index.qmd)
 [![해석학](images/placeholder.svg)](math/analysis/index.qmd)
 :::
