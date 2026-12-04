@@ -94,7 +94,7 @@ categories: ["수학", "대학 수학 입문"]
 
 ### 연결되는 개념
 * $\leftarrow$ **이전 개념:** [1.2 공리, 정의, 정리, 증명](02-axioms-definitions-theorems.qmd)
-* $\rightarrow$ **다음 개념:** 2 논리: 수학의 문법 (추후 작성 예정)
+* $\rightarrow$ **다음 개념:** [2 논리: 수학의 문법](../02-logic/index.qmd)
 
 [^msc]: E. Dunne, K. Hulek, "Mathematics Subject Classification 2020", *EMS Newsletter* 115, 2020, 5–6. 분류 전체는 https://msc2020.org 에서 볼 수 있습니다.
 

@@ -299,11 +299,43 @@ website:
     - id: "math-analysis"
       title: "해석학"
       style: "docked"
-      collapse-level: 4
+      collapse-level: 2
       search: true
       contents:
         - href: math/analysis/index.qmd
-          contents: "math/analysis/**"
+          contents:
+            - section: "1부 일변수 해석학"
+              contents:
+                - auto: "math/analysis/01-real-numbers"
+                - auto: "math/analysis/02-complex-numbers-polynomials"
+                - auto: "math/analysis/03-limits-of-sequences"
+                - auto: "math/analysis/04-subsequences-completeness"
+                - auto: "math/analysis/05-series"
+                - auto: "math/analysis/06-continuous-functions"
+                - auto: "math/analysis/07-differentiation"
+                - auto: "math/analysis/08-riemann-integral"
+                - auto: "math/analysis/09-sequences-of-functions"
+                - auto: "math/analysis/10-stirling-gamma"
+            - section: "2부 다변수 해석학"
+              contents:
+                - auto: "math/analysis/11-metric-spaces"
+                - auto: "math/analysis/12-topology-of-metric-spaces"
+                - auto: "math/analysis/13-continuity-in-metric-spaces"
+                - auto: "math/analysis/14-normed-spaces"
+                - auto: "math/analysis/15-multivariable-differentiation"
+                - auto: "math/analysis/16-higher-derivatives-extrema"
+                - auto: "math/analysis/17-inverse-implicit-functions"
+                - auto: "math/analysis/18-curves-line-integrals"
+                - auto: "math/analysis/19-multiple-integrals"
+            - section: "3부 벡터 해석과 푸리에 해석 개론"
+              contents:
+                - auto: "math/analysis/20-simply-connected-domains"
+                - auto: "math/analysis/21-mollifiers-partition-of-unity"
+                - auto: "math/analysis/22-submanifolds"
+                - auto: "math/analysis/23-surface-integrals-divergence-theorem"
+                - auto: "math/analysis/24-fourier-series"
+                - auto: "math/analysis/25-hilbert-spaces-l2"
+                - auto: "math/analysis/26-fourier-transform"
     - id: "math-linear-algebra"
       title: "선형대수학"
       style: "docked"
