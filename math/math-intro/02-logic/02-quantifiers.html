@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-04">
+<meta name="description" content="변수가 들어간 문장인 명제함수와 전칭 양화사 ∀, 존재 양화사 ∃를 정의하고, 양화사의 순서에 따라 뜻이 어떻게 달라지는지, 양화사가 여러 개 들어간 문장을 어떻게 부정하는지 유계와 연속의 예로 연습합니다.">
+
+<title>2.2 양화사: ‘모든’과 ‘어떤’ – Study Archive</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../math/math-intro/03-sets-and-functions/index.html" rel="next">
+<link href="../../../math/math-intro/02-logic/01-propositions-and-connectives.html" rel="prev">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-d741fbf684bae6235bc295f2a21d46f9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="2.2 양화사: ‘모든’과 ‘어떤’ – Study Archive">
+<meta property="og:description" content="변수가 들어간 문장인 명제함수와 전칭 양화사 ∀, 존재 양화사 ∃를 정의하고, 양화사의 순서에 따라 뜻이 어떻게 달라지는지, 양화사가 여러 개 들어간 문장을 어떻게 부정하는지 유계와 연속의 예로 연습합니다.">
+<meta property="og:site_name" content="Study Archive">
+<meta name="twitter:title" content="2.2 양화사: ‘모든’과 ‘어떤’ – Study Archive">
+<meta name="twitter:description" content="변수가 들어간 문장인 명제함수와 전칭 양화사 ∀, 존재 양화사 ∃를 정의하고, 양화사의 순서에 따라 뜻이 어떻게 달라지는지, 양화사가 여러 개 들어간 문장을 어떻게 부정하는지 유계와 연속의 예로 연습합니다.">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Study Archive</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../articles/index.html"> 
+<span class="menu-text">일반 아티클</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">수학</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-">    
+        <li>
+    <a class="dropdown-item" href="../../../math/index.html">
+ <span class="dropdown-text">📋 수학 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../math/math-intro/index.html">
+ <span class="dropdown-text">대학 수학 입문</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/analysis/index.html">
+ <span class="dropdown-text">해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/linear-algebra/index.html">
+ <span class="dropdown-text">선형대수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/discrete-math/index.html">
+ <span class="dropdown-text">이산수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/math-programming/index.html">
+ <span class="dropdown-text">수학적 프로그래밍 (Python)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/latex/index.html">
+ <span class="dropdown-text">LaTeX</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/scientific-writing/index.html">
+ <span class="dropdown-text">수학 학술 논문 작성법</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/math-toolkit/index.html">
+ <span class="dropdown-text">수학 계산 툴킷</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 수학 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../math/complex-analysis/index.html">
+ <span class="dropdown-text">복소해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/ode/index.html">
+ <span class="dropdown-text">상미분방정식</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/dynamical-systems/index.html">
+ <span class="dropdown-text">동적 시스템</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/measure-theory/index.html">
+ <span class="dropdown-text">측도론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/pde-intro/index.html">
+ <span class="dropdown-text">기초 편미분방정식</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/general-topology/index.html">
+ <span class="dropdown-text">일반위상수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/algebra/index.html">
+ <span class="dropdown-text">대수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/number-theory/index.html">
+ <span class="dropdown-text">정수론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/geometry/index.html">
+ <span class="dropdown-text">기하학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/mathematical-logic/index.html">
+ <span class="dropdown-text">수리논리학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/set-theory/index.html">
+ <span class="dropdown-text">공리적 집합론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/numerical-methods/index.html">
+ <span class="dropdown-text">수치적 방법론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/optimization/index.html">
+ <span class="dropdown-text">수학적 최적화</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../math/functional-analysis/index.html">
+ <span class="dropdown-text">함수해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/topological-vector-spaces/index.html">
+ <span class="dropdown-text">위상벡터공간론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/pde-advanced/index.html">
+ <span class="dropdown-text">편미분방정식</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/manifold-analysis/index.html">
+ <span class="dropdown-text">다양체 해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/rkhs/index.html">
+ <span class="dropdown-text">RKHS 이론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/differential-geometry/index.html">
+ <span class="dropdown-text">미분기하학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/numerical-ode/index.html">
+ <span class="dropdown-text">수치적 상미분방정식</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/scientific-computing/index.html">
+ <span class="dropdown-text">과학계산</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/inverse-problems/index.html">
+ <span class="dropdown-text">역문제</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--1" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">확률과 통계</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--1">    
+        <li>
+    <a class="dropdown-item" href="../../../stats/index.html">
+ <span class="dropdown-text">📋 확률과 통계 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../stats/prob-theory/index.html">
+ <span class="dropdown-text">기초 확률론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/basic-stats/index.html">
+ <span class="dropdown-text">기초 통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/linear-models/index.html">
+ <span class="dropdown-text">기초 선형 모델</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stat-programming/index.html">
+ <span class="dropdown-text">통계적 프로그래밍</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../stats/measure-prob/index.html">
+ <span class="dropdown-text">측도론적 확률론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stochastic-convergence/index.html">
+ <span class="dropdown-text">확률적 수렴과 오차 분석</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stochastic-processes/index.html">
+ <span class="dropdown-text">확률과정론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/math-stats/index.html">
+ <span class="dropdown-text">수리통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stochastic-simulation/index.html">
+ <span class="dropdown-text">확률적 시뮬레이션</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/actuarial-math/index.html">
+ <span class="dropdown-text">보험수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/prob-toolkit/index.html">
+ <span class="dropdown-text">확률 계산 툴킷</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../stats/stochastic-calculus/index.html">
+ <span class="dropdown-text">확률해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/markov-processes/index.html">
+ <span class="dropdown-text">마르코프 프로세스</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/diffusion-models/index.html">
+ <span class="dropdown-text">디퓨전 모델</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/gaussian-processes/index.html">
+ <span class="dropdown-text">가우시안 프로세스</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/non-euclidean-stats/index.html">
+ <span class="dropdown-text">비유클리드 통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stats-for-stoch-proc/index.html">
+ <span class="dropdown-text">확률과정의 통계추론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/nonparametric-stats/index.html">
+ <span class="dropdown-text">비모수 통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/topological-data-analysis/index.html">
+ <span class="dropdown-text">위상수학적 데이터 분석</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/statistical-learning-theory/index.html">
+ <span class="dropdown-text">통계적 학습 이론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/statistical-inverse-problems/index.html">
+ <span class="dropdown-text">통계적 역문제</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/statistical-modelling/index.html">
+ <span class="dropdown-text">통계적 모델링</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/asymptotic-statistics/index.html">
+ <span class="dropdown-text">점근 통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/time-series-foundations/index.html">
+ <span class="dropdown-text">시계열 분석의 통계적 기초</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--2" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">컴퓨터 공학</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--2">    
+        <li>
+    <a class="dropdown-item" href="../../../cs/index.html">
+ <span class="dropdown-text">📋 컴퓨터 공학 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../cs/cs-intro/index.html">
+ <span class="dropdown-text">컴퓨터 과학 원론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../cs/c-programming/index.html">
+ <span class="dropdown-text">C언어</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../cs/algorithms-data-structures/index.html">
+ <span class="dropdown-text">알고리즘과 자료구조</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../cs/theoretical-cs/index.html">
+ <span class="dropdown-text">이론 컴퓨터과학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../cs/database-systems/index.html">
+ <span class="dropdown-text">데이터베이스 시스템</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../cs/formal-systems/index.html">
+ <span class="dropdown-text">형식 시스템</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../cs/advanced/index.html">
+ <span class="dropdown-text">심화 과정 (준비 중)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-ai" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">데이터 사이언스·AI</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-ai">    
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/index.html">
+ <span class="dropdown-text">📋 데이터 사이언스·AI 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/ds-intro/index.html">
+ <span class="dropdown-text">데이터 사이언스 개론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/ds-society/index.html">
+ <span class="dropdown-text">데이터 사이언스와 사회</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/ai-math-intro/index.html">
+ <span class="dropdown-text">고등학교 인공지능 수학</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/numerical-optimization/index.html">
+ <span class="dropdown-text">수치적 방법론과 최적화</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/machine-learning/index.html">
+ <span class="dropdown-text">머신러닝</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/deep-learning-cv/index.html">
+ <span class="dropdown-text">딥러닝과 컴퓨터 비전</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/ai-intro/index.html">
+ <span class="dropdown-text">인공지능 원론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/data-analysis-inference/index.html">
+ <span class="dropdown-text">수리적 데이터 분석과 통계적 추론</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/statistical-foundations/index.html">
+ <span class="dropdown-text">데이터 사이언스의 통계적 기초</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/mathematical-foundations/index.html">
+ <span class="dropdown-text">머신러닝의 수리적 기초</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/advanced-linear-algebra/index.html">
+ <span class="dropdown-text">데이터 사이언스를 위한 선형대수학</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--3" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">경영/경제</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--3">    
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/index.html">
+ <span class="dropdown-text">📋 경영/경제 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/biz-intro/index.html">
+ <span class="dropdown-text">경영학 원론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/econ-intro/index.html">
+ <span class="dropdown-text">경제학 원론</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/accounting/index.html">
+ <span class="dropdown-text">회계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/production-logistics/index.html">
+ <span class="dropdown-text">생산물류관리</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/decision-theory/index.html">
+ <span class="dropdown-text">의사결정론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/microeconomics/index.html">
+ <span class="dropdown-text">미시경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/macroeconomics/index.html">
+ <span class="dropdown-text">거시경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/finance-investment/index.html">
+ <span class="dropdown-text">재무와 투자론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/monetary-economics/index.html">
+ <span class="dropdown-text">화폐금융론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/labor-economics/index.html">
+ <span class="dropdown-text">노동경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/game-theory/index.html">
+ <span class="dropdown-text">게임이론 개론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/supply-chain/index.html">
+ <span class="dropdown-text">공급망 관리 (SCM)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/market-research/index.html">
+ <span class="dropdown-text">시장조사론의 기초</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/time-series/index.html">
+ <span class="dropdown-text">시계열 분석</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/econometrics/index.html">
+ <span class="dropdown-text">계량경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/insurance-economics/index.html">
+ <span class="dropdown-text">보험경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/quantitative-risk/index.html">
+ <span class="dropdown-text">계량 리스크 관리</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/corporate-finance/index.html">
+ <span class="dropdown-text">기업재무론</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--4" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">의학통계·바이오메트리</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--4">    
+        <li>
+    <a class="dropdown-item" href="../../../biostat/index.html">
+ <span class="dropdown-text">📋 의학통계·바이오메트리 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biostat/biostat-intro/index.html">
+ <span class="dropdown-text">의학통계학 개론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biostat/epidemiology/index.html">
+ <span class="dropdown-text">역학 연구방법론</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biostat/clinical-trials/index.html">
+ <span class="dropdown-text">임상시험 통계방법론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biostat/survival-analysis/index.html">
+ <span class="dropdown-text">생존분석</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biostat/bioinformatics/index.html">
+ <span class="dropdown-text">생물정보통계학</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biostat/causal-inference/index.html">
+ <span class="dropdown-text">인과추론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biostat/longitudinal-data/index.html">
+ <span class="dropdown-text">종단적 데이터 분석</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-language" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">🌐 Language</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-language">    
+        <li>
+    <a class="dropdown-item" href="../../../index.html">
+ <span class="dropdown-text">한국어 (KO)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../lang/en-coming-soon.html">
+ <span class="dropdown-text">English (EN)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../lang/de-coming-soon.html">
+ <span class="dropdown-text">Deutsch (DE)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/xkwhd1557/xkwhd1557.github.io"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../math/math-intro/index.html">대학 수학 입문(Introduction to Mathematics)</a></li><li class="breadcrumb-item"><a href="../../../math/math-intro/02-logic/index.html">2 논리: 수학의 문법</a></li><li class="breadcrumb-item"><a href="../../../math/math-intro/02-logic/02-quantifiers.html">2.2 양화사: ‘모든’과 ‘어떤’</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../math/math-intro/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">대학 수학 입문(Introduction to Mathematics)</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="true" aria-label="Toggle section: 대학 수학 입문(Introduction to Mathematics)">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../math/math-intro/01-what-is-mathematics/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">1 수학이라는 학문</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: 1 수학이라는 학문">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../math/math-intro/01-what-is-mathematics/01-school-vs-university-math.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.1 고등학교 수학과 대학 수학</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../math/math-intro/01-what-is-mathematics/02-axioms-definitions-theorems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.2 공리, 정의, 정리, 증명</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../math/math-intro/01-what-is-mathematics/03-map-of-mathematics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.3 수학의 분야 지도</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../math/math-intro/02-logic/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">2 논리: 수학의 문법</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: 2 논리: 수학의 문법">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../math/math-intro/02-logic/01-propositions-and-connectives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.1 명제와 논리 연결사</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../math/math-intro/02-logic/02-quantifiers.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">2.2 양화사: ‘모든’과 ‘어떤’</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../math/math-intro/03-sets-and-functions/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">3 집합과 함수</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: 3 집합과 함수">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../math/math-intro/03-sets-and-functions/01-sets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.1 집합과 집합 연산</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../math/math-intro/03-sets-and-functions/02-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.2 함수</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../math/math-intro/03-sets-and-functions/03-equivalence-relations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.3 동치관계와 나머지</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../math/math-intro/04-proofs/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">4 증명하는 방법</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: 4 증명하는 방법">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../math/math-intro/04-proofs/01-direct-and-contrapositive.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.1 직접 증명과 대우 증명</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../math/math-intro/04-proofs/02-contradiction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.2 귀류법</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../math/math-intro/04-proofs/03-induction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.3 수학적 귀납법</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../math/math-intro/04-proofs/04-existence-and-uniqueness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.4 존재와 유일성</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../math/math-intro/05-number-systems/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">5 수 체계 다시 보기</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: 5 수 체계 다시 보기">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../math/math-intro/05-number-systems/01-peano.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.1 자연수와 페아노 공리</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../math/math-intro/05-number-systems/02-primes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.2 소수와 소인수분해</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../math/math-intro/05-number-systems/03-integers-and-rationals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.3 정수와 유리수</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../math/math-intro/05-number-systems/04-reals-and-complex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.4 실수와 복소수</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../math/math-intro/06-algebraic-structures/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">6 연산의 구조 맛보기</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: 6 연산의 구조 맛보기">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../math/math-intro/06-algebraic-structures/01-groups.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.1 군</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../math/math-intro/06-algebraic-structures/02-rings-and-fields.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.2 환과 체</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#들어가며" id="toc-들어가며" class="nav-link active" data-scroll-target="#들어가며">들어가며</a></li>
+  <li><a href="#변수가-들어간-문장-명제함수" id="toc-변수가-들어간-문장-명제함수" class="nav-link" data-scroll-target="#변수가-들어간-문장-명제함수">변수가 들어간 문장: 명제함수</a></li>
+  <li><a href="#모든과-어떤" id="toc-모든과-어떤" class="nav-link" data-scroll-target="#모든과-어떤">‘모든’과 ‘어떤’</a>
+  <ul class="collapse">
+  <li><a href="#유일하게-존재한다" id="toc-유일하게-존재한다" class="nav-link" data-scroll-target="#유일하게-존재한다">유일하게 존재한다</a></li>
+  </ul></li>
+  <li><a href="#순서가-바뀌면-뜻이-바뀝니다" id="toc-순서가-바뀌면-뜻이-바뀝니다" class="nav-link" data-scroll-target="#순서가-바뀌면-뜻이-바뀝니다">순서가 바뀌면 뜻이 바뀝니다</a></li>
+  <li><a href="#양화사가-들어간-문장의-부정" id="toc-양화사가-들어간-문장의-부정" class="nav-link" data-scroll-target="#양화사가-들어간-문장의-부정">양화사가 들어간 문장의 부정</a>
+  <ul class="collapse">
+  <li><a href="#예-유계인-수열" id="toc-예-유계인-수열" class="nav-link" data-scroll-target="#예-유계인-수열">예: 유계인 수열</a></li>
+  <li><a href="#예-한-점에서의-연속" id="toc-예-한-점에서의-연속" class="nav-link" data-scroll-target="#예-한-점에서의-연속">예: 한 점에서의 연속</a></li>
+  </ul></li>
+  <li><a href="#말로-쓴-문장을-기호로-옮기기" id="toc-말로-쓴-문장을-기호로-옮기기" class="nav-link" data-scroll-target="#말로-쓴-문장을-기호로-옮기기">말로 쓴 문장을 기호로 옮기기</a></li>
+  <li><a href="#정리" id="toc-정리" class="nav-link" data-scroll-target="#정리">정리</a>
+  <ul class="collapse">
+  <li><a href="#연결되는-개념" id="toc-연결되는-개념" class="nav-link" data-scroll-target="#연결되는-개념">연결되는 개념</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../math/math-intro/index.html">대학 수학 입문(Introduction to Mathematics)</a></li><li class="breadcrumb-item"><a href="../../../math/math-intro/02-logic/index.html">2 논리: 수학의 문법</a></li><li class="breadcrumb-item"><a href="../../../math/math-intro/02-logic/02-quantifiers.html">2.2 양화사: ‘모든’과 ‘어떤’</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">2.2 양화사: ‘모든’과 ‘어떤’</h1>
+<p class="subtitle lead">2장 논리: 수학의 문법 · 무한히 많은 대상에 대해 한꺼번에 말하기</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">수학</div>
+    <div class="quarto-category">대학 수학 입문</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    변수가 들어간 문장인 명제함수와 전칭 양화사 ∀, 존재 양화사 ∃를 정의하고, 양화사의 순서에 따라 뜻이 어떻게 달라지는지, 양화사가 여러 개 들어간 문장을 어떻게 부정하는지 유계와 연속의 예로 연습합니다.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 4, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="들어가며" class="level2">
+<h2 class="anchored" data-anchor-id="들어가며">들어가며</h2>
+<p>지난 절에서 “<span class="math inline">\(x\)</span>는 짝수이다”는 <span class="math inline">\(x\)</span>가 정해지기 전까지 명제가 아니라고 했습니다. 그런데 수학에서 정말로 하고 싶은 말은 대개 이런 문장들로 이루어져 있습니다. “<strong>모든</strong> 정수 <span class="math inline">\(n\)</span>에 대하여 <span class="math inline">\(n(n+1)\)</span>은 짝수이다”, “<span class="math inline">\(x^2 = 2\)</span>를 만족하는 실수 <span class="math inline">\(x\)</span>가 <strong>존재한다</strong>”처럼요. 변수가 들어간 문장 앞에 “모든”이나 “존재한다”를 붙이면, 무한히 많은 대상에 대해 한 번에 참·거짓을 따질 수 있는 명제가 됩니다.</p>
+<p>이 절에서는 이 두 낱말, 즉 <strong>양화사</strong>를 정확하게 다룹니다. 1.1에서 만난 “모든 학생이 어떤 책을 읽었다”의 두 가지 뜻을 기호로 구분해 보고, 양화사가 여러 개 겹친 문장을 실수 없이 부정하는 방법을 익힙니다. 마지막 기술은 해석학에서 극한과 연속을 다룰 때 매일같이 쓰게 됩니다.</p>
+</section>
+<section id="변수가-들어간-문장-명제함수" class="level2">
+<h2 class="anchored" data-anchor-id="변수가-들어간-문장-명제함수">변수가 들어간 문장: 명제함수</h2>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>정의 2.2.1 (명제함수)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>대상들의 모임 <span class="math inline">\(X\)</span>가 주어져 있고, 문장 <span class="math inline">\(P(x)\)</span>가 <span class="math inline">\(X\)</span>의 원소 <span class="math inline">\(x\)</span>를 하나 정할 때마다 명제가 된다고 하자. 이때 <span class="math inline">\(P\)</span>를 <span class="math inline">\(X\)</span> 위의 <strong>명제함수</strong>(propositional function) 또는 <strong>술어</strong>(predicate)라 하고, <span class="math inline">\(X\)</span>를 <span class="math inline">\(P\)</span>의 <strong>논의 영역</strong>(domain of discourse)이라 한다.</p>
+</div>
+</div>
+<p>예를 들어 정수 전체 <span class="math inline">\(\mathbb{Z}\)</span> 위에서 <span class="math inline">\(P(n)\)</span>을 “<span class="math inline">\(n\)</span>은 짝수이다”라고 하면, <span class="math inline">\(P(4)\)</span>는 참인 명제이고 <span class="math inline">\(P(7)\)</span>은 거짓인 명제입니다. 명제함수는 대상을 넣으면 참이나 거짓을 내놓는 함수라고 생각하면 됩니다.</p>
+<p>여기서 “대상들의 모임”이라고 부른 것이 <strong>집합</strong>입니다. 집합의 정확한 이야기는 3장에서 하고, 지금은 정수 전체 <span class="math inline">\(\mathbb{Z}\)</span>, 자연수 전체 <span class="math inline">\(\mathbb{N}\)</span>, 실수 전체 <span class="math inline">\(\mathbb{R}\)</span> 같은 익숙한 모임을 떠올리시면 충분합니다. 이 과목에서 <span class="math inline">\(\mathbb{N}\)</span>은 <span class="math inline">\(1, 2, 3, \dots\)</span>을 뜻합니다.</p>
+<p>변수가 두 개 이상인 명제함수도 같은 방식으로 생각할 수 있습니다. 실수 <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>에 대해 “<span class="math inline">\(y &gt; x\)</span>”는 두 변수를 모두 정해야 명제가 되는 명제함수입니다.</p>
+</section>
+<section id="모든과-어떤" class="level2">
+<h2 class="anchored" data-anchor-id="모든과-어떤">‘모든’과 ‘어떤’</h2>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>정의 2.2.2 (전칭 양화사와 존재 양화사)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(P\)</span>가 <span class="math inline">\(X\)</span> 위의 명제함수일 때 다음과 같이 명제를 정의한다.</p>
+<ul>
+<li><span class="math inline">\(\forall x \in X : P(x)\)</span> — “<span class="math inline">\(X\)</span>의 모든 <span class="math inline">\(x\)</span>에 대하여 <span class="math inline">\(P(x)\)</span>이다.” <span class="math inline">\(X\)</span>의 <strong>모든</strong> 원소 <span class="math inline">\(x\)</span>에 대해 <span class="math inline">\(P(x)\)</span>가 참일 때 참이고, 그렇지 않으면 거짓이다.</li>
+<li><span class="math inline">\(\exists x \in X : P(x)\)</span> — “<span class="math inline">\(P(x)\)</span>를 만족하는 <span class="math inline">\(x \in X\)</span>가 존재한다.” <span class="math inline">\(P(x)\)</span>가 참이 되는 <span class="math inline">\(x \in X\)</span>가 <strong>적어도 하나</strong> 있을 때 참이고, 그렇지 않으면 거짓이다.</li>
+</ul>
+<p><span class="math inline">\(\forall\)</span>을 <strong>전칭 양화사</strong>(universal quantifier), <span class="math inline">\(\exists\)</span>를 <strong>존재 양화사</strong>(existential quantifier)라 한다.</p>
+</div>
+</div>
+<p>기호 <span class="math inline">\(\forall\)</span>은 “모든”을 뜻하는 영어 <em>All</em>의 A를, <span class="math inline">\(\exists\)</span>는 “존재한다”를 뜻하는 <em>Exists</em>의 E를 뒤집은 모양입니다. 콜론 대신 쉼표를 쓰거나 괄호로 묶는 교재도 있지만 뜻은 같습니다.</p>
+<p>지금까지 본 문장들을 기호로 옮겨 보겠습니다.</p>
+<ul>
+<li>명제 1.1.1: <span class="math inline">\(\forall n \in \mathbb{Z} : n(n+1)\)</span>은 짝수이다. (참)</li>
+<li>오일러의 다항식: <span class="math inline">\(\exists n \in \mathbb{N} : n^2 + n + 41\)</span>은 소수가 아니다. (참. <span class="math inline">\(n = 40\)</span>이 그런 예입니다.)</li>
+<li>정리 1.2.3: <span class="math inline">\(P_1 \neq P_2\)</span>인 모든 점 <span class="math inline">\(P_1, P_2 \in E\)</span>에 대하여, <span class="math inline">\(P_1 \in L\)</span>이고 <span class="math inline">\(P_2 \in L\)</span>인 직선 <span class="math inline">\(L\)</span>이 존재한다.</li>
+</ul>
+<p><span class="math inline">\(\exists\)</span> 문장이 참임을 보이려면 그런 <span class="math inline">\(x\)</span>를 <strong>하나만</strong> 찾아 보이면 됩니다. 반면 <span class="math inline">\(\forall\)</span> 문장이 참임을 보이려면 예를 아무리 많이 들어도 소용이 없고, 명제 1.1.1처럼 모든 경우를 한꺼번에 다루는 논증이 필요합니다. 1.1에서 페르마와 오일러의 예를 보며 느꼈던 차이가 바로 이 차이입니다.</p>
+<p>수학책에서는 양화사를 기호 대신 말로 쓰는 경우도 많습니다. 다음 표현들은 모두 같은 뜻입니다.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">기호</th>
+<th style="text-align: left;">한국어 표현</th>
+<th style="text-align: left;">영어 표현</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\forall x \in X\)</span></td>
+<td style="text-align: left;">모든 <span class="math inline">\(x \in X\)</span>에 대하여, 임의의 <span class="math inline">\(x \in X\)</span>에 대하여</td>
+<td style="text-align: left;">for all, for every, for any, for each</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\exists x \in X\)</span></td>
+<td style="text-align: left;">어떤 <span class="math inline">\(x \in X\)</span>가 존재하여, 적당한 <span class="math inline">\(x \in X\)</span>에 대하여</td>
+<td style="text-align: left;">there exists, there is, for some</td>
+</tr>
+</tbody>
+</table>
+<p>“임의의”라는 말에 주의하세요. 일상 언어에서는 “아무렇게나 하나 고른”이라는 느낌이지만, 수학에서 “임의의 <span class="math inline">\(x\)</span>에 대하여 <span class="math inline">\(P(x)\)</span>”는 “어떤 <span class="math inline">\(x\)</span>를 골라도 <span class="math inline">\(P(x)\)</span>”, 즉 <strong>모든</strong> <span class="math inline">\(x\)</span>에 대하여라는 뜻입니다.</p>
+<p>한 가지 더 알아 둘 것이 있습니다. 논의 영역이 비어 있으면 <span class="math inline">\(\forall x \in X : P(x)\)</span>는 <span class="math inline">\(P\)</span>가 무엇이든 참입니다. 확인해야 할 <span class="math inline">\(x\)</span>가 하나도 없으니 거짓이 될 방법이 없기 때문입니다. 2.1에서 본 “공허하게 참”과 같은 이야기입니다.</p>
+<section id="유일하게-존재한다" class="level3">
+<h3 class="anchored" data-anchor-id="유일하게-존재한다">유일하게 존재한다</h3>
+<p>“오직 하나 존재한다”는 따로 <span class="math inline">\(\exists!\, x \in X : P(x)\)</span>로 쓰기도 합니다. 이 문장은 두 가지를 함께 말합니다. <span class="math inline">\(P(x)\)</span>를 만족하는 <span class="math inline">\(x\)</span>가 <strong>있고</strong>(존재), 그런 <span class="math inline">\(x\)</span>가 두 개 이상은 <strong>없다</strong>(유일성)는 것입니다. 1.2에서 두 점을 지나는 직선의 존재만 증명하고 유일성을 미뤄 두었는데, 이 두 부분을 나누어 증명하는 방법은 4장에서 다룹니다.</p>
+</section>
+</section>
+<section id="순서가-바뀌면-뜻이-바뀝니다" class="level2">
+<h2 class="anchored" data-anchor-id="순서가-바뀌면-뜻이-바뀝니다">순서가 바뀌면 뜻이 바뀝니다</h2>
+<p>이제 1.1의 문장으로 돌아가 보겠습니다. 반 학생 전체를 <span class="math inline">\(S\)</span>, 책 전체를 <span class="math inline">\(B\)</span>라 하고, <span class="math inline">\(R(s, b)\)</span>를 “학생 <span class="math inline">\(s\)</span>가 책 <span class="math inline">\(b\)</span>를 읽었다”라고 하겠습니다. “모든 학생이 어떤 책 한 권을 읽었다”의 두 가지 뜻은 다음과 같이 구분됩니다.</p>
+<p><span class="math display">\[\text{(가)} \quad \forall s \in S \ \exists b \in B : R(s, b) \qquad\qquad \text{(나)} \quad \exists b \in B \ \forall s \in S : R(s, b)\]</span></p>
+<p>(가)는 “학생 하나하나마다, 그 학생이 읽은 책이 있다”는 뜻입니다. 학생마다 읽은 책이 달라도 됩니다. (나)는 “어떤 책 한 권이 있어서, 모든 학생이 그 책을 읽었다”는 뜻입니다. 모두가 읽은 같은 책이 있어야 합니다. 양화사를 왼쪽부터 차례로 읽으면 이 차이가 자연스럽게 드러납니다.</p>
+<p>수학의 예로 더 분명하게 보겠습니다.</p>
+<p><span class="math display">\[\text{(다)} \quad \forall x \in \mathbb{R} \ \exists y \in \mathbb{R} : y &gt; x \qquad\qquad \text{(라)} \quad \exists y \in \mathbb{R} \ \forall x \in \mathbb{R} : y &gt; x\]</span></p>
+<p>(다)는 참입니다. 어떤 실수 <span class="math inline">\(x\)</span>가 주어지든 <span class="math inline">\(y = x + 1\)</span>을 고르면 되니까요. (라)는 거짓입니다. (라)는 “모든 실수보다 큰 실수 <span class="math inline">\(y\)</span>가 있다”는 말인데, 어떤 <span class="math inline">\(y\)</span>를 고르든 <span class="math inline">\(x = y\)</span>로 두면 <span class="math inline">\(y &gt; x\)</span>가 성립하지 않습니다.</p>
+<p>두 문장의 차이는 <strong>무엇을 먼저 정하느냐</strong>에 있습니다. (다)에서는 <span class="math inline">\(x\)</span>가 먼저 주어지고 그다음에 <span class="math inline">\(y\)</span>를 고르므로, <span class="math inline">\(y\)</span>를 <span class="math inline">\(x\)</span>에 맞춰 고를 수 있습니다. 실제로 <span class="math inline">\(y = x + 1\)</span>은 <span class="math inline">\(x\)</span>에 따라 달라집니다. (라)에서는 <span class="math inline">\(y\)</span>를 먼저 정해야 하고, 그 하나의 <span class="math inline">\(y\)</span>가 뒤에 오는 모든 <span class="math inline">\(x\)</span>를 감당해야 합니다. 정리하면 이렇습니다.</p>
+<blockquote class="blockquote">
+<p><span class="math inline">\(\forall\)</span> 뒤에 나오는 <span class="math inline">\(\exists\)</span>는 앞에서 정해진 것에 따라 달라져도 된다.</p>
+</blockquote>
+<p>같은 종류의 양화사끼리는 순서를 바꿔도 뜻이 같습니다. <span class="math inline">\(\forall x \ \forall y\)</span>와 <span class="math inline">\(\forall y \ \forall x\)</span>는 같고, <span class="math inline">\(\exists x \ \exists y\)</span>와 <span class="math inline">\(\exists y \ \exists x\)</span>도 같습니다. 주의해야 하는 것은 <span class="math inline">\(\forall\)</span>과 <span class="math inline">\(\exists\)</span>가 섞여 있을 때입니다.</p>
+</section>
+<section id="양화사가-들어간-문장의-부정" class="level2">
+<h2 class="anchored" data-anchor-id="양화사가-들어간-문장의-부정">양화사가 들어간 문장의 부정</h2>
+<p>“모든 페르마 수는 소수이다”가 거짓이라는 것을 보이려면 무엇을 해야 했나요? 소수가 <strong>아닌</strong> 페르마 수를 하나 찾으면 됐습니다. 이 관찰을 일반적인 규칙으로 쓰면 다음과 같습니다.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>정리 2.2.3 (양화사의 부정)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> 위의 명제함수 <span class="math inline">\(P\)</span>에 대하여 다음이 성립한다. <span class="math display">\[\neg\big(\forall x \in X : P(x)\big) \equiv \exists x \in X : \neg P(x), \qquad \neg\big(\exists x \in X : P(x)\big) \equiv \forall x \in X : \neg P(x).\]</span></p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>증명
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\forall x \in X : P(x)\)</span>가 거짓이라는 것은 정의 2.2.2에 의해 “모든 <span class="math inline">\(x \in X\)</span>에 대해 <span class="math inline">\(P(x)\)</span>가 참”인 것은 아니라는 뜻이다. 즉 <span class="math inline">\(P(x)\)</span>가 거짓인 <span class="math inline">\(x \in X\)</span>, 다시 말해 <span class="math inline">\(\neg P(x)\)</span>가 참인 <span class="math inline">\(x \in X\)</span>가 적어도 하나 있다는 뜻이고, 이것이 곧 <span class="math inline">\(\exists x \in X : \neg P(x)\)</span>가 참이라는 뜻이다. 따라서 두 명제는 언제나 같은 진리값을 가진다.</p>
+<p>두 번째 식은 첫 번째 식의 <span class="math inline">\(P\)</span> 자리에 <span class="math inline">\(\neg P\)</span>를 넣고 양변을 부정한 뒤 <span class="math inline">\(\neg\neg P \equiv P\)</span>(정리 2.1.4)를 쓰면 얻는다. <span class="math inline">\(\blacksquare\)</span></p>
+</div>
+</div>
+</div>
+<p>즉 부정을 양화사 안으로 밀어 넣으면 <span class="math inline">\(\forall\)</span>은 <span class="math inline">\(\exists\)</span>로, <span class="math inline">\(\exists\)</span>는 <span class="math inline">\(\forall\)</span>로 바뀝니다. 논의 영역 <span class="math inline">\(X\)</span>는 그대로 둡니다. 양화사가 여러 개 겹쳐 있어도 이 규칙을 왼쪽부터 하나씩 적용하면 됩니다. 요령을 정리하면 다음과 같습니다.</p>
+<ol type="1">
+<li>맨 앞의 양화사부터 차례로 <span class="math inline">\(\forall \leftrightarrow \exists\)</span>를 바꾼다. 범위는 그대로 둔다.</li>
+<li>양화사를 다 지나 맨 안쪽에 남은 명제를 부정한다. 이때 2.1의 드모르간 법칙과 조건문의 부정을 쓴다.</li>
+</ol>
+<section id="예-유계인-수열" class="level3">
+<h3 class="anchored" data-anchor-id="예-유계인-수열">예: 유계인 수열</h3>
+<p>수열 <span class="math inline">\((a_n)\)</span>이 <strong>유계</strong>(bounded)라는 것은, 모든 항의 절댓값이 넘지 못하는 공통의 벽 <span class="math inline">\(M\)</span>이 있다는 뜻입니다.</p>
+<p><span class="math display">\[\exists M \in \mathbb{R} \ \forall n \in \mathbb{N} : |a_n| \leq M.\]</span></p>
+<p>이 문장을 부정해 보겠습니다. 요령대로 <span class="math inline">\(\exists\)</span>를 <span class="math inline">\(\forall\)</span>로, <span class="math inline">\(\forall\)</span>을 <span class="math inline">\(\exists\)</span>로 바꾸고 맨 안쪽의 <span class="math inline">\(|a_n| \leq M\)</span>을 <span class="math inline">\(|a_n| &gt; M\)</span>으로 바꾸면</p>
+<p><span class="math display">\[\forall M \in \mathbb{R} \ \exists n \in \mathbb{N} : |a_n| &gt; M.\]</span></p>
+<p>말로 풀면 “어떤 벽 <span class="math inline">\(M\)</span>을 세워도, 그 벽을 넘는 항이 하나는 있다”입니다. 예를 들어 <span class="math inline">\(a_n = n\)</span>이면 어떤 <span class="math inline">\(M\)</span>이 주어져도 <span class="math inline">\(M\)</span>보다 큰 자연수 <span class="math inline">\(n\)</span>을 하나 고를 수 있으니 이 수열은 유계가 아닙니다. 여기서도 <span class="math inline">\(n\)</span>은 <span class="math inline">\(M\)</span>에 따라 달라집니다. <span class="math inline">\(\forall\)</span> 뒤에 나오는 <span class="math inline">\(\exists\)</span>이기 때문입니다.</p>
+</section>
+<section id="예-한-점에서의-연속" class="level3">
+<h3 class="anchored" data-anchor-id="예-한-점에서의-연속">예: 한 점에서의 연속</h3>
+<p>해석학에서 함수 <span class="math inline">\(f\)</span>가 점 <span class="math inline">\(a\)</span>에서 <strong>연속</strong>이라는 것은 다음과 같이 정의합니다.</p>
+<p><span class="math display">\[\forall \varepsilon &gt; 0 \ \exists \delta &gt; 0 \ \forall x \in \mathbb{R} : \big(|x - a| &lt; \delta \Rightarrow |f(x) - f(a)| &lt; \varepsilon\big).\]</span></p>
+<p>이 문장이 왜 연속을 나타내는지는 <a href="../../../math/analysis/index.html">해석학</a>에서 자세히 다룹니다. 지금은 뜻을 몰라도 <strong>모양만으로</strong> 부정할 수 있다는 것을 확인해 보겠습니다. 여기서 <span class="math inline">\(\forall \varepsilon &gt; 0\)</span>은 “<span class="math inline">\(\varepsilon &gt; 0\)</span>인 모든 실수 <span class="math inline">\(\varepsilon\)</span>에 대하여”를 줄여 쓴 것이고, 부정할 때도 범위 <span class="math inline">\(\varepsilon &gt; 0\)</span>은 그대로 둡니다.</p>
+<ol type="1">
+<li>양화사 세 개를 차례로 바꾼다: <span class="math inline">\(\exists \varepsilon &gt; 0 \ \forall \delta &gt; 0 \ \exists x \in \mathbb{R}\)</span>.</li>
+<li>맨 안쪽의 조건문을 정리 2.1.4의 5번으로 부정한다: <span class="math inline">\(\neg(A \Rightarrow B) \equiv A \wedge \neg B\)</span>.</li>
+</ol>
+<p>그러면 “<span class="math inline">\(f\)</span>가 <span class="math inline">\(a\)</span>에서 연속이 아니다”는 다음과 같습니다.</p>
+<p><span class="math display">\[\exists \varepsilon &gt; 0 \ \forall \delta &gt; 0 \ \exists x \in \mathbb{R} : \big(|x - a| &lt; \delta \ \wedge \ |f(x) - f(a)| \geq \varepsilon\big).\]</span></p>
+<p>양화사가 세 개나 겹친 문장이지만, 규칙을 기계적으로 따르기만 하면 실수 없이 부정할 수 있습니다. 해석학을 처음 배울 때 많은 학생들이 이런 정의 앞에서 막히는데, 그 이유는 대개 내용이 어려워서가 아니라 문장의 문법이 익숙하지 않아서입니다. 이 절의 규칙을 손에 익혀 두면 그 부담이 크게 줄어듭니다.</p>
+</section>
+</section>
+<section id="말로-쓴-문장을-기호로-옮기기" class="level2">
+<h2 class="anchored" data-anchor-id="말로-쓴-문장을-기호로-옮기기">말로 쓴 문장을 기호로 옮기기</h2>
+<p>마지막으로, 말로 쓰인 수학 문장을 기호로 옮기는 연습을 하나 해 보겠습니다.</p>
+<blockquote class="blockquote">
+<p>2보다 큰 모든 짝수는 두 소수의 합으로 쓸 수 있다.</p>
+</blockquote>
+<p>이 문장에는 “모든”이 하나 숨어 있고, “쓸 수 있다”에 “존재한다”가 숨어 있습니다. 이를 드러내면</p>
+<p><span class="math display">\[\forall n \in \mathbb{N} : \Big( \big(n &gt; 2 \ \wedge\ n \text{은 짝수}\big) \Rightarrow \exists p, q \in \mathbb{N} : \big(p, q \text{는 소수} \ \wedge\ n = p + q\big) \Big).\]</span></p>
+<p>“2보다 큰 짝수”라는 범위 제한이 <span class="math inline">\(\Rightarrow\)</span>의 앞부분으로 들어갔다는 점을 눈여겨보세요. “모든 <span class="math inline">\(A\)</span>인 <span class="math inline">\(x\)</span>에 대하여 <span class="math inline">\(B\)</span>”는 “모든 <span class="math inline">\(x\)</span>에 대하여, <span class="math inline">\(x\)</span>가 <span class="math inline">\(A\)</span>이면 <span class="math inline">\(B\)</span>”와 같은 뜻입니다. 이 문장은 <strong>골드바흐의 추측</strong>(Goldbach’s conjecture)이라는 이름으로 18세기부터 알려져 있으며, 아주 큰 수까지 컴퓨터로 확인되었지만 오랫동안 증명되지 않은 추측으로 남아 있습니다. 1.1에서 이야기했듯이, 아무리 많은 예를 확인해도 <span class="math inline">\(\forall\)</span> 문장의 증명이 되지는 않기 때문입니다.</p>
+</section>
+<section id="정리" class="level2">
+<h2 class="anchored" data-anchor-id="정리">정리</h2>
+<p>변수가 들어간 문장은 명제함수이고, 그 앞에 <span class="math inline">\(\forall\)</span>이나 <span class="math inline">\(\exists\)</span>를 붙이면 명제가 됩니다. <span class="math inline">\(\exists\)</span> 문장은 예 하나로 증명되지만, <span class="math inline">\(\forall\)</span> 문장은 모든 경우를 다루는 논증이 필요합니다. <span class="math inline">\(\forall\)</span>과 <span class="math inline">\(\exists\)</span>의 순서를 바꾸면 뜻이 달라지고, <span class="math inline">\(\forall\)</span> 뒤에 오는 <span class="math inline">\(\exists\)</span>는 앞에서 정해진 것에 따라 달라질 수 있습니다. 양화사가 들어간 문장은 <span class="math inline">\(\forall \leftrightarrow \exists\)</span>를 차례로 바꾸고 맨 안쪽을 부정하는 방식으로 기계적으로 부정할 수 있습니다.</p>
+<p>이것으로 수학 문장의 문법을 갖추었습니다. 그런데 이 절에서 “대상들의 모임”이라는 말을 여러 번 정확한 설명 없이 썼습니다. 논의 영역 <span class="math inline">\(X\)</span>, 정수 전체 <span class="math inline">\(\mathbb{Z}\)</span>, 평면 <span class="math inline">\(E = \mathbb{R} \times \mathbb{R}\)</span>이 모두 그런 모임입니다. 다음 장에서는 이 모임, 즉 <strong>집합</strong>과, 집합 사이를 잇는 <strong>함수</strong>를 정확하게 다룹니다.</p>
+<hr>
+<section id="연결되는-개념" class="level3">
+<h3 class="anchored" data-anchor-id="연결되는-개념">연결되는 개념</h3>
+<ul>
+<li><span class="math inline">\(\leftarrow\)</span> <strong>이전 개념:</strong> <a href="../../../math/math-intro/02-logic/01-propositions-and-connectives.html">2.1 명제와 논리 연결사</a></li>
+<li><span class="math inline">\(\rightarrow\)</span> <strong>다음 개념:</strong> <a href="../../../math/math-intro/03-sets-and-functions/index.html">3 집합과 함수</a></li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const categoryLinks = {
+    "수학": "/math/index.html",
+    "확률과 통계": "/stats/index.html",
+    "컴퓨터 공학": "/cs/index.html",
+    "데이터 사이언스·AI": "/ds-ai/index.html",
+    "경영/경제": "/biz-econ/index.html",
+    "의학통계·바이오메트리": "/biostat/index.html"
+  };
+  document.querySelectorAll('.navbar-nav .nav-item.dropdown > a.nav-link').forEach(function(el) {
+    const label = el.textContent.trim();
+    if (categoryLinks[label]) {
+      el.setAttribute('href', categoryLinks[label]);
+      el.addEventListener('click', function(e) {
+        if (window.innerWidth >= 992) {
+          window.location.href = categoryLinks[label];
+        }
+      });
+    }
+  });
+
+  /* ---------------------------------------------------------------
+     메가 메뉴: 드롭다운을 그룹(헤더 단위)별 가로 열로 재배치
+     - 첫 헤더 이전 항목(예: "전체 과목 보기")은 상단 한 줄로
+     - 한 그룹의 과목이 MAX_ROWS 개를 넘으면 그 그룹 안에서 열을 나눔
+     --------------------------------------------------------------- */
+  const MAX_ROWS = 7;      // 한 열에 들어갈 최대 과목 수
+  const EDGE = 16;         // 화면 가장자리 여백(px)
+
+  document.querySelectorAll('.navbar .nav-item.dropdown > .dropdown-menu').forEach(function(menu) {
+    const items = Array.from(menu.children);
+    if (items.filter(function(li) { return li.classList.contains('dropdown-header'); }).length < 2) return;
+
+    const top = document.createElement('li');
+    top.className = 'mega-top';
+    const groupsWrap = document.createElement('li');
+    groupsWrap.className = 'mega-groups';
+
+    let current = null;
+    items.forEach(function(li) {
+      if (li.querySelector('.dropdown-divider')) { li.remove(); return; }
+      if (li.classList.contains('dropdown-header')) {
+        const group = document.createElement('div');
+        group.className = 'mega-group';
+        const header = document.createElement('div');
+        header.className = 'dropdown-header';
+        header.textContent = li.textContent.trim();
+        const list = document.createElement('ul');
+        list.className = 'mega-items';
+        group.appendChild(header);
+        group.appendChild(list);
+        groupsWrap.appendChild(group);
+        current = list;
+        li.remove();
+        return;
+      }
+      if (current) {
+        current.appendChild(li);
+      } else {
+        top.appendChild(li.querySelector('a') || li);
+        li.remove();
+      }
+    });
+
+    groupsWrap.querySelectorAll('.mega-items').forEach(function(list) {
+      const n = list.children.length;
+      const cols = Math.max(1, Math.ceil(n / MAX_ROWS));
+      list.style.setProperty('--mega-rows', Math.ceil(n / cols));
+    });
+
+    menu.innerHTML = '';
+    if (top.children.length) menu.appendChild(top);
+    menu.appendChild(groupsWrap);
+    menu.classList.add('mega-menu');
+  });
+
+  /* 펼친 메뉴가 화면 오른쪽 밖으로 나가지 않도록 위치 보정 */
+  function fitToViewport(menu) {
+    if (window.innerWidth < 992) { menu.style.left = ''; return; }
+    menu.style.left = '0px';
+    const rect = menu.getBoundingClientRect();
+    if (rect.width === 0) return;
+    let shift = 0;
+    const overflow = rect.right - (window.innerWidth - EDGE);
+    if (overflow > 0) shift = -overflow;
+    if (rect.left + shift < EDGE) shift = EDGE - rect.left;
+    menu.style.left = shift + 'px';
+  }
+
+  document.querySelectorAll('.navbar .nav-item.dropdown').forEach(function(item) {
+    const menu = item.querySelector(':scope > .dropdown-menu.mega-menu');
+    if (!menu) return;
+    const fit = function() { requestAnimationFrame(function() { fitToViewport(menu); }); };
+    item.addEventListener('mouseenter', fit);
+    item.addEventListener('focusin', fit);
+    item.addEventListener('shown.bs.dropdown', fit);
+  });
+});
+</script>
+<script>
+/* 좌측 사이드바 맨 위 과목명: "한국어(English)" → 한국어 / English 두 줄로 나눠 표시 */
+document.addEventListener("DOMContentLoaded", function () {
+  var el = document.querySelector("#quarto-sidebar .sidebar-menu-container > ul > li > .sidebar-item-container .menu-text, #quarto-sidebar .sidebar-menu-container > ul > li > .sidebar-item-text .menu-text");
+  if (!el) return;
+  var m = el.textContent.trim().match(/^(.+?)\s*\((.+)\)$/);
+  if (!m) return;
+  el.textContent = m[1];
+  var en = document.createElement("span");
+  en.className = "menu-subtitle";
+  en.textContent = m[2];
+  el.appendChild(en);
+});
+</script>
+<script data-goatcounter="https://xkwhd1557.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/xkwhd1557\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../../math/math-intro/02-logic/01-propositions-and-connectives.html" class="pagination-link" aria-label="2.1 명제와 논리 연결사">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">2.1 명제와 논리 연결사</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../../math/math-intro/03-sets-and-functions/index.html" class="pagination-link" aria-label="3 집합과 함수">
+        <span class="nav-page-text">3 집합과 함수</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 xkwhd1557 · 글은 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko">CC BY-NC-ND 4.0</a>에 따라 이용할 수 있습니다.<br> <a href="../../../privacy.html">개인정보 처리방침</a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
