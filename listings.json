@@ -1,5 +1,13 @@
 [
   {
+    "listing": "/index.html",
+    "items": [
+      "/articles/start/study-roadmap.html",
+      "/articles/start/about-this-site.html",
+      "/articles/start/math-and-modeling.html"
+    ]
+  },
+  {
     "listing": "/articles/all.html",
     "items": [
       "/articles/issues/cheating-hypothesis-test.html",
@@ -15,14 +23,6 @@
       "/articles/start/about-this-site.html",
       "/articles/start/math-and-modeling.html",
       "/articles/issues/cheating-hypothesis-test.html"
-    ]
-  },
-  {
-    "listing": "/index.html",
-    "items": [
-      "/articles/start/study-roadmap.html",
-      "/articles/start/about-this-site.html",
-      "/articles/start/math-and-modeling.html"
     ]
   }
 ]
