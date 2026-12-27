@@ -1,0 +1,270 @@
+---
+title: "2.3 이산분포의 시뮬레이션"
+subtitle: "2장 역변환 샘플링 · 누적확률표에서 자리 찾기"
+description: "이산분포를 따르는 난수를 순차 탐색과 이진 탐색으로 만들고, 기하분포와 푸아송분포, 이항분포에 맞춘 빠른 방법을 살펴봅니다. 마지막에는 보험사의 1년 총 청구액 문제를 시뮬레이션으로 풉니다."
+date: "2026-12-24"
+categories: ["확률과 통계", "확률적 시뮬레이션"]
+---
+
+## 들어가며
+
+이산분포의 분포함수는 계단 함수입니다. [2.1](01-inverse-transform.qmd)의 일반화 역함수를 쓰면 이런 분포도 만들 수 있다는 것은 이미 압니다. 그런데 실제로 계산하려면 "균등난수 $U$가 몇 번째 계단에 걸리는가"를 찾아야 합니다. 계단이 많으면 이 탐색이 느려질 수 있습니다.
+
+그래서 이번 글의 관심사는 **속도**입니다. 일반적인 이산분포에서 자리를 빨리 찾는 방법과, 기하분포, 푸아송분포, 이항분포의 구조를 이용하는 방법을 살펴봅니다. 마지막에는 [장 소개 글](index.qmd)의 보험사 문제를 풉니다.
+
+## 누적확률표에서 자리 찾기
+
+$X$가 값 $x_1, \ldots, x_k$를 확률 $p_1, \ldots, p_k$로 가진다고 합시다. 누적확률을 $q_0 := 0$, $q_j := p_1 + \cdots + p_j$로 두면 $[0,1)$은 구간 $[q_{j-1}, q_j)$들로 나뉘고, $j$번째 구간의 길이는 정확히 $p_j$입니다. 그래서
+$$X := x_j, \qquad q_{j-1} \le U < q_j \text{일 때}$$
+로 두면 $\mathbb{P}(X = x_j) = p_j$입니다.
+
+값을 크기순으로 놓았다면 이것은 일반화 역함수 $F^{-1}(U)$와 거의 확실하게 같습니다. 하지만 여기서 중요한 것은 구간의 **길이**뿐이고, 값의 순서는 마음대로 바꿔도 됩니다. 이 자유가 곧 쓸모 있어집니다.
+
+모든 확률이 같은 $\{1, \ldots, k\}$ 위의 균등분포라면 탐색도 필요 없습니다. $X := 1 + \lfloor kU \rfloor$로 바로 계산됩니다.
+
+::: {.callout-note icon=false}
+### 알고리즘 2.3.1 (순차 탐색)
+**입력:** 값 $x_1, \ldots, x_k$, 누적확률 $q_1, \ldots, q_k$<br>
+**출력:** $\mathbb{P}(X = x_j) = p_j$인 $X$
+
+1. $U \sim U(0,1)$을 생성하고 $j := 1$로 둡니다.
+2. $U < q_j$이면 $X := x_j$를 반환합니다.
+3. 아니면 $j$를 $1$ 늘리고 2로 돌아갑니다.
+:::
+
+답이 $x_j$이면 비교를 $j$번 하므로 평균 비교 횟수는 $\sum_{j \le k} j\,p_j$입니다. 확률이 큰 값을 앞에 둘수록 작아지니, 확률의 **내림차순**으로 재배열해 두는 것이 좋습니다.
+
+::: {.callout-note icon=false}
+### 알고리즘 2.3.2 (이진 탐색)
+**입력, 출력:** 알고리즘 2.3.1과 같음
+
+1. $U \sim U(0,1)$을 생성하고 $L := 0$, $R := k$로 둡니다.
+2. $L < R - 1$인 동안 $i := \lfloor (L+R)/2 \rfloor$로 두고, $U \ge q_i$이면 $L := i$, 아니면 $R := i$로 바꿉니다.
+3. $X := x_R$을 반환합니다.
+:::
+
+매 단계에서 $q_L \le U < q_R$이 유지되고, 후보의 개수가 절반쯤으로 줄어듭니다. 비교 횟수는 많아야 $\lceil \log_2 k \rceil$번입니다. 값이 $1{,}000$개여도 $10$번이면 충분합니다. NumPy에서는 `np.searchsorted`가 이 일을 해 줍니다.
+
+```python
+import numpy as np
+
+np.random.seed(1557)
+
+def discrete_inverse(values, probs, n):
+    """P(X = values[j]) = probs[j]인 난수 n개를 이진 탐색으로 생성"""
+    q = np.cumsum(probs)
+    q[-1] = 1.0                                  # 반올림 오차로 1보다 작아지는 것을 막음
+    U = np.random.rand(n)
+    return np.asarray(values)[np.searchsorted(q, U, side="right")]
+
+x = discrete_inverse([1, 2, 5], [1/2, 1/3, 1/6], 1200)
+for v, c in zip(*np.unique(x, return_counts=True)):
+    print(f"X = {v}:  상대도수 {c / 1200:.4f}")
+```
+
+```
+X = 1:  상대도수 0.4833
+X = 2:  상대도수 0.3400
+X = 5:  상대도수 0.1767
+```
+
+목표 확률 $0.5000$, $0.3333$, $0.1667$에 가깝습니다. `q[-1] = 1.0`은 사소해 보이지만 필요한 줄입니다. 확률을 차례로 더하면 반올림 오차 때문에 마지막 누적확률이 $1$보다 조금 작을 수 있고, 그러면 아주 드물게 $U$가 어느 칸에도 들어가지 않습니다.
+
+## 기하분포: 자리를 바로 계산하기
+
+값이 무한히 많으면 누적확률표를 다 만들어 둘 수 없습니다. 다행히 기하분포는 표가 필요 없습니다. $Y \sim \mathrm{Geo}(p)$이고 $q := 1 - p$이면 꼬리확률이 $\mathbb{P}(Y > j) = q^j$로 아주 단순하기 때문입니다. (이 절에서 $q$는 실패 확률입니다.)
+
+::: {.callout-note icon=false}
+### 예제 2.3.3 (기하분포)
+$0 < p < 1$이고 $U \sim U(0,1)$이면
+$$Y := \Bigl\lfloor \frac{\log(1-U)}{\log q} \Bigr\rfloor + 1 \sim \mathrm{Geo}(p)$$
+입니다. $W := 1 - U$로 두면, $\log q < 0$이라 부등호의 방향이 바뀌어
+$$Y = j \iff j - 1 \le \frac{\log W}{\log q} < j \iff q^j < W \le q^{j-1}$$
+이고, 이 구간의 길이는 $q^{j-1} - q^j = p\,q^{j-1}$입니다.
+:::
+
+```python
+def geometric(p, n):
+    U = np.random.rand(n)
+    return np.floor(np.log(1 - U) / np.log(1 - p)).astype(int) + 1
+
+p = 0.2
+Y = geometric(p, 100_000)
+print(f"표본평균 {Y.mean():.4f} (이론 {1 / p:.4f})")
+for j in [1, 2, 3, 10]:
+    print(f"P(Y = {j:>2}):  추정 {np.mean(Y == j):.4f},  이론 {p * (1 - p)**(j - 1):.4f}")
+```
+
+```
+표본평균 4.9936 (이론 5.0000)
+P(Y =  1):  추정 0.2010,  이론 0.2000
+P(Y =  2):  추정 0.1618,  이론 0.1600
+P(Y =  3):  추정 0.1264,  이론 0.1280
+P(Y = 10):  추정 0.0268,  이론 0.0268
+```
+
+$Y$가 아무리 커도 로그 계산 한 번이면 됩니다.
+
+## 푸아송분포: 사건을 하나씩 세기
+
+푸아송분포는 "단위 시간 동안 일어난 사건의 수"로 자주 나타납니다. 사건 사이의 간격이 독립인 지수분포를 따를 때 그렇습니다. 그렇다면 간격을 하나씩 만들어 더하면서 시간 $1$을 넘기 전까지 몇 번 일어났는지 세면 됩니다.
+
+::: {.callout-important icon=false .callout-satz}
+### 명제 2.3.4 (지수분포 간격으로 만드는 푸아송분포)
+$T_1, T_2, \ldots$가 i.i.d.이고 $\mathrm{Exp}(\lambda)$를 따르면
+$$Y := \max\{k \ge 0 : T_1 + \cdots + T_k \le 1\} \sim \mathrm{Poi}(\lambda)$$
+입니다. 따라서 i.i.d. $U_i \sim U(0,1)$에 대해
+$$Y := \max\{k \ge 0 : U_1 U_2 \cdots U_k \ge e^{-\lambda}\} \sim \mathrm{Poi}(\lambda)$$
+입니다. (빈 합은 $0$, 빈 곱은 $1$입니다.)
+:::
+
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
+### 증명
+$G_j := T_1 + \cdots + T_j$로 두면 $\{Y \ge j\} = \{G_j \le 1\}$입니다. $j \ge 1$일 때 $G_j$는 밀도가 $\lambda e^{-\lambda v}(\lambda v)^{j-1}/(j-1)!$ ($v > 0$)인 얼랑 분포(Erlang distribution)를 따릅니다. 곱의 미분법으로
+$$\frac{d}{dv}\,\frac{e^{-\lambda v}(\lambda v)^j}{j!} = \frac{\lambda e^{-\lambda v}(\lambda v)^{j-1}}{(j-1)!} - \frac{\lambda e^{-\lambda v}(\lambda v)^j}{j!}$$
+이고, 오른쪽은 $G_j$의 밀도에서 $G_{j+1}$의 밀도를 뺀 것입니다. $0$부터 $1$까지 적분하면
+$$\mathbb{P}(Y = j) = \mathbb{P}(G_j \le 1) - \mathbb{P}(G_{j+1} \le 1) = \frac{e^{-\lambda}\lambda^j}{j!}$$
+입니다. $j = 0$이면 $\mathbb{P}(Y = 0) = \mathbb{P}(T_1 > 1) = e^{-\lambda}$입니다.
+
+둘째 주장은 $T_i := -\frac{1}{\lambda}\log U_i$로 두면 나옵니다. $T_1 + \cdots + T_k \le 1$은 $\log(U_1 \cdots U_k) \ge -\lambda$와 같습니다.
+:::
+
+균등난수를 곱해 나가다가 $e^{-\lambda}$보다 작아지는 순간 멈추면 됩니다.
+
+```python
+def poisson_product(lam):
+    """푸아송 난수 하나와, 만드는 데 쓴 균등난수의 개수를 돌려준다"""
+    k, prod, bound = 0, np.random.rand(), np.exp(-lam)
+    while prod >= bound:
+        k += 1
+        prod *= np.random.rand()
+    return k, k + 1
+
+out = np.array([poisson_product(3.0) for _ in range(100_000)])
+Y, used = out[:, 0], out[:, 1]
+print(f"표본평균 {Y.mean():.4f},  표본분산 {Y.var(ddof=1):.4f} (이론은 둘 다 3)")
+print(f"P(Y = 0) 추정 {np.mean(Y == 0):.4f} (이론 {np.exp(-3):.4f})")
+print(f"균등난수 평균 사용 개수 {used.mean():.4f} (이론 4)")
+```
+
+```
+표본평균 3.0030,  표본분산 3.0257 (이론은 둘 다 3)
+P(Y = 0) 추정 0.0506 (이론 0.0498)
+균등난수 평균 사용 개수 4.0030 (이론 4)
+```
+
+$Y = k$이면 균등난수를 $k + 1$개 쓰므로 평균 $\lambda + 1$개가 필요합니다. $\lambda = 3$이면 괜찮지만 $\lambda = 500$이면 난수 하나를 위해 균등난수를 약 $500$개 써야 합니다.
+
+## 푸아송분포: 가운데에서 찾기 시작하기
+
+$\lambda$가 크면 누적확률표로 돌아가되 탐색을 **어디서 시작할지**를 바꿉니다. 푸아송분포의 표준편차는 $\sqrt{\lambda}$이므로 확률은 $\lambda$ 근처에 몰려 있습니다. $0$부터 올라갈 이유가 없습니다.
+
+::: {.callout-note icon=false}
+### 알고리즘 2.3.5 (가운데에서 시작하는 탐색)
+$p_j := e^{-\lambda}\lambda^j/j!$, $P_j := p_0 + \cdots + p_j$, $m := \lfloor \lambda \rfloor$로 둡니다.
+
+1. $U \sim U(0,1)$을 생성하고 $U < P_m$인지 확인합니다.
+2. 그렇다면 답은 $m$ 이하입니다. $U < P_{m-1}$, $U < P_{m-2}$, …를 차례로 확인하며, 부등식이 처음 깨지기 직전의 번호를 반환합니다.
+3. 아니라면 답은 $m$보다 큽니다. $U < P_{m+1}$, $U < P_{m+2}$, …를 차례로 확인하며, 부등식이 처음 성립하는 번호를 반환합니다.
+
+확률은 $p_{j+1} = p_j\,\lambda/(j+1)$과 $p_{j-1} = p_j\,j/\lambda$로 그때그때 계산합니다.
+:::
+
+비교 횟수는 대략 답 $Y$와 출발점 사이의 거리입니다. $\lambda$가 크면 $(Y - \lambda)/\sqrt{\lambda}$가 표준정규 확률변수 $Z$와 비슷하므로
+$$\mathbb{E}\lvert Y - \lambda\rvert \approx \sqrt{\lambda}\;\mathbb{E}\lvert Z\rvert = \sqrt{\frac{2\lambda}{\pi}} \approx 0.798\sqrt{\lambda}$$
+입니다. $\lambda$에 비례하던 비용이 $\sqrt{\lambda}$에 비례하는 비용으로 줄어듭니다.
+
+```python
+def make_poisson_sampler(lam):
+    """⌊λ⌋에서 탐색을 시작하는 Poi(λ) 생성기"""
+    m = int(np.floor(lam))
+    p = P = np.exp(-lam)
+    for i in range(1, m + 1):                    # p_m과 P_m은 한 번만 계산해 둔다
+        p *= lam / i
+        P += p
+    pm, Pm = p, P
+
+    def sample():
+        U = np.random.rand()
+        j, pj, Pj, checks = m, pm, Pm, 1         # 첫 비교: U < P_m ?
+        if U < Pj:
+            while j > 0:                         # 아래로 내려간다
+                checks += 1                      # 비교: U < P_{j-1} ?
+                if U >= Pj - pj:
+                    break
+                Pj -= pj
+                pj *= j / lam
+                j -= 1
+        else:
+            while U >= Pj:                       # 위로 올라간다
+                pj *= lam / (j + 1)
+                j += 1
+                Pj += pj
+                checks += 1                      # 비교: U < P_j ?
+        return j, checks
+    return sample
+
+for lam in [10, 100, 500]:
+    sample = make_poisson_sampler(lam)
+    out = np.array([sample() for _ in range(20_000)])
+    print(f"λ = {lam:>3}:  표본평균 {out[:, 0].mean():7.2f},  표본분산 {out[:, 0].var(ddof=1):7.2f},  "
+          f"평균 비교 횟수 {out[:, 1].mean():5.2f}  (0.798√λ = {0.798 * np.sqrt(lam):5.2f})")
+```
+
+```
+λ =  10:  표본평균    9.99,  표본분산    9.97,  평균 비교 횟수  4.08  (0.798√λ =  2.52)
+λ = 100:  표본평균   99.99,  표본분산  100.53,  평균 비교 횟수  9.53  (0.798√λ =  7.98)
+λ = 500:  표본평균  499.90,  표본분산  504.89,  평균 비교 횟수 19.40  (0.798√λ = 17.84)
+```
+
+비교 횟수가 $0.798\sqrt{\lambda}$보다 약 $1.5$회 많은 것은 맨 처음의 비교와, 내려가다 멈출 자리를 확인하는 비교가 더해지기 때문입니다. 중요한 것은 늘어나는 속도입니다. $\lambda$가 $50$배 커지는 동안 비교 횟수는 약 $5$배만 늘었습니다.[^underflow]
+
+**이항분포**도 똑같이 다룹니다. $\mathrm{Bin}(n, p)$의 확률은 $p_{j+1} = p_j \cdot \frac{n-j}{j+1}\cdot\frac{p}{1-p}$로 차례로 계산됩니다. $np$가 작으면 $0$부터, 크면 $\lfloor np \rfloor$부터 찾습니다. 뒤의 방법에서 비교 횟수는 표준편차 $\sqrt{np(1-p)}$에 비례합니다.
+
+## 보험사 문제 풀기
+
+이제 재료가 다 모였습니다. 청구 건수는 $K \sim \mathrm{Poi}(20)$, 청구액은 $Y_i \sim \mathrm{Exp}(1)$ (단위: 억 원)이고, $\ell := \mathbb{P}(S > 30)$을 추정합니다. $10$만 년을 독립적으로 시뮬레이션해서 $Z := \mathbf{1}_{\{S > 30\}}$의 평균을 내고, [1.3](../01-monte-carlo/03-output-analysis.qmd)의 신뢰구간을 붙입니다.
+
+```python
+sample_K = make_poisson_sampler(20)
+n_years = 100_000
+K = np.array([sample_K()[0] for _ in range(n_years)])       # 해마다의 청구 건수
+Y = -np.log(1 - np.random.rand(K.sum()))                    # 모든 해의 청구액을 한꺼번에 생성
+year = np.repeat(np.arange(n_years), K)                     # 각 청구가 속한 해
+S = np.bincount(year, weights=Y, minlength=n_years)         # 해마다의 총 청구액
+
+Z = (S > 30).astype(float)
+ell_hat, half = Z.mean(), 1.96 * Z.std(ddof=1) / np.sqrt(n_years)
+print(f"P(S > 30) 추정 {ell_hat:.5f},  95% 신뢰구간 [{ell_hat - half:.5f}, {ell_hat + half:.5f}]")
+print(f"표본평균 {S.mean():.4f} (이론 20),  표본분산 {S.var(ddof=1):.4f} (이론 40)")
+```
+
+```
+P(S > 30) 추정 0.06748,  95% 신뢰구간 [0.06593, 0.06903]
+표본평균 20.0019 (이론 20),  표본분산 40.1088 (이론 40)
+```
+
+![](figures/insurance-total-claims.png){fig-alt="시뮬레이션한 10만 년의 1년 총 청구액 히스토그램. 20 근처에서 가장 높고 오른쪽 꼬리가 더 길다. 30억 원을 넘은 해는 주황색으로 칠해져 있으며 전체의 약 6.7퍼센트이다." width=80%}
+
+총 청구액이 $30$억 원을 넘을 확률은 약 $6.7\%$로, 대략 $15$년에 한 번꼴입니다. 이 모형에서는 급수로 계산한 참값이 약 $0.0677$인데,[^exact] 신뢰구간이 이 값을 포함합니다. 표본평균과 표본분산도 이론값 $\mathbb{E}(S) = \lambda\,\mathbb{E}(Y_1) = 20$, $\operatorname{Var}(S) = \lambda\,\mathbb{E}(Y_1^2) = 40$에 가깝습니다.
+
+시뮬레이션의 장점은 모형을 바꿀 때 드러납니다. 청구액이 지수분포가 아니라면 급수 계산은 다시 해야 하거나 아예 어려워지지만, 코드에서는 `Y`를 만드는 한 줄만 바꾸면 됩니다. 만든 표본 `S`에 [2.2](02-quantile-estimation.qmd)의 방법을 쓰면 100년에 한 번 올 나쁜 해에 필요한 금액도 추정할 수 있습니다.
+
+## 정리
+
+- 이산분포의 역변환법은 $U$가 누적확률표의 어느 칸에 떨어지는지 찾는 일입니다. 칸의 길이만 맞으면 값의 순서는 상관없습니다.
+- 순차 탐색은 확률의 내림차순으로 정렬하면 빨라지고, 이진 탐색은 많아야 $\lceil \log_2 k \rceil$번 비교합니다.
+- 기하분포는 로그 한 번으로 자리를 계산합니다.
+- 푸아송분포는 $\lambda$가 작으면 균등난수를 곱해 나가고, 크면 $\lfloor \lambda \rfloor$에서 탐색을 시작합니다. 뒤의 비용은 $\sqrt{\lambda}$에 비례합니다.
+
+다음 글에서는 이미 만들 수 있는 분포를 옮기고, 늘리고, 잘라 새 분포를 얻습니다.
+
+---
+
+### 연결되는 개념
+* $\leftarrow$ **이전 개념:** [2.2 경험 분위수와 분위수 추정](02-quantile-estimation.qmd)
+* $\rightarrow$ **다음 개념:** [2.4 위치-척도족과 절단분포](04-location-scale-truncation.qmd)
+
+[^underflow]: 이 코드는 $e^{-\lambda}$에서 출발하므로, 배정밀도에서 $e^{-\lambda}$가 $0$이 되어 버리는 $\lambda \approx 745$ 이상에서는 쓸 수 없습니다. 그때는 $p_m$을 로그 척도에서 계산해야 합니다.
+
+[^exact]: $K = k$일 때 $S$는 $\mathrm{Exp}(1)$을 따르는 독립 확률변수 $k$개의 합이므로 $\mathbb{P}(S > 30) = \sum_{k \ge 1}\frac{e^{-20}20^k}{k!}\,\mathbb{P}(Y_1 + \cdots + Y_k > 30)$입니다. 각 항의 꼬리확률은 얼랑 분포로 계산합니다.

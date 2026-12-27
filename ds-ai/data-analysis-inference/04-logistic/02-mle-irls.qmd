@@ -41,7 +41,7 @@ $$U_n(\beta) = X^\top\big(Y - \mu(\beta)\big), \qquad J_n(\beta) = X^\top W(\bet
 이고, $J_n(\beta)$는 $Y$에 의존하지 않으므로 (조건부) 피셔 정보와 같습니다: $I_n(\beta) = J_n(\beta)$.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 정리 4.1.4에 의해 조건부 확률질량함수의 로그 $\log f_{\pi_i}(Y_i \mid x_i)$는 $\log\binom{m_i}{Y_i} + Y_i\eta_i - m_i\log(1 + e^{\eta_i})$이고, 첫째 항은 $\beta$와 무관합니다. 조건부 독립이므로 이것을 더하면 $\ell(\beta)$입니다.
 
@@ -61,7 +61,7 @@ $$U_n(\beta) = \sum_{i=1}^n \big(Y_i - m_i\pi_i\big)\tilde{x}_i = X^\top(Y - \mu
 $\mathrm{rank}(X) = d$이면 모든 $\beta \in \mathbb{R}^d$에서 $J_n(\beta)$는 양의 정부호이고, 따라서 $\ell$은 $\mathbb{R}^d$에서 순오목 함수입니다. 그러므로 $\ell$을 최대로 하는 $\beta$는 많아야 하나이고, 점수 방정식 $U_n(\beta) = 0$의 해가 있으면 그것이 유일한 최대우도 추정값입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 $v \neq 0$이면 $\mathrm{rank}(X) = d$에 의해 $Xv \neq 0$입니다. 또 모든 $\beta$에서 $0 < \pi_i < 1$이므로 $W$의 대각 성분 $w_i = m_i\pi_i(1 - \pi_i)$는 모두 양수입니다. 따라서
 $$v^\top J_n(\beta)\,v = (Xv)^\top W (Xv) = \sum_{i=1}^n w_i\,(Xv)_i^2 > 0$$
@@ -96,7 +96,7 @@ $$\beta^{(j+1)} = \big(X^\top W^{(j)}X\big)^{-1}X^\top W^{(j)}z^{(j)} = \operato
 입니다. 즉 뉴턴-랩슨 방법의 한 단계는 $z^{(j)}$를 $X$에 대해 가중치 $w_i^{(j)}$로 **가중 최소제곱**(weighted least squares) 회귀한 것과 같습니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 $X^\top W^{(j)}z^{(j)} = X^\top W^{(j)}X\beta^{(j)} + X^\top(y - \mu^{(j)})$이므로
 $$\big(X^\top W^{(j)}X\big)^{-1}X^\top W^{(j)}z^{(j)} = \beta^{(j)} + \big(X^\top W^{(j)}X\big)^{-1}X^\top(y - \mu^{(j)})$$

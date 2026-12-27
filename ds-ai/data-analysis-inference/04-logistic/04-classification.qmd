@@ -60,7 +60,7 @@ $$\hat{y}(x) = \mathbf{1}\Big\{\pi(x) > \frac{C_{FP}}{C_{FP} + C_{FN}}\Big\}$$
 입니다(등호일 때는 어느 쪽을 골라도 같습니다).
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 $x$에서 $1$로 분류하면 $Y = 0$일 때만 비용 $C_{FP}$가 들므로 기대 비용은 $\{1 - \pi(x)\}C_{FP}$이고, $0$으로 분류하면 $Y = 1$일 때만 비용 $C_{FN}$이 들므로 기대 비용은 $\pi(x)C_{FN}$입니다. $1$로 분류하는 쪽이 더 싼 것은 $\{1 - \pi(x)\}C_{FP} < \pi(x)C_{FN}$, 곧 $\pi(x) > C_{FP}/(C_{FP} + C_{FN})$일 때입니다. 각 $x$에서 더 싼 쪽을 고르면 전체 기대 비용도 최소가 됩니다. $\square$
 :::

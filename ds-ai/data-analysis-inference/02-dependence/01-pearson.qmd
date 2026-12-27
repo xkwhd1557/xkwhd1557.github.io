@@ -46,7 +46,7 @@ $$\rho(X, Y) := \frac{\mathrm{Cov}(X, Y)}{\sqrt{\mathrm{Var}(X)\,\mathrm{Var}(Y)
 정의 2.1.1의 조건 아래에서 $-1 \le \rho(X, Y) \le 1$입니다. 또한 $\rho(X, Y) = 1$인 것은 어떤 $a > 0$과 $b \in \mathbb{R}$에 대해 거의 확실하게 $Y = aX + b$인 것과 동치이고, $\rho(X, Y) = -1$인 것은 같은 식이 $a < 0$으로 성립하는 것과 동치입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 $U := X - \mathbb{E}X$, $V := Y - \mathbb{E}Y$로 두면 코시-슈바르츠 부등식에 의해
 $$|\mathrm{Cov}(X, Y)| = |\mathbb{E}[UV]| \le \sqrt{\mathbb{E}[U^2]\,\mathbb{E}[V^2]} = \sqrt{\mathrm{Var}(X)\,\mathrm{Var}(Y)}$$
@@ -126,7 +126,7 @@ $(X_i, Y_i)$들이 i.i.d.이고, $\mathbb{E}[X^2] < \infty$, $\mathbb{E}[Y^2] < 
 $$r \xrightarrow[n \to \infty]{\ P\ } \rho(X, Y)$$
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 분자와 분모를 $n$으로 나누고 전개하면
 $$r = \frac{\overline{XY} - \bar{X}\,\bar{Y}}{\sqrt{\overline{X^2} - \bar{X}^2}\,\sqrt{\overline{Y^2} - \bar{Y}^2}}, \qquad \overline{XY} := \frac{1}{n}\sum_{i=1}^n X_i Y_i,\ \ \overline{X^2} := \frac{1}{n}\sum_{i=1}^n X_i^2,\ \ \overline{Y^2} := \frac{1}{n}\sum_{i=1}^n Y_i^2$$
@@ -142,7 +142,7 @@ $$r = \frac{\overline{XY} - \bar{X}\,\bar{Y}}{\sqrt{\overline{X^2} - \bar{X}^2}\
 $h : \Theta \to H$가 전단사함수이고 $\eta := h(\theta)$로 모수를 바꿔 쓴다고 합시다. $\hat{\theta}$가 $\theta$의 최대우도 추정값이면, $h(\hat{\theta})$는 $\eta$의 최대우도 추정값입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 새 모수로 쓴 우도함수는 $\tilde{L}(\eta) := L(h^{-1}(\eta))$입니다. 임의의 $\eta \in H$에 대해 $\theta := h^{-1}(\eta)$로 두면
 $$\tilde{L}\big(h(\hat{\theta})\big) = L(\hat{\theta}) \ge L(\theta) = \tilde{L}(\eta)$$
@@ -156,7 +156,7 @@ $$\tilde{L}\big(h(\hat{\theta})\big) = L(\hat{\theta}) \ge L(\theta) = \tilde{L}
 $(X_i, Y_i)$들이 평균이 $\mu \in \mathbb{R}^2$이고 공분산 행렬이 양의 정부호인 $\Sigma$인 이변량 정규분포를 따르는 확률표본이라고 합시다. 그러면 표본 상관계수 $r$은 모집단 상관계수 $\rho = \Sigma_{12}/\sqrt{\Sigma_{11}\Sigma_{22}}$의 최대우도 추정량입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 다변량 정규분포에서 $(\mu, \Sigma)$의 최대우도 추정량은
 $$\hat{\mu} = (\bar{X}, \bar{Y}), \qquad \hat{\Sigma} = \frac{1}{n}\sum_{i=1}^n \begin{pmatrix} X_i - \bar{X} \\ Y_i - \bar{Y} \end{pmatrix}\begin{pmatrix} X_i - \bar{X} \\ Y_i - \bar{Y} \end{pmatrix}^{\!\top}$$

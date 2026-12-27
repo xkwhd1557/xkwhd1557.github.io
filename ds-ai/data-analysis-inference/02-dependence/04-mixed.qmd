@@ -43,7 +43,7 @@ $$\mu_0 := \mathbb{E}[Y \mid A = 0], \qquad \mu_1 := \mathbb{E}[Y \mid A = 1]$$
 $$r_{pb} = \frac{\bar{y}_1 - \bar{y}_0}{\hat{s}_y}\,\sqrt{\hat{p}(1 - \hat{p})}$$
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 2.1절에서 본 대로 $r$은 공분산과 분산을 $n$으로 나누든 $n - 1$로 나누든 같으므로, $n$으로 나눈 값으로 계산합니다. $a_k$의 평균은 $\hat{p}$이고 분산은 $\frac{1}{n}\sum_k (a_k - \hat{p})^2 = \hat{p}(1 - \hat{p})$입니다. 공분산은
 $$\frac{1}{n}\sum_k (a_k - \hat{p})(y_k - \bar{y}) = \frac{1}{n}\sum_k a_k y_k - \hat{p}\,\bar{y} = \hat{p}\,\bar{y}_1 - \hat{p}\big(\hat{p}\,\bar{y}_1 + (1 - \hat{p})\,\bar{y}_0\big) = \hat{p}(1 - \hat{p})(\bar{y}_1 - \bar{y}_0)$$
@@ -115,7 +115,7 @@ $\mathbb{E}[Y \mid A]$는 "$A$의 값에 해당하는 집단의 평균"을 값�
 따라서 $0 \le \eta^2 \le 1$이고 $0 \le \hat{\eta}^2 \le 1$입니다. 또한 $\eta^2 = 0$인 것은 모든 집단의 조건부 평균 $\mathbb{E}[Y \mid A = i]$가 같은 것과 동치이고, $\eta^2 = 1$인 것은 거의 확실하게 $\mathrm{Var}(Y \mid A) = 0$, 즉 $Y$가 $A$에 의해 완전히 결정되는 것과 동치입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 1은 전체 분산의 법칙(law of total variance)으로, [측도론적 확률론](../../../stats/measure-prob/index.qmd)의 조건부 기대값 부분을 참고하시기 바랍니다.
 
@@ -207,7 +207,7 @@ $$R^2 := \frac{\sum_i (\hat{y}_i - \bar{y})^2}{\sum_i (y_i - \bar{y})^2} = r^2$$
 입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 $\hat{\beta}_1 = r\,s_y/s_x$와 $\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x}$는 3장에서 유도합니다. 이를 받아들이면 $\hat{y}_i - \bar{y} = \hat{\beta}_1(x_i - \bar{x})$이므로
 $$\sum_i (\hat{y}_i - \bar{y})^2 = \hat{\beta}_1^2\sum_i (x_i - \bar{x})^2 = r^2\frac{s_y^2}{s_x^2}(n - 1)s_x^2 = r^2(n - 1)s_y^2 = r^2\sum_i (y_i - \bar{y})^2$$

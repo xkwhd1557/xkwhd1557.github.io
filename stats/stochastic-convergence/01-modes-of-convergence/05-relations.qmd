@@ -83,7 +83,7 @@ $$\int_{\{|X_n| \ge k\}} |X_n| \, dP_n \le \varepsilon \qquad \text{모든 } n \
 $X_n$, $n \in \mathbb{N}$과 $Y$가 하나의 확률공간 위에 있고, $Y \in L^1$이며 모든 $n$에 대해 $|X_n| \le Y$이면, $X_n$들은 균등 적분가능합니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 $\{|X_n| \ge k\} \subset \{Y \ge k\}$이고 $|X_n| \le Y$이므로 $\int_{\{|X_n| \ge k\}} |X_n| \, dP \le \int_{\{Y \ge k\}} Y \, dP$입니다. 오른쪽은 $n$과 무관하고, $\mathbf{1}_{\{Y \ge k\}} Y \le Y$이며 $k \to \infty$일 때 $\mathbf{1}_{\{Y \ge k\}} Y \to 0$ a.s.이므로 지배수렴 정리에 의해 $0$으로 갑니다.
 :::
@@ -93,7 +93,7 @@ $\{|X_n| \ge k\} \subset \{Y \ge k\}$이고 $|X_n| \le Y$이므로 $\int_{\{|X_n
 $1 \le r < \infty$라 합시다. 어떤 $\delta > 0$과 $C < \infty$가 있어서 모든 $n$에 대해 $E(|X_n|^{r + \delta}) \le C$이면, $|X_n|^r$, $n \in \mathbb{N}$은 균등 적분가능합니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 사건 $\{|X_n|^r \ge k\}$ 위에서는 $|X_n|^\delta \ge k^{\delta/r}$이므로 $|X_n|^r \le |X_n|^{r+\delta} / k^{\delta/r}$입니다. 따라서 모든 $n$에 대해
 
@@ -117,7 +117,7 @@ $1 \le r < \infty$이고 $X, X_1, X_2, \ldots$가 하나의 확률공간 위에 
 3. $X_n \xrightarrow{P} X$이고, $X_n, X \in L^r$이며 $E(|X_n|^r) \to E(|X|^r)$입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명 (줄기)
 가장 많이 쓰는 (1 ⇒ 2)의 아이디어만 보이겠습니다. 균등 적분가능성으로부터 먼저 다음을 얻습니다. 모든 $\eta > 0$에 대해 어떤 $\delta > 0$이 있어서, $P(A) < \delta$인 모든 사건 $A$와 모든 $n$에 대해 $\int_A |X_n|^r \, dP < \eta$입니다. 또 부분수열 정리와 파투의 보조정리로 $X \in L^r$임을 보일 수 있습니다.
 
@@ -146,7 +146,7 @@ $1 \le r < \infty$라 합시다. $X_n \xrightarrow{D} X$이고 $|X_n|^r$, $n \in
 2. $r \in \mathbb{N}$이면 $E(X_n^r) \to E(X^r)$
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명 (줄기)
 스코로호드 정리에 의해, $X_n$, $X$와 각각 분포가 같으면서 하나의 확률공간 위에서 모든 점에서 수렴하는 확률변수 $Y_n \to Y$를 만들 수 있습니다. 균등 적분가능성과 적률은 분포에만 의존하므로 $Y_n$, $Y$에 대해 보이면 충분하고, 그러면 정리 1.5.5로 돌아갑니다. 자세한 내용은 [측도론적 확률론](../../measure-prob/index.qmd)을 참고하시기 바랍니다.
 :::
@@ -203,7 +203,7 @@ $Z_n$이 어떤 확률변수 $Z$로 확률수렴한다고 가정해 봅시다. �
 $X_n$, $n \in \mathbb{N}$과 $Y$가 하나의 확률공간 위에 있고, $X_n \xrightarrow{D} X$이며 모든 $n$에 대해 $|X_n| \le Y \in L^1$이면 $E(X_n) \to E(X)$입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 보조정리 1.5.3에 의해 $X_n$들은 균등 적분가능하므로, 정리 1.5.6을 $r = 1$로 적용하면 됩니다.
 :::

@@ -223,7 +223,7 @@ $\hat{\theta}$가 모수공간 $\Theta \subset \mathbb{R}^d$의 내부점이고 
 $$\frac{\partial \ell}{\partial \theta}(\hat{\theta}) = 0$$
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 [해석학](../../../math/analysis/index.qmd)의 다변수 함수의 극값 부분을 참고하시기 바랍니다.
 :::

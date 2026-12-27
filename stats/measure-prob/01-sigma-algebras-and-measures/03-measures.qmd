@@ -1,0 +1,243 @@
+---
+title: "1.3 측도와 그 성질"
+subtitle: "1장 σ-대수와 측도 · 두 줄짜리 정의가 품고 있는 것"
+description: "공집합에서 0이고 가산 가법적인 집합함수인 측도를 정의하고 디랙 측도, 셈측도, 그 가중합을 예로 듭니다. 단조성, σ-준가산성, 아래와 위로부터의 연속성을 증명하고 멱집합 위의 유한 측도가 점 질량의 합뿐임을 봅니다."
+date: "2026-11-30"
+categories: ["확률과 통계", "측도론적 확률론"]
+---
+
+## 들어가며
+
+[1.2](02-sigma-algebras.qmd)에서 잴 수 있는 집합들의 모임인 σ-대수를 정했습니다. 이제 그 위에서 크기를 재는 함수를 정의할 차례입니다. [1.1](01-measure-problem.qmd)에서 길이에게 바랐던 성질 가운데, 특정한 대상(구간)에 대한 (L1)과 특정한 공간의 구조(평행이동)에 대한 (L4)를 덜어 내고, **어떤 크기에든 통하는 성질**만 남기면 무엇이 남을까요? 공집합의 크기가 $0$이라는 것과 가산 가법성, 이 두 가지입니다.
+
+측도의 정의는 정말로 이 두 줄이 전부입니다. 지금까지의 긴 이야기에 비하면 조촐해 보일 정도입니다. 이번 글에서는 이 짧은 정의만으로 크기에 기대하는 성질들이 모두 따라 나온다는 것을 확인합니다. 그리고 측도의 기본적인 예를 살펴본 뒤, 1.1에서 남겨 둔 질문 하나, 즉 "모든 부분집합에서 정의되는 측도는 어떤 모습인가"에 답하겠습니다.
+
+## 집합함수와 측도
+
+$[0, \infty]$에서의 계산 규칙을 먼저 정해 둡니다. $a \in [0, \infty]$에 대해 $a + \infty = \infty + a = \infty$로 두고, 음이 아닌 항들의 급수 $\sum_{i=1}^\infty a_i$는 부분합의 극한으로서 항상 $[0, \infty]$ 안의 값을 가집니다. 음이 아닌 항들의 급수는 항의 순서를 바꾸거나 이중급수의 합하는 순서를 바꿔도 값이 변하지 않는다는 점도 앞으로 자주 씁니다.
+
+::: {.callout-note icon=false .callout-definition}
+### 정의 1.3.1 (집합함수)
+$\mathcal{M} \subset \mathcal{P}(\Omega)$를 집합족이라고 할 때, 함수 $\mu: \mathcal{M} \to [0, \infty]$를 **집합함수**(set function)라고 합니다. $\mu$를 다음과 같이 부릅니다.
+
+1. 모든 $A \in \mathcal{M}$에 대해 $\mu(A) < \infty$이면 **유한**(finite),
+2. $A_1 \subset A_2 \subset \cdots$이고 $\bigcup_{i} A_i = \Omega$이며 모든 $i$에 대해 $\mu(A_i) < \infty$인 $A_i \in \mathcal{M}$이 있으면 **σ-유한**(σ-finite),
+3. 서로소인 $A_1, \ldots, A_n \in \mathcal{M}$에 대해 $\bigcup_{i=1}^n A_i \in \mathcal{M}$이면 $\mu\big(\bigcup_{i=1}^n A_i\big) = \sum_{i=1}^n \mu(A_i)$일 때 **가법적**(additive),
+4. 서로소인 $A_1, A_2, \ldots \in \mathcal{M}$에 대해 $\bigcup_{i=1}^\infty A_i \in \mathcal{M}$이면 $\mu\big(\bigcup_{i=1}^\infty A_i\big) = \sum_{i=1}^\infty \mu(A_i)$일 때 **가산 가법적** 또는 **σ-가법적**(σ-additive),
+5. $A_1, A_2, \ldots \in \mathcal{M}$에 대해 $\bigcup_{i=1}^\infty A_i \in \mathcal{M}$이면 $\mu\big(\bigcup_{i=1}^\infty A_i\big) \le \sum_{i=1}^\infty \mu(A_i)$일 때 **σ-준가법적**(σ-subadditive).
+:::
+
+3–5에 "합집합이 $\mathcal{M}$에 속하면"이라는 단서가 붙은 것은, $\mathcal{M}$이 σ-대수가 아닐 수도 있기 때문입니다. 2장에서 측도를 만들 때는 σ-대수가 아닌 집합족(구간들의 모임) 위의 집합함수에서 출발하므로, 이 일반적인 형태의 정의가 필요해집니다. 1장에서는 정의역이 σ-대수인 경우만 다룹니다.
+
+::: {.callout-note icon=false .callout-definition}
+### 정의 1.3.2 (측도)
+$(\Omega, \mathcal{A})$가 가측공간일 때, 집합함수 $\mu: \mathcal{A} \to [0, \infty]$가
+
+1. $\mu(\varnothing) = 0$,
+2. $\mu$는 σ-가법적
+
+을 만족하면 $\mu$를 $(\Omega, \mathcal{A})$ 위의 **측도**(measure)라 하고, 세 쌍 $(\Omega, \mathcal{A}, \mu)$를 **측도공간**(measure space)이라고 합니다. $\mu$가 유한(σ-유한)이면 유한(σ-유한) 측도, 측도공간이 유한(σ-유한)하다고 합니다.
+:::
+
+정의역이 σ-대수이므로, 서로소인 가측집합 $A_1, A_2, \ldots$의 합집합은 언제나 가측이고 σ-가법성의 단서는 저절로 만족됩니다. 또 $A_{n+1} = A_{n+2} = \cdots = \varnothing$으로 두고 σ-가법성과 $\mu(\varnothing) = 0$을 쓰면 측도는 **가법적**입니다.
+
+1.1의 (L1)과 비교해 보면, 측도의 정의에는 "무엇의 크기를 재는지"가 전혀 들어 있지 않습니다. 길이든, 개수든, 질량이든, 공집합을 $0$으로 재고 겹치지 않는 조각들의 크기를 더할 수 있기만 하면 측도입니다. 이 일반성 덕분에 측도론은 길이와 넓이뿐 아니라 개수, 가중치, 그리고 2부에서 정의할 확률까지 하나의 언어로 다룰 수 있습니다.
+
+## 측도의 예
+
+1.1에서 원했던 길이 측도, 즉 보렐 σ-대수 위에서 (L1)과 (L3)을 만족하는 측도 $\lambda$가 실제로 존재한다는 것은 2장에서 증명합니다. 그 전까지는 정의에서 바로 확인할 수 있는 측도들을 예로 쓰겠습니다. 단순해 보이지만 앞으로 계속 등장하는 측도들입니다.
+
+::: {.callout-note icon=false}
+### 예제 1.3.3 (디랙 측도)
+$(\Omega, \mathcal{A})$가 가측공간이고 $\omega \in \Omega$일 때
+
+$$\delta_\omega(A) := \begin{cases} 1, & \omega \in A, \\ 0, & \omega \notin A \end{cases} \qquad (A \in \mathcal{A})$$
+
+는 측도이며, $\omega$에서의 **디랙 측도**(Dirac measure)라고 합니다. 서로소인 $A_1, A_2, \ldots$ 가운데 $\omega$를 포함하는 것은 많아야 하나이므로, 합집합이 $\omega$를 포함하면 양변이 모두 $1$이고 포함하지 않으면 양변이 모두 $0$입니다.
+:::
+
+디랙 측도는 점 $\omega$ 하나에 크기 $1$을 몰아 둔 측도입니다. 이 측도에서는 $\omega$를 포함하지 않는 집합은 아무리 커도 크기가 $0$입니다. 예를 들어 $\delta_0$에 대해 $\delta_0((-24, -3]) = 0$입니다. "크기"가 반드시 우리가 눈으로 보는 길이와 같을 필요는 없다는 것을 보여 주는 가장 간단한 예입니다.
+
+::: {.callout-note icon=false}
+### 예제 1.3.4 (셈측도)
+가측공간 $(\Omega, \mathcal{A})$ 위에서
+
+$$\mu(A) := \begin{cases} A \text{의 원소의 개수}, & A \text{가 유한집합}, \\ \infty, & A \text{가 무한집합} \end{cases}$$
+
+로 정의한 $\mu$는 측도이며, **셈측도**(counting measure)라고 합니다.
+:::
+
+셈측도는 "크기 = 개수"입니다. $\Omega = \mathbb{N}$, $\mathcal{A} = \mathcal{P}(\mathbb{N})$이면 셈측도는 σ-유한합니다. $A_n := \{1, \ldots, n\}$이 $\mathbb{N}$으로 증가하고 각각의 크기가 $n$이기 때문입니다. 반면 $\Omega = \mathbb{R}$, $\mathcal{A} = \mathcal{P}(\mathbb{R})$ 위의 셈측도는 σ-유한하지 않습니다. 크기가 유한한 집합은 유한집합뿐이고, 유한집합을 가산 개 합해도 $\mathbb{R}$이 되지 않기 때문입니다.
+
+$\mathbb{N}$ 위의 셈측도는 3장에서 특별한 역할을 합니다. 음이 아닌 수열 $(a_n)$의 급수 $\sum_n a_n$이 사실은 함수 $n \mapsto a_n$을 셈측도에 대해 적분한 것으로 볼 수 있어서, 적분에 대한 정리들이 급수에 대한 정리로 그대로 옮겨집니다.
+
+여러 측도를 섞어서 새 측도를 만들 수도 있습니다.
+
+::: {.callout-important icon=false .callout-satz}
+### 정리 1.3.5 (측도의 가중합)
+$\mu_1, \mu_2, \ldots$가 가측공간 $(\Omega, \mathcal{A})$ 위의 측도이고 $b_1, b_2, \ldots \ge 0$이면
+
+$$\mu(A) := \sum_{n=1}^\infty b_n \mu_n(A) \qquad (A \in \mathcal{A})$$
+
+도 측도입니다. 단, $0 \cdot \infty := 0$으로 약속합니다. 이 측도를 $\mu = \sum_{n=1}^\infty b_n \mu_n$으로 씁니다. 유한 개의 합도 나머지 $b_n$을 $0$으로 두면 같은 방식으로 얻어집니다.
+:::
+
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
+### 증명
+$\mu(\varnothing) = \sum_n b_n \cdot 0 = 0$입니다. 서로소인 $A_1, A_2, \ldots \in \mathcal{A}$에 대해 각 $\mu_n$의 σ-가법성을 쓴 뒤, 음이 아닌 항들의 이중급수는 합하는 순서를 바꿀 수 있다는 사실을 쓰면
+
+$$\mu\Big(\bigcup_{i} A_i\Big) = \sum_{n=1}^\infty b_n \sum_{i=1}^\infty \mu_n(A_i) = \sum_{i=1}^\infty \sum_{n=1}^\infty b_n \mu_n(A_i) = \sum_{i=1}^\infty \mu(A_i)$$
+
+입니다. 첫 등호에서 $b_n \sum_i \mu_n(A_i) = \sum_i b_n \mu_n(A_i)$를 썼는데, 이는 $b_n = 0$이거나 합이 $\infty$인 경우에도 위의 약속 아래 성립합니다.
+:::
+
+특히 가산집합 $D \subset \Omega$와 음이 아닌 수 $p_x$ $(x \in D)$에 대해, 한 점 집합이 모두 가측이라면
+
+$$\mu := \sum_{x \in D} p_x \delta_x, \qquad \mu(A) = \sum_{x \in A \cap D} p_x$$
+
+는 측도입니다. 점 $x$마다 질량 $p_x$를 얹어 놓고, 집합 $A$의 크기를 그 안에 들어 있는 질량의 합으로 재는 측도입니다. 이런 측도를 **이산 측도**(discrete measure)라고 부르겠습니다. 셈측도는 $D = \Omega$가 가산이고 모든 $p_x = 1$인 경우입니다. 2부에서 $\sum_x p_x = 1$인 이산 측도로 이항분포나 푸아송 분포 같은 이산 확률분포를 정의하게 됩니다.
+
+측도 하나를 어떤 집합 위로 좁혀서 새 측도를 만들 수도 있습니다.
+
+::: {.callout-note icon=false}
+### 예제 1.3.6 (집합 위로 제한한 측도)
+$(\Omega, \mathcal{A}, \mu)$가 측도공간이고 $C \in \mathcal{A}$이면
+
+$$\mu_C(A) := \mu(A \cap C) \qquad (A \in \mathcal{A})$$
+
+도 측도입니다. $\mu_C(\varnothing) = \mu(\varnothing) = 0$이고, 서로소인 $A_i$에 대해 $A_i \cap C$도 서로소이므로 σ-가법성이 그대로 넘어옵니다. $\mu_C$는 $C$ 바깥에 있는 것은 모두 무시하고 $C$ 안에 있는 것만 잽니다.
+:::
+
+반대로, 그럴듯해 보이지만 측도가 아닌 집합함수도 있습니다.
+
+::: {.callout-note icon=false}
+### 예제 1.3.7 (측도가 아닌 집합함수)
+$(\mathbb{N}, \mathcal{P}(\mathbb{N}))$ 위에서
+
+$$\mu(A) := \begin{cases} 0, & A \text{가 유한집합}, \\ \infty, & A \text{가 무한집합} \end{cases}$$
+
+은 가법적이지만 측도가 아닙니다. $A_n := \{n\}$으로 두면 $\mu\big(\bigcup_n A_n\big) = \mu(\mathbb{N}) = \infty$이지만 $\sum_n \mu(A_n) = 0$이기 때문입니다.
+:::
+
+이 예는 유한 가법성과 σ-가법성의 차이를 잘 보여 줍니다. 유한 개씩 아무리 더해도 $0$이지만, 가산 번 더한 결과는 $\infty$입니다. 예제 1.2.5에서 유한집합을 가산 번 합하면 전혀 다른 종류의 집합이 나왔던 것과 같은 현상입니다.
+
+## 측도의 계산 규칙
+
+이제 두 줄짜리 정의에서 어떤 성질들이 나오는지 보겠습니다. 증명에서는 겹치는 집합들을 서로소인 집합들로 바꾸는 다음의 요령을 반복해서 씁니다.
+
+::: {.callout-important icon=false .callout-satz}
+### 보조정리 1.3.8 (서로소화)
+$A_1, A_2, \ldots \in \mathcal{A}$에 대해
+
+$$B_1 := A_1, \qquad B_n := A_n \setminus (A_1 \cup \cdots \cup A_{n-1}) \quad (n \ge 2)$$
+
+로 두면 $B_n \in \mathcal{A}$이고, $B_n$들은 서로소이며, $B_n \subset A_n$이고, 모든 $n$에 대해 $\bigcup_{i=1}^n B_i = \bigcup_{i=1}^n A_i$, 그리고 $\bigcup_{i=1}^\infty B_i = \bigcup_{i=1}^\infty A_i$입니다.
+:::
+
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
+### 증명
+$B_n$은 가측집합들의 차집합이므로 가측입니다. $m < n$이면 $B_n$은 $A_m$과 겹치지 않고 $B_m \subset A_m$이므로 $B_m \cap B_n = \varnothing$입니다. $\omega \in \bigcup_{i \le n} A_i$이면 $\omega \in A_i$인 가장 작은 $i \le n$에 대해 $\omega \in B_i$이므로 $\bigcup_{i \le n} A_i \subset \bigcup_{i \le n} B_i$이고, 반대 방향은 $B_i \subset A_i$에서 나옵니다. 가산 합집합에 대해서도 같은 논증이 통합니다.
+:::
+
+$B_n$은 "$A_n$에서 앞에서 이미 센 부분을 덜어 낸 나머지"입니다. 내용물은 그대로 두고 겹치는 부분만 한 번씩만 세도록 정리하는 셈입니다.
+
+집합열의 극한에 대해서는 다음 기호를 씁니다.
+
+$$A_n \uparrow A \;:\Leftrightarrow\; A_1 \subset A_2 \subset \cdots, \ \bigcup_{n=1}^\infty A_n = A, \qquad A_n \downarrow A \;:\Leftrightarrow\; A_1 \supset A_2 \supset \cdots, \ \bigcap_{n=1}^\infty A_n = A.$$
+
+::: {.callout-important icon=false .callout-satz}
+### 정리 1.3.9 (측도의 계산 규칙)
+$(\Omega, \mathcal{A}, \mu)$가 측도공간이고 $A, B, A_1, A_2, \ldots \in \mathcal{A}$라고 합시다.
+
+1. (단조성) $B \subset A$이면 $\mu(B) \le \mu(A)$.
+2. (차집합) $B \subset A$이고 $\mu(B) < \infty$이면 $\mu(A \setminus B) = \mu(A) - \mu(B)$.
+3. (포함배제) $\mu(A \cup B) + \mu(A \cap B) = \mu(A) + \mu(B)$.
+4. (σ-준가법성) $\mu\big(\bigcup_{i=1}^\infty A_i\big) \le \sum_{i=1}^\infty \mu(A_i)$.
+5. (아래로부터의 연속성) $A_n \uparrow A$이면 $\mu(A) = \lim_{n \to \infty} \mu(A_n)$.
+6. (위로부터의 연속성) $A_n \downarrow A$이고 $\mu(A_1) < \infty$이면 $\mu(A) = \lim_{n \to \infty} \mu(A_n)$.
+:::
+
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
+### 증명
+**1, 2.** $A = B \cup (A \setminus B)$는 서로소인 합집합이므로 가법성에 의해
+
+$$\mu(A) = \mu(B) + \mu(A \setminus B) \ge \mu(B)$$
+
+입니다. $\mu(B) < \infty$이면 양변에서 $\mu(B)$를 빼서 2를 얻습니다. $\mu(A \setminus B) = \infty$인 경우에도 양변이 $\infty$로 맞습니다.
+
+**3.** $A \cup B = A \cup (B \setminus A)$와 $B = (A \cap B) \cup (B \setminus A)$는 모두 서로소인 합집합이므로
+
+$$\mu(A \cup B) + \mu(A \cap B) = \mu(A) + \mu(B \setminus A) + \mu(A \cap B) = \mu(A) + \mu(B).$$
+
+**4.** 보조정리 1.3.8의 $B_n$을 쓰면 σ-가법성과 단조성에 의해
+
+$$\mu\Big(\bigcup_{i} A_i\Big) = \mu\Big(\bigcup_{i} B_i\Big) = \sum_{i} \mu(B_i) \le \sum_{i} \mu(A_i).$$
+
+**5.** $A_n$이 증가하므로 보조정리 1.3.8의 $B_n$은 $B_1 = A_1$, $B_n = A_n \setminus A_{n-1}$이고 $\bigcup_{i \le n} B_i = A_n$입니다. 따라서
+
+$$\mu(A) = \mu\Big(\bigcup_{i=1}^\infty B_i\Big) = \sum_{i=1}^\infty \mu(B_i) = \lim_{n \to \infty} \sum_{i=1}^n \mu(B_i) = \lim_{n \to \infty} \mu(A_n).$$
+
+**6.** $A_n \downarrow A$이면 $(A_1 \setminus A_n) \uparrow (A_1 \setminus A)$입니다. $\mu(A_1) < \infty$이고 모든 집합이 $A_1$에 들어 있으므로 단조성에 의해 모두 유한한 크기를 가지며, 2와 5를 쓰면
+
+$$\mu(A_1) - \mu(A_n) = \mu(A_1 \setminus A_n) \xrightarrow[n \to \infty]{} \mu(A_1 \setminus A) = \mu(A_1) - \mu(A)$$
+
+이므로 $\mu(A_n) \to \mu(A)$입니다.
+:::
+
+5와 6을 연속성이라고 부르는 이유는 해석학의 수열 연속성과 같은 꼴이기 때문입니다. 함수 $f$가 연속이면 $x_n \to x$일 때 $f(x_n) \to f(x)$이듯, 측도는 집합열이 단조롭게 $A$로 다가가면 그 크기도 $\mu(A)$로 다가갑니다. 이 식에서 왼쪽의 $\lim$은 **실수열**의 극한이고, $A_n \uparrow A$의 "다가간다"는 **집합열**의 극한이라는 점을 구별해서 읽으시기 바랍니다.
+
+2와 6에 붙은 유한성 조건은 군더더기가 아닙니다. 2에서는 $\infty - \infty$를 피하기 위해 필요하고, 6에서는 다음과 같은 일이 생기기 때문입니다.
+
+::: {.callout-note icon=false}
+### 예제 1.3.10 (위로부터의 연속성이 깨지는 경우)
+$\mathbb{N}$ 위의 셈측도 $\mu$와 $A_n := \{n, n+1, n+2, \ldots\}$을 생각합시다. $A_n \downarrow \varnothing$이지만 모든 $n$에 대해 $\mu(A_n) = \infty$이므로
+
+$$\lim_{n \to \infty} \mu(A_n) = \infty \neq 0 = \mu(\varnothing)$$
+
+입니다. 꼬리를 아무리 잘라 내도 남은 꼬리는 여전히 무한히 크고, 그러다 극한에서 갑자기 아무것도 남지 않습니다.
+:::
+
+2장에서 르베그 측도를 만들고 나면 $[n, \infty) \downarrow \varnothing$에서 같은 현상을 보게 됩니다. 각 $[n, \infty)$의 길이는 $\infty$이지만, 모든 $[n, \infty)$에 공통으로 들어 있는 점은 없습니다.
+
+## 모든 부분집합 위의 유한 측도
+
+이제 1.1에서 남겨 둔 질문으로 돌아가겠습니다. 정리 1.1.2는 "점의 크기가 $0$인 유한 측도는 $[0, 1)$의 모든 부분집합에서 정의될 수 없다"고 말했습니다(연속체 가설 아래). 그렇다면 실수의 **모든** 부분집합에서 정의되는 유한 측도는 어떤 모습일 수 있을까요? 이산 측도 $\sum_{x \in D} p_x \delta_x$는 멱집합 위에서 잘 정의되는 측도입니다. 놀랍게도 그것이 전부입니다.
+
+::: {.callout-important icon=false .callout-satz}
+### 정리 1.3.11 (멱집합 위의 유한 측도)
+연속체 가설을 가정합니다. $\mu$가 $(\mathbb{R}, \mathcal{P}(\mathbb{R}))$ 위의 유한 측도이면, $D := \{x \in \mathbb{R} \mid \mu(\{x\}) > 0\}$은 가산집합이고
+
+$$\mu = \sum_{x \in D} \mu(\{x\}) \, \delta_x$$
+
+입니다. 즉 실수의 모든 부분집합에서 정의되는 유한 측도는 이산 측도뿐입니다.
+:::
+
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
+### 증명
+**$D$는 가산입니다.** 각 $n$에 대해 $D_n := \{x \mid \mu(\{x\}) \ge 1/n\}$이 $k$개의 원소를 가지면 단조성과 가법성에 의해 $\mu(\mathbb{R}) \ge k/n$이므로, $D_n$은 많아야 $n \mu(\mathbb{R})$개의 원소를 가집니다. $D = \bigcup_n D_n$은 유한집합들의 가산 합집합이므로 가산입니다.
+
+**$D$ 바깥에는 질량이 없습니다.** 예제 1.3.6처럼 $\nu(A) := \mu(A \cap D^c)$로 두면 $\nu$는 $\mathcal{P}(\mathbb{R})$ 위의 유한 측도이고, 모든 점 $x$에 대해 $\nu(\{x\}) = 0$입니다($x \in D$이면 $\{x\} \cap D^c = \varnothing$이고, $x \notin D$이면 $\mu(\{x\}) = 0$이기 때문입니다). 만약 $\nu(\mathbb{R}) > 0$이라면, 전단사 함수 $\varphi: [0, 1) \to \mathbb{R}$을 하나 골라
+
+$$\kappa(A) := \frac{\nu(\varphi(A))}{\nu(\mathbb{R})} \qquad (A \subset [0, 1))$$
+
+로 둡니다. 전단사 함수는 서로소인 합집합을 서로소인 합집합으로 보내므로 $\kappa$는 $[0, 1)$의 모든 부분집합에서 정의된 σ-가법적인 함수이고, $\kappa([0, 1)) = 1$, 모든 점에서 $\kappa(\{x\}) = 0$입니다. 이것은 정리 1.1.2에 모순이므로 $\nu(\mathbb{R}) = \mu(D^c) = 0$입니다.
+
+**결론.** 모든 $A \subset \mathbb{R}$에 대해 $\mu(A) = \mu(A \cap D) + \mu(A \cap D^c) = \mu(A \cap D)$이고, $A \cap D$는 가산집합이므로 σ-가법성에 의해 $\mu(A \cap D) = \sum_{x \in A \cap D} \mu(\{x\})$입니다.
+:::
+
+이 정리는 1.1의 측도 문제를 다른 각도에서 보여 줍니다. 모든 부분집합을 잴 수 있는 유한 측도는 질량을 가산 개의 점에 나누어 얹는 방식밖에 없습니다. 길이처럼 질량이 직선 위에 **고르게 퍼져 있는** 측도는, 그것이 무엇이든 멱집합 전체에서는 정의될 수 없다는 것입니다. 그래서 길이를 비롯해 퍼져 있는 크기를 다루려면 반드시 보렐 σ-대수 같은 더 작은 σ-대수 위로 내려와야 합니다. 2부에서 연속적인 분포들을 보렐 σ-대수 위에서 정의하는 이유가 바로 이것입니다.
+
+## 정리
+
+- **측도**는 σ-대수 위에서 정의되고, 공집합에서 $0$이며, σ-가법적인 집합함수입니다. 무엇의 크기를 재는지는 정의에 들어 있지 않아서, 길이·개수·질량을 모두 같은 언어로 다룰 수 있습니다.
+- 디랙 측도, 셈측도, 그리고 그 가중합인 이산 측도가 정의에서 바로 확인되는 기본적인 예입니다. 측도를 집합 위로 제한해도 측도입니다.
+- 두 줄짜리 정의에서 단조성, 차집합 공식, 포함배제, σ-준가법성, 아래와 위로부터의 연속성이 모두 나옵니다. 차집합 공식과 위로부터의 연속성에는 유한성 조건이 필요합니다.
+- (연속체 가설 아래) 실수의 모든 부분집합에서 정의되는 유한 측도는 이산 측도뿐입니다. 퍼져 있는 크기를 재려면 σ-대수를 줄여야 합니다.
+
+그런데 보렐 σ-대수로 내려오면 새로운 문제가 생깁니다. 보렐 집합은 일일이 나열할 수 없을 만큼 많은데, 두 측도가 같다는 것을 어떻게 확인할 수 있을까요? 다음 글에서는 구간 위에서의 값만 비교해도 충분하다는 것을 보이겠습니다.
+
+---
+
+### 연결되는 개념
+* $\leftarrow$ **이전 개념:** [1.2 σ-대수와 생성된 σ-대수](02-sigma-algebras.qmd)
+* $\rightarrow$ **다음 개념:** [1.4 π-λ 정리와 측도의 유일성](04-dynkin-uniqueness.qmd)

@@ -100,7 +100,7 @@ $n$을 100배 늘릴 때마다 평균적인 오차는 정확히 10분의 1이 �
 2. $X_n \xrightarrow{L^r} X$이면 $1 \le s \le r$인 모든 $s$에 대해 $X_n \xrightarrow{L^s} X$입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 **1.** [마르코프 부등식](01-almost-sure.qmd)에 의해 모든 $\varepsilon > 0$에 대해
 
@@ -145,7 +145,7 @@ $$E(|X_n - 0|^r) = n^r \cdot \frac1n = n^{r-1} \ge 1$$
 2. $X_n \xrightarrow{L^r} X$이면 $E(|X_n|^r) \to E(|X|^r)$입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 **1.** 기대값의 선형성과 $|E(Y)| \le E(|Y|)$에 의해 $|E(X_n) - E(X)| = |E(X_n - X)| \le E(|X_n - X|) \to 0$입니다.
 
@@ -167,7 +167,7 @@ $$E\big((X_n - c)^2\big) = V(X_n) + \big(E(X_n) - c\big)^2$$
 따라서 $X_n \xrightarrow{L^2} c$일 필요충분조건은 $V(X_n) \to 0$이고 $E(X_n) \to c$인 것입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 $X_n - c = (X_n - E X_n) + (E X_n - c)$로 나누어 제곱하면
 

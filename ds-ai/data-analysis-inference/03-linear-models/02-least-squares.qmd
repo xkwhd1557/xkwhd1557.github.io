@@ -65,7 +65,7 @@ $$\hat{\beta} = (X^\top X)^{-1}X^\top Y$$
 하나뿐입니다. 이는 **정규방정식**(normal equation) $X^\top X\beta = X^\top Y$의 유일한 해입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 먼저 $X^\top X$가 가역임을 보입니다. $X^\top Xv = 0$이면 $\lVert Xv \rVert^2 = v^\top X^\top Xv = 0$이므로 $Xv = 0$이고, $X$의 열들이 일차독립이므로 $v = 0$입니다.
 
@@ -85,7 +85,7 @@ $$\frac{\partial Q}{\partial \beta} = -2X^\top Y + 2X^\top X\beta, \qquad \frac{
 3. $\beta \neq \beta'$이면 $X\beta \neq X\beta'$, 즉 서로 다른 회귀계수는 서로 다른 평균 벡터 $\mathbb{E}[Y]$를 줍니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 1 ⇒ 2는 정리 3.2.2의 증명에서 보였습니다. 2 ⇒ 3: $X\beta = X\beta'$이면 $X^\top X(\beta - \beta') = 0$이므로 $\beta = \beta'$입니다. 3 ⇒ 1: $\mathrm{rank}(X) < d$이면 $Xv = 0$인 $v \neq 0$이 있고, 그러면 $\beta \neq \beta + v$인데 $X\beta = X(\beta + v)$이므로 3에 모순입니다. $\square$
 :::
@@ -101,7 +101,7 @@ $$\hat{\beta}_1 = \frac{\sum_{i=1}^n (x_i - \bar{x})(Y_i - \bar{Y})}{\sum_{i=1}^
 입니다. 여기서 $r$은 표본 상관계수, $s_x$와 $s_Y$는 표본 표준편차입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 정규방정식 $X^\top(Y - X\beta) = 0$을 성분별로 쓰면 $\sum_i (Y_i - \beta_0 - \beta_1 x_i) = 0$과 $\sum_i x_i(Y_i - \beta_0 - \beta_1 x_i) = 0$입니다. 첫 식에서 $\beta_0 = \bar{Y} - \beta_1\bar{x}$이고, 이를 둘째 식에 넣고 첫 식에 $\bar{x}$를 곱한 것을 빼면
 $$\sum_i (x_i - \bar{x})\big((Y_i - \bar{Y}) - \beta_1(x_i - \bar{x})\big) = 0$$
@@ -160,7 +160,7 @@ $$\mathbb{E}[\hat{\beta}] = \beta, \qquad \mathrm{Cov}(\hat{\beta}) = \sigma^2(X
 입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 $Y = X\beta + \varepsilon$을 넣으면
 $$\hat{\beta} = (X^\top X)^{-1}X^\top(X\beta + \varepsilon) = \beta + (X^\top X)^{-1}X^\top\varepsilon$$
@@ -223,7 +223,7 @@ $$\mathrm{Cov}(\hat{\beta}) \le \mathrm{Cov}(\tilde{\beta})$$
 를 만족합니다. 즉 $\hat{\beta}$는 **최량 선형 불편추정량**(best linear unbiased estimator, BLUE)입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 $\tilde{\beta} = AY$가 모든 $\beta$에 대해 불편이면 $\mathbb{E}[AY] = AX\beta = \beta$가 모든 $\beta$에 대해 성립하므로 $AX = I_d$입니다. $A = (X^\top X)^{-1}X^\top + D$로 쓰면, $AX = I_d$에서 $DX = 0$을 얻습니다. 따라서
 $$\mathrm{Cov}(\tilde{\beta}) = \sigma^2 AA^\top = \sigma^2\Big[(X^\top X)^{-1} + (X^\top X)^{-1}X^\top D^\top + DX(X^\top X)^{-1} + DD^\top\Big] = \sigma^2(X^\top X)^{-1} + \sigma^2 DD^\top$$
@@ -281,7 +281,7 @@ $$\hat{\beta}_{\mathrm{ML}} = (X^\top X)^{-1}X^\top Y, \qquad \hat{\sigma}^2_{\m
 입니다. 즉 회귀계수의 최대우도 추정량은 최소제곱 추정량과 같습니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 $Y_i$들은 독립이고 $Y_i \sim N\big((X\beta)_i, \sigma^2\big)$이므로, 로그우도는
 $$\ell(\beta, \sigma^2) = -\frac{n}{2}\log(2\pi\sigma^2) - \frac{1}{2\sigma^2}\lVert Y - X\beta \rVert^2$$

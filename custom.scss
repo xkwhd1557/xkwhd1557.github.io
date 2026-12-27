@@ -389,3 +389,18 @@ h3.home-category {
     font-weight: 600;
   }
 }
+
+/* ---------------------------------------------------------------
+   부 사이드바: 장 아래 절은 항상 펼침 (sidebar-parts.sh가 추가)
+   부를 펼치면 그 안의 장과 절이 한꺼번에 보이고, 장의 접기 화살표는 숨깁니다.
+   부 라벨이 있는 사이드바에만 적용됩니다.
+   --------------------------------------------------------------- */
+#quarto-sidebar:has(.sidebar-section.depth1 > li > .sidebar-item-container > a.sidebar-item-text:not([href]), .sidebar-section.depth1 > li > span.sidebar-item-text) {
+  .sidebar-section.depth3.collapse {
+    display: block;
+    height: auto;
+  }
+  .sidebar-section.depth2 > li > .sidebar-item-container > .sidebar-item-toggle {
+    display: none;
+  }
+}

@@ -52,7 +52,7 @@ $$\frac{1}{\sigma^2}\sum_{i=1}^n (y_i - \hat{\mu}_i)^2 = \frac{\mathrm{RSS}}{\si
 입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 관측값 하나의 조건부 로그우도는 $-\frac{1}{2}\log(2\pi\sigma^2) - (y_i - \mu_i)^2/(2\sigma^2)$입니다. 포화모형은 $\tilde{\mu}_i = y_i$로 두어 둘째 항을 $0$으로 만듭니다. 첫째 항은 두 모형에서 같으므로, 차이의 두 배는 $\sum_i (y_i - \hat{\mu}_i)^2/\sigma^2$입니다. $\square$
 :::
@@ -137,7 +137,7 @@ $$D = -2\sum_{i=1}^n \big\{\hat{\pi}_i\log\hat{\pi}_i + (1 - \hat{\pi}_i)\log(1 
 입니다. 즉 $D$는 반응변수 $y$를 적합 확률 $\hat{\pi}_i$들을 통해서만 반영합니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 $\ell_{\text{sat}} = 0$이므로 정리 4.2.1에 의해 $D = -2\ell(\hat{\beta}) = -2\sum_i\{y_i\hat{\eta}_i - \log(1 + e^{\hat{\eta}_i})\}$이고, $\hat{\eta} = X\hat{\beta}$입니다. 점수 방정식 $X^\top(y - \hat{\pi}) = 0$의 양변에 $\hat{\beta}^\top$을 곱하면 $\hat{\eta}^\top(y - \hat{\pi}) = 0$, 곧 $\sum_i y_i\hat{\eta}_i = \sum_i \hat{\pi}_i\hat{\eta}_i$입니다. 따라서
 $$D = -2\sum_{i=1}^n\big\{\hat{\pi}_i\hat{\eta}_i - \log(1 + e^{\hat{\eta}_i})\big\}$$

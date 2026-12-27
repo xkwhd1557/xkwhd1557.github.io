@@ -1,0 +1,359 @@
+---
+title: "1.2 σ-대수와 생성된 σ-대수"
+subtitle: "1장 σ-대수와 측도 · 잴 수 있는 집합들의 모임"
+description: "여집합과 가산 합집합에 닫힌 집합족인 σ-대수를 정의하고, 주어진 집합들을 포함하는 가장 작은 σ-대수를 만듭니다. 보렐 σ-대수와 구간·반직선 생성자, 역상 σ-대수, 앞으로 계속 쓰일 좋은 집합 원리를 다룹니다."
+date: "2026-11-30"
+categories: ["확률과 통계", "측도론적 확률론"]
+---
+
+## 들어가며
+
+[1.1](01-measure-problem.qmd)에서 우리는 길이에 기대하는 성질을 모두 지키면서 실수의 **모든** 부분집합을 잴 수는 없다는 것을 보았습니다. 그래서 잴 수 있는 집합의 범위를 제한하기로 했고, 그 범위가 적어도 갖춰야 할 조건으로 세 가지를 꼽았습니다. 전체 공간을 포함할 것, 여집합을 취해도 빠져나가지 않을 것, 가산 개를 합해도 빠져나가지 않을 것.
+
+이번 글에서는 이 조건을 정확한 정의로 옮깁니다. 그다음 두 가지 질문에 답합니다.
+
+- 구간처럼 **반드시 잴 수 있어야 하는 집합들**이 정해져 있을 때, 그것들을 모두 포함하는 σ-대수를 어떻게 만들 수 있을까요? 그리고 그렇게 만든 σ-대수에는 어떤 집합들이 들어 있을까요?
+- 어떤 집합족의 모든 집합이 원하는 성질을 갖는다는 것을 보이고 싶은데, 그 집합족의 원소를 하나하나 그려 볼 수조차 없다면 어떻게 해야 할까요?
+
+두 번째 질문에 대한 답인 **좋은 집합 원리**는 앞으로 이 과목에서 가장 자주 쓰는 증명 기법이 됩니다.
+
+이 글에서 $\Omega$는 항상 공집합이 아닌 집합이고, $\Omega$의 부분집합들의 모임 $\mathcal{M} \subset \mathcal{P}(\Omega)$를 **집합족**(set system)이라고 부릅니다. $A^c := \Omega \setminus A$는 $\Omega$에 대한 여집합입니다.
+
+## σ-대수
+
+::: {.callout-note icon=false .callout-definition}
+### 정의 1.2.1 (σ-대수)
+집합족 $\mathcal{A} \subset \mathcal{P}(\Omega)$가 다음을 만족하면 $\Omega$ 위의 **σ-대수**(σ-algebra)라고 합니다.
+
+1. $\Omega \in \mathcal{A}$,
+2. $A \in \mathcal{A}$이면 $A^c \in \mathcal{A}$ (여집합에 닫혀 있음),
+3. $A_1, A_2, \ldots \in \mathcal{A}$이면 $\bigcup_{i=1}^\infty A_i \in \mathcal{A}$ (가산 합집합에 닫혀 있음).
+
+이때 $\mathcal{A}$의 원소를 **가측집합**(measurable set)이라 하고, 순서쌍 $(\Omega, \mathcal{A})$를 **가측공간**(measurable space)이라고 합니다.
+:::
+
+세 번째 조건을 유한 개의 합집합으로만 약하게 하면 다음 개념이 됩니다.
+
+::: {.callout-note icon=false .callout-definition}
+### 정의 1.2.2 (대수)
+집합족 $\mathcal{A} \subset \mathcal{P}(\Omega)$가 다음을 만족하면 $\Omega$ 위의 **대수**(algebra)라고 합니다.
+
+1. $\Omega \in \mathcal{A}$,
+2. $A \in \mathcal{A}$이면 $A^c \in \mathcal{A}$,
+3. $A_1, \ldots, A_n \in \mathcal{A}$이면 $\bigcup_{i=1}^n A_i \in \mathcal{A}$.
+:::
+
+정의에는 여집합과 합집합만 들어 있지만, 드모르간 법칙 덕분에 교집합과 차집합도 자동으로 따라옵니다.
+
+::: {.callout-important icon=false .callout-satz}
+### 정리 1.2.3 (σ-대수의 기본 성질)
+$\mathcal{A}$가 $\Omega$ 위의 σ-대수이고 $A, B, A_1, A_2, \ldots \in \mathcal{A}$라고 합시다. 그러면
+
+1. $\varnothing \in \mathcal{A}$,
+2. $A_1 \cup \cdots \cup A_n \in \mathcal{A}$, 특히 모든 σ-대수는 대수입니다,
+3. $\bigcap_{i=1}^\infty A_i \in \mathcal{A}$이고 $A_1 \cap \cdots \cap A_n \in \mathcal{A}$,
+4. $A \setminus B \in \mathcal{A}$이고 $A \,\triangle\, B := (A \setminus B) \cup (B \setminus A) \in \mathcal{A}$.
+
+대수에 대해서는 1, 2와 유한 교집합, 4가 성립합니다.
+:::
+
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
+### 증명
+1. $\varnothing = \Omega^c$입니다.
+2. $A_{n+1} = A_{n+2} = \cdots = \varnothing$으로 두면 $A_1 \cup \cdots \cup A_n = \bigcup_{i=1}^\infty A_i \in \mathcal{A}$입니다.
+3. 드모르간 법칙에 의해 $\bigcap_i A_i = \big(\bigcup_i A_i^c\big)^c$이고, 오른쪽은 여집합과 가산 합집합만으로 만들어졌습니다. 유한 교집합도 마찬가지입니다.
+4. $A \setminus B = A \cap B^c$이므로 3에 의해 $\mathcal{A}$에 속하고, 대칭차는 그런 두 집합의 합집합입니다.
+
+대수의 경우에는 같은 논증을 유한 개의 집합에만 쓰면 됩니다.
+:::
+
+즉 σ-대수는 **가산 번의 집합 연산을 아무렇게나 해도 빠져나갈 수 없는** 집합족입니다. 가측집합들로 합집합, 교집합, 여집합, 차집합을 가산 번 취하면 그 결과도 가측집합입니다. 유한 번이 아니라 가산 번이라는 점이 중요합니다. 1.1에서 이야기했듯 우리는 극한을 다루고 싶고, 극한은 무한히 많은 단계를 거쳐야 얻어지기 때문입니다.
+
+::: {.callout-note icon=false}
+### 예제 1.2.4 (σ-대수의 기본적인 예)
+1. $\{\varnothing, \Omega\}$는 가장 작은 σ-대수입니다. 이 σ-대수로는 "아무것도 아닌 것"과 "전부"만 잴 수 있습니다.
+2. 멱집합 $\mathcal{P}(\Omega)$는 가장 큰 σ-대수입니다. 1.1에서 보았듯 $\Omega = \mathbb{R}$일 때는 너무 커서 길이를 줄 수 없습니다.
+3. $A \subset \Omega$ 하나에 대해 $\{\varnothing, A, A^c, \Omega\}$는 σ-대수입니다. $A$를 잴 수 있으려면 최소한 이만큼은 있어야 합니다.
+4. $\{A \subset \Omega \mid A$ 또는 $A^c$가 가산집합$\}$은 σ-대수입니다. 여집합에 닫혀 있는 것은 정의에서 바로 보입니다. 가산 합집합에 대해서는, $A_i$가 모두 가산이면 합집합도 가산이고, 어떤 $A_j$의 여집합이 가산이면 $\big(\bigcup_i A_i\big)^c \subset A_j^c$도 가산입니다.
+:::
+
+쓸 만한 σ-대수는 대개 1과 2 사이 어딘가에 있습니다. 다음 예는 대수와 σ-대수의 차이가 어디에서 드러나는지 보여 줍니다.
+
+::: {.callout-note icon=false}
+### 예제 1.2.5 (대수이지만 σ-대수가 아닌 집합족)
+$\Omega = \mathbb{R}$ 위의 집합족
+
+$$\mathcal{A} := \{A \subset \mathbb{R} \mid A \text{ 또는 } A^c \text{가 유한집합}\}$$
+
+은 대수이지만 σ-대수가 아닙니다.
+
+**대수입니다.** $\mathbb{R}^c = \varnothing$은 유한하므로 $\mathbb{R} \in \mathcal{A}$이고, 여집합에 닫혀 있는 것은 정의에서 바로 보입니다. $A, B \in \mathcal{A}$일 때, 둘 다 유한하면 $A \cup B$도 유한하고, 그렇지 않으면 예를 들어 $A^c$가 유한할 때 $(A \cup B)^c \subset A^c$도 유한합니다.
+
+**σ-대수가 아닙니다.** 한 점 집합 $\{n\}$은 유한하므로 모두 $\mathcal{A}$에 속하지만, 그 가산 합집합 $\mathbb{N} = \bigcup_{n=1}^\infty \{n\}$은 자신도 무한집합이고 여집합 $\mathbb{R} \setminus \mathbb{N}$도 무한집합이므로 $\mathcal{A}$에 속하지 않습니다.
+:::
+
+유한 개씩 아무리 합쳐도 유한집합은 유한집합이지만, 가산 무한 번 합치면 비로소 전혀 다른 종류의 집합이 나타납니다. σ-대수의 "σ"는 바로 이 가산 무한 번의 연산을 허용한다는 표시입니다.
+
+## 원하는 집합을 모두 담는 가장 작은 σ-대수
+
+이제 첫 번째 질문으로 돌아가겠습니다. 실수 위에서 우리는 모든 구간을 잴 수 있는 σ-대수를 원합니다. 그런 σ-대수는 분명히 있습니다. 멱집합 $\mathcal{P}(\mathbb{R})$이 그렇습니다. 하지만 멱집합은 너무 크다는 것을 1.1에서 이미 확인했습니다. 그렇다면 구간들을 포함하는 σ-대수 중 **가장 작은 것**을 찾으면 어떨까요? 필요한 것은 모두 들어 있으면서 쓸데없는 것은 최대한 덜어 낸 σ-대수입니다.
+
+"가장 작은 것"을 만드는 방법은, 조건을 만족하는 것들을 **모두 모아 교집합을 취하는** 것입니다. 이 방법이 통하려면 σ-대수들의 교집합이 다시 σ-대수여야 합니다.
+
+::: {.callout-important icon=false .callout-satz}
+### 보조정리 1.2.6 (σ-대수의 교집합)
+$I \neq \varnothing$이 임의의 첨자집합이고 각 $i \in I$에 대해 $\mathcal{A}_i$가 $\Omega$ 위의 σ-대수이면,
+
+$$\bigcap_{i \in I} \mathcal{A}_i = \{A \subset \Omega \mid \text{모든 } i \in I \text{에 대해 } A \in \mathcal{A}_i\}$$
+
+도 $\Omega$ 위의 σ-대수입니다. 대수에 대해서도 같습니다.
+:::
+
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
+### 증명
+$\Omega$는 모든 $\mathcal{A}_i$에 속하므로 교집합에 속합니다. $A$가 교집합에 속하면 모든 $i$에 대해 $A \in \mathcal{A}_i$이고, 각 $\mathcal{A}_i$가 σ-대수이므로 모든 $i$에 대해 $A^c \in \mathcal{A}_i$, 즉 $A^c$도 교집합에 속합니다. 가산 합집합도 똑같습니다. 첨자집합 $I$가 비가산이어도 상관없다는 점에 주목하시기 바랍니다. 각 $\mathcal{A}_i$ 안에서 따로따로 확인하기만 하면 되기 때문입니다.
+:::
+
+교집합과 달리 합집합은 σ-대수가 되지 않을 수 있습니다. 예를 들어 $\Omega = \{1, 2, 3\}$에서 $\{\varnothing, \{1\}, \{2, 3\}, \Omega\}$와 $\{\varnothing, \{2\}, \{1, 3\}, \Omega\}$는 둘 다 σ-대수이지만, 그 합집합에는 $\{1\} \cup \{2\} = \{1, 2\}$가 없습니다.
+
+::: {.callout-note icon=false .callout-definition}
+### 정의 1.2.7 (생성된 σ-대수)
+집합족 $\mathcal{E} \subset \mathcal{P}(\Omega)$에 대해
+
+$$\sigma(\mathcal{E}) := \bigcap \{\mathcal{A} \mid \mathcal{A} \text{는 } \Omega \text{ 위의 σ-대수이고 } \mathcal{E} \subset \mathcal{A}\}$$
+
+를 $\mathcal{E}$가 **생성하는 σ-대수**(σ-algebra generated by $\mathcal{E}$)라 하고, $\mathcal{E}$를 $\sigma(\mathcal{E})$의 **생성자**(generator)라고 합니다. 같은 방식으로 $\mathcal{E}$가 생성하는 대수 $\alpha(\mathcal{E})$도 정의합니다.
+:::
+
+교집합을 취하는 대상에는 언제나 $\mathcal{P}(\Omega)$가 들어 있으므로, 교집합의 대상이 비는 일은 없습니다. 그리고 보조정리 1.2.6에 의해 $\sigma(\mathcal{E})$는 σ-대수입니다.
+
+::: {.callout-important icon=false .callout-satz}
+### 정리 1.2.8 (생성된 σ-대수의 성질)
+$\mathcal{E}, \mathcal{E}_1, \mathcal{E}_2 \subset \mathcal{P}(\Omega)$라고 합시다.
+
+1. (최소성) $\sigma(\mathcal{E})$는 $\mathcal{E}$를 포함하는 σ-대수이고, $\mathcal{E}$를 포함하는 σ-대수 $\mathcal{A}$가 있으면 $\sigma(\mathcal{E}) \subset \mathcal{A}$입니다.
+2. $\mathcal{E}_1 \subset \mathcal{E}_2$이면 $\sigma(\mathcal{E}_1) \subset \sigma(\mathcal{E}_2)$입니다.
+3. $\mathcal{E}_1 \subset \sigma(\mathcal{E}_2)$이면 $\sigma(\mathcal{E}_1) \subset \sigma(\mathcal{E}_2)$입니다.
+4. $\mathcal{E}_1 \subset \sigma(\mathcal{E}_2)$이고 $\mathcal{E}_2 \subset \sigma(\mathcal{E}_1)$이면 $\sigma(\mathcal{E}_1) = \sigma(\mathcal{E}_2)$입니다.
+:::
+
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
+### 증명
+**1.** $\sigma(\mathcal{E})$는 $\mathcal{E}$를 포함하는 σ-대수들의 교집합이므로 $\mathcal{E}$를 포함하고, $\mathcal{A}$는 그 교집합을 취한 대상 중 하나이므로 $\sigma(\mathcal{E}) \subset \mathcal{A}$입니다.
+
+**3.** $\sigma(\mathcal{E}_2)$는 $\mathcal{E}_1$을 포함하는 σ-대수이므로 1에 의해 $\sigma(\mathcal{E}_1) \subset \sigma(\mathcal{E}_2)$입니다.
+
+**2.** $\mathcal{E}_1 \subset \mathcal{E}_2 \subset \sigma(\mathcal{E}_2)$이므로 3에서 나옵니다.
+
+**4.** 3을 두 번 쓰면 양쪽 포함관계가 나옵니다.
+:::
+
+선형대수의 생성(span)을 떠올리시면 이 정의가 친숙하게 느껴질 것입니다. 벡터 $v_1, \ldots, v_n$의 생성은 그 벡터들을 포함하는 가장 작은 부분공간이고, 그 벡터들을 포함하는 모든 부분공간의 교집합으로 정의할 수 있습니다. 차이는, 생성된 부분공간은 "일차결합 전체"라는 구체적인 모습으로 다시 쓸 수 있는 반면, 생성된 σ-대수는 대개 그렇게 원소를 나열할 방법이 없다는 것입니다. 이 차이 때문에 뒤에서 좋은 집합 원리가 필요해집니다.
+
+성질 4는 **두 생성자가 같은 σ-대수를 만드는지** 확인하는 도구입니다. 각 생성자의 원소가 상대방이 생성하는 σ-대수에 들어 있음을 보이기만 하면 됩니다. 곧 보렐 σ-대수에서 바로 이 방법을 씁니다.
+
+### 유한 집합에서 직접 만들어 보기
+
+$\Omega$가 유한집합이면 가산 합집합은 유한 합집합과 같으므로, 여집합과 합집합을 더 이상 새 집합이 나오지 않을 때까지 반복해서 취하면 $\sigma(\mathcal{E})$를 직접 얻을 수 있습니다. $\Omega = \{1, 2, 3, 4, 5, 6\}$에서 $\mathcal{E} = \{\{1, 2\}, \{2, 3\}\}$이 생성하는 σ-대수를 구해 보겠습니다.
+
+```python
+def generate_sigma(omega, E):
+    """유한 집합 omega 위에서 E가 생성하는 σ-대수를 구한다."""
+    omega = frozenset(omega)
+    S = {frozenset(), omega} | {frozenset(e) for e in E}
+    while True:
+        new = {omega - A for A in S} | {A | B for A in S for B in S}
+        if new <= S:          # 여집합과 합집합을 취해도 새 집합이 안 생기면 끝
+            return S
+        S |= new
+
+omega = {1, 2, 3, 4, 5, 6}
+sigma = generate_sigma(omega, [{1, 2}, {2, 3}])
+print(len(sigma))
+for A in sorted(sigma, key=lambda A: (len(A), sorted(A))):
+    print(sorted(A))
+```
+
+```
+16
+[]
+[1]
+[2]
+[3]
+[1, 2]
+[1, 3]
+[2, 3]
+[1, 2, 3]
+[4, 5, 6]
+[1, 4, 5, 6]
+[2, 4, 5, 6]
+[3, 4, 5, 6]
+[1, 2, 4, 5, 6]
+[1, 3, 4, 5, 6]
+[2, 3, 4, 5, 6]
+[1, 2, 3, 4, 5, 6]
+```
+
+결과는 $2^4 = 16$개의 집합이고, 모두 네 개의 "덩어리" $\{1\}$, $\{2\}$, $\{3\}$, $\{4, 5, 6\}$의 합집합입니다. $\{2\} = \{1, 2\} \cap \{2, 3\}$, $\{1\} = \{1, 2\} \setminus \{2, 3\}$처럼 $\mathcal{E}$의 집합들로 쪼갤 수 있는 데까지 쪼갠 결과입니다. 반면 $4$, $5$, $6$은 끝까지 한 덩어리로 남습니다. $\mathcal{E}$의 어떤 집합도 이 세 원소를 구별해 주지 않기 때문입니다. 생성된 σ-대수는 **생성자가 구별해 주는 만큼만** 구별할 수 있습니다. 이 관점은 2부와 4부에서 σ-대수를 "정보"로 해석할 때 다시 등장합니다.
+
+### 한 점 집합들이 생성하는 σ-대수
+
+무한집합에서는 이렇게 손으로 계산할 수 없지만, 생성자가 단순하면 결과를 알아낼 수 있습니다.
+
+::: {.callout-note icon=false}
+### 예제 1.2.9 (한 점 집합들이 생성하는 σ-대수)
+$\mathcal{E} := \{\{\omega\} \mid \omega \in \Omega\}$를 한 점 집합 전체의 모임이라고 하면
+
+$$\sigma(\mathcal{E}) = \{A \subset \Omega \mid A \text{ 또는 } A^c \text{가 가산집합}\} =: \mathcal{C}$$
+
+입니다. $\mathcal{C}$는 예제 1.2.4의 4에서 본 σ-대수이고, 한 점 집합은 가산이므로 $\mathcal{E} \subset \mathcal{C}$, 따라서 최소성에 의해 $\sigma(\mathcal{E}) \subset \mathcal{C}$입니다. 반대로 가산집합 $A$는 한 점 집합들의 가산 합집합이므로 $\sigma(\mathcal{E})$에 속하고, $A^c$가 가산이면 $A^c \in \sigma(\mathcal{E})$이므로 그 여집합 $A$도 $\sigma(\mathcal{E})$에 속합니다. 따라서 $\mathcal{C} \subset \sigma(\mathcal{E})$입니다.
+
+같은 방법으로 $\alpha(\mathcal{E}) = \{A \subset \Omega \mid A \text{ 또는 } A^c \text{가 유한집합}\}$, 즉 예제 1.2.5의 대수임을 보일 수 있습니다.
+:::
+
+$\Omega = \mathbb{R}$이면 $[0, 1]$은 가산집합도 아니고 여집합이 가산집합도 아니므로 $\mathcal{C}$에 속하지 않습니다. **점만 가지고는 구간을 만들 수 없다**는 것입니다. 그러니 실수 위에서 길이를 재기 위한 σ-대수를 만들려면 처음부터 구간 같은 "두께 있는" 집합을 생성자로 넣어야 합니다.
+
+## 보렐 σ-대수
+
+::: {.callout-note icon=false .callout-definition}
+### 정의 1.2.10 (보렐 σ-대수)
+$\mathcal{O}$를 $\mathbb{R}^n$의 열린집합 전체의 모임이라고 할 때,
+
+$$\mathcal{B}(\mathbb{R}^n) := \sigma(\mathcal{O})$$
+
+를 $\mathbb{R}^n$ 위의 **보렐 σ-대수**(Borel σ-algebra)라고 합니다. $\mathcal{B}(\mathbb{R}^n)$에 속하는 집합을 **보렐 집합**(Borel set)이라고 합니다. $n = 1$이면 $\mathcal{B} := \mathcal{B}(\mathbb{R})$로 줄여 쓰기도 합니다.
+:::
+
+보렐 σ-대수는 매우 간접적으로 정의되어 있습니다. 열린집합이 들어 있으니 그 여집합인 닫힌집합이 모두 들어 있고, 열린집합들의 가산 교집합과 닫힌집합들의 가산 합집합도 들어 있으며, 그렇게 만든 집합들의 가산 합집합과 교집합, 그 여집합, 다시 그것들의 가산 합집합과 교집합… 이 과정은 끝이 없어서, 보렐 집합 전체를 머릿속에 그리는 것은 사실상 불가능합니다.
+
+그래도 걱정할 필요는 없습니다. 중요한 것은 **우리가 실제로 쓸 집합은 모두 들어 있다**는 점입니다. 모든 구간, 한 점 집합, 유리수 전체 $\mathbb{Q}$(가산 개의 점의 합집합), 무리수 전체(그 여집합), 연속함수의 그래프 아래 영역 같은 집합이 모두 보렐 집합입니다. 그렇다고 모든 부분집합이 보렐 집합인 것은 아닙니다. $\mathcal{B}(\mathbb{R}) \neq \mathcal{P}(\mathbb{R})$이라는 사실은 2장에서 비탈리 집합을 다시 만나며 확인합니다.
+
+보렐 σ-대수는 열린집합으로 정의했지만, 실제로는 훨씬 단순한 생성자로도 만들 수 있습니다. $a = (a_1, \ldots, a_n)$, $b = (b_1, \ldots, b_n) \in \mathbb{R}^n$에 대해 상자와 반직선을
+
+$$(a, b) := \{x \in \mathbb{R}^n \mid a_i < x_i < b_i \ \forall i\}, \quad (a, b] := \{x \in \mathbb{R}^n \mid a_i < x_i \le b_i \ \forall i\}, \quad (-\infty, b] := \{x \in \mathbb{R}^n \mid x_i \le b_i \ \forall i\}$$
+
+로 적고, $a \le b$는 모든 성분에서 $a_i \le b_i$라는 뜻으로 씁니다.
+
+::: {.callout-important icon=false .callout-satz}
+### 정리 1.2.11 (보렐 σ-대수의 생성자)
+$\mathcal{B}(\mathbb{R}^n)$은 다음 집합족들 각각에 의해서도 생성됩니다.
+
+1. 열린 상자 $\mathcal{E}_1 := \{(a, b) \mid a, b \in \mathbb{R}^n, a \le b\}$,
+2. 반열린 상자 $\mathcal{E}_2 := \{(a, b] \mid a, b \in \mathbb{R}^n, a \le b\}$,
+3. 반직선 $\mathcal{E}_3 := \{(-\infty, b] \mid b \in \mathbb{R}^n\}$.
+
+또한 각각에서 $a$, $b$를 유리수 좌표를 갖는 점으로 제한해도 같은 σ-대수가 생성됩니다.
+:::
+
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
+### 증명
+$n = 1$인 경우를 자세히 보이고, 일반적인 $n$은 마지막에 덧붙이겠습니다. 매번 정리 1.2.8의 4를 씁니다.
+
+**1.** 열린 구간은 열린집합이므로 $\mathcal{E}_1 \subset \mathcal{O} \subset \sigma(\mathcal{O})$입니다. 반대로 열린집합 $O$의 각 점 $x$에 대해 $x \in (p, q) \subset O$인 유리수 $p < q$를 고를 수 있습니다. $O$가 열린집합이므로 $(x - \varepsilon, x + \varepsilon) \subset O$인 $\varepsilon > 0$이 있고, 그 안에서 $x - \varepsilon < p < x < q < x + \varepsilon$인 유리수를 고르면 됩니다. 따라서
+
+$$O = \bigcup \{(p, q) \mid p, q \in \mathbb{Q}, \ (p, q) \subset O\}$$
+
+이고, 유리수 끝점을 갖는 구간은 가산 개뿐이므로 이것은 가산 합집합입니다. 즉 $\mathcal{O} \subset \sigma(\mathcal{E}_1)$이고, 끝점이 유리수인 경우도 함께 보였습니다.
+
+**2.** 다음 두 식에서 $\mathcal{E}_1 \subset \sigma(\mathcal{E}_2)$와 $\mathcal{E}_2 \subset \sigma(\mathcal{E}_1)$이 나옵니다.
+
+$$(a, b) = \bigcup_{k=1}^\infty \Big(a, b - \tfrac1k\Big], \qquad (a, b] = \bigcap_{k=1}^\infty \Big(a, b + \tfrac1k\Big).$$
+
+**3.** 다음 두 식에서 $\mathcal{E}_3 \subset \sigma(\mathcal{E}_2)$와 $\mathcal{E}_2 \subset \sigma(\mathcal{E}_3)$이 나옵니다.
+
+$$(-\infty, b] = \bigcup_{k=1}^\infty (-k, b], \qquad (a, b] = (-\infty, b] \setminus (-\infty, a].$$
+
+끝점을 유리수로 제한하는 경우에는, 실수 $b$를 유리수 $b_k \downarrow b$로 근사하여 $(-\infty, b] = \bigcap_k (-\infty, b_k]$로 쓰면 됩니다. 2도 같은 방식으로 고칠 수 있습니다.
+
+**일반적인 $n$.** 1은 같은 논증이 그대로 통합니다. 2는 $\tfrac1k$ 대신 모든 성분이 $\tfrac1k$인 벡터를 빼고 더하면 됩니다. 3의 첫 식은 $(-k, \ldots, -k)$를 쓰면 되고, 둘째 식은 다음으로 바뀝니다. 각 $i$에 대해 $i$번째 성분만 $a_i$이고 나머지 성분은 $b$와 같은 점을 $x^{(i)}$라 하면
+
+$$(a, b] = (-\infty, b] \setminus \bigcup_{i=1}^n (-\infty, x^{(i)}]$$
+
+입니다. 오른쪽 집합의 점 $y$는 모든 $i$에서 $y_i \le b_i$이고, 어떤 $i$에서도 $y_i \le a_i$가 아니기 때문입니다.
+:::
+
+이 정리에서 특히 눈여겨볼 것은 3입니다. 보렐 σ-대수는 실수 $b$ 하나로 매개된 반직선 $(-\infty, b]$들만으로 생성됩니다. 상상하기 어려울 만큼 많은 보렐 집합이, 사실은 매개변수 하나짜리 집합족에서 모두 만들어진다는 뜻입니다. 1.4에서 이 사실과 유일성 정리를 결합하면, 실수 위의 유한 측도는 반직선 위의 값만으로 완전히 결정된다는 결론을 얻습니다. 그리고 2장에서는 반열린 구간 $(a, b]$에 크기 $G(b) - G(a)$를 주는 데서 출발해 측도를 만들어 냅니다.
+
+## 역상으로 만드는 σ-대수
+
+σ-대수를 만드는 또 하나의 중요한 방법은 함수를 통해 다른 공간의 σ-대수를 끌어오는 것입니다. 함수 $f: \Omega \to \Omega'$의 역상 $f^{-1}(A') := \{\omega \in \Omega \mid f(\omega) \in A'\}$은 모든 집합 연산과 순서를 바꿀 수 있습니다.
+
+$$f^{-1}(\Omega') = \Omega, \qquad f^{-1}(A'^c) = \big(f^{-1}(A')\big)^c, \qquad f^{-1}\Big(\bigcup_{i \in I} A_i'\Big) = \bigcup_{i \in I} f^{-1}(A_i').$$
+
+이것은 $f$가 어떤 함수이든 성립합니다. 반면 상(image) $f(A)$는 교집합이나 여집합과 순서를 바꿀 수 없습니다. 그래서 측도론에서는 거의 언제나 역상을 씁니다.
+
+::: {.callout-important icon=false .callout-satz}
+### 정리 1.2.12 (역상과 σ-대수)
+$f: \Omega \to \Omega'$를 함수라고 합시다.
+
+1. $\mathcal{A}'$이 $\Omega'$ 위의 σ-대수이면 $f^{-1}(\mathcal{A}') := \{f^{-1}(A') \mid A' \in \mathcal{A}'\}$은 $\Omega$ 위의 σ-대수입니다.
+2. $\mathcal{A}$가 $\Omega$ 위의 σ-대수이면 $\{A' \subset \Omega' \mid f^{-1}(A') \in \mathcal{A}\}$는 $\Omega'$ 위의 σ-대수입니다.
+:::
+
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
+### 증명
+두 경우 모두 역상이 집합 연산과 순서를 바꾼다는 위의 세 식에서 바로 나옵니다. 예를 들어 1에서 $f^{-1}(A_1'), f^{-1}(A_2'), \ldots \in f^{-1}(\mathcal{A}')$이면 $\bigcup_i f^{-1}(A_i') = f^{-1}\big(\bigcup_i A_i'\big)$이고 $\bigcup_i A_i' \in \mathcal{A}'$이므로 이 합집합도 $f^{-1}(\mathcal{A}')$에 속합니다. 2에서 $f^{-1}(A_i') \in \mathcal{A}$이면 $f^{-1}\big(\bigcup_i A_i'\big) = \bigcup_i f^{-1}(A_i') \in \mathcal{A}$입니다. 나머지 조건도 같습니다.
+:::
+
+1의 σ-대수 $f^{-1}(\mathcal{A}')$은 "$f$의 값을 보고 판단할 수 있는 사건들"의 모임이라고 볼 수 있습니다. 앞에서 유한 집합의 예로 본 것처럼, $f$가 같은 값을 주는 점들은 이 σ-대수로 구별할 수 없습니다. 3장에서는 이 σ-대수를 이용해 가측함수를 정의합니다.
+
+1의 특별한 경우로, 부분집합 $\Omega_0 \subset \Omega$와 포함사상 $\iota: \Omega_0 \to \Omega$를 생각하면
+
+$$\iota^{-1}(\mathcal{A}) = \{A \cap \Omega_0 \mid A \in \mathcal{A}\} =: \mathcal{A} \cap \Omega_0$$
+
+는 $\Omega_0$ 위의 σ-대수가 됩니다. 이것을 $\Omega_0$로 **제한한 σ-대수**(trace σ-algebra)라고 합니다. 함수의 정의역을 제한하는 것과 같은 느낌으로, 예를 들어 $\mathcal{B}([0, 1]) := \mathcal{B}(\mathbb{R}) \cap [0, 1]$로 $[0, 1]$ 위의 보렐 σ-대수를 정의합니다. 이때 여집합은 $\mathbb{R}$이 아니라 $[0, 1]$을 기준으로 취한다는 점에 주의하시기 바랍니다.
+
+## 좋은 집합 원리
+
+이제 두 번째 질문으로 넘어가겠습니다. 생성자 $\mathcal{E}'$과 함수 $f$가 있을 때, $f^{-1}(\mathcal{E}')$이 생성하는 σ-대수와 $\sigma(\mathcal{E}')$을 끌어온 σ-대수는 같을까요? 즉 "생성한 다음 끌어오기"와 "끌어온 다음 생성하기"는 같을까요?
+
+::: {.callout-important icon=false .callout-satz}
+### 정리 1.2.13 (역상과 생성의 순서 교환)
+함수 $f: \Omega \to \Omega'$와 집합족 $\mathcal{E}' \subset \mathcal{P}(\Omega')$에 대해
+
+$$\sigma\big(f^{-1}(\mathcal{E}')\big) = f^{-1}\big(\sigma(\mathcal{E}')\big).$$
+:::
+
+$\subset$ 방향은 쉽습니다. $\mathcal{E}' \subset \sigma(\mathcal{E}')$이므로 $f^{-1}(\mathcal{E}') \subset f^{-1}(\sigma(\mathcal{E}'))$이고, 오른쪽은 정리 1.2.12의 1에 의해 σ-대수이므로 최소성에서 바로 나옵니다.
+
+어려운 것은 $\supset$ 방향입니다. 보여야 할 것은 "$\sigma(\mathcal{E}')$의 **모든** 집합 $A'$에 대해 $f^{-1}(A') \in \sigma(f^{-1}(\mathcal{E}'))$"인데, 앞에서 보았듯 $\sigma(\mathcal{E}')$의 원소는 하나하나 나열할 방법이 없습니다. 이럴 때 쓰는 방법이 다음과 같습니다.
+
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
+### 증명
+$\subset$는 위에서 보였습니다. $\supset$를 보이기 위해, 원하는 성질을 가진 집합들을 모아
+
+$$\mathcal{G} := \{A' \subset \Omega' \mid f^{-1}(A') \in \sigma(f^{-1}(\mathcal{E}'))\}$$
+
+로 둡니다. 이 집합족의 원소를 "좋은 집합"이라고 부르겠습니다.
+
+1. **생성자는 좋은 집합입니다.** $E' \in \mathcal{E}'$이면 $f^{-1}(E') \in f^{-1}(\mathcal{E}') \subset \sigma(f^{-1}(\mathcal{E}'))$이므로 $\mathcal{E}' \subset \mathcal{G}$입니다.
+2. **좋은 집합들의 모임은 σ-대수입니다.** 정리 1.2.12의 2를 $\mathcal{A} = \sigma(f^{-1}(\mathcal{E}'))$로 두고 쓰면 됩니다.
+3. **따라서 생성된 σ-대수의 모든 집합이 좋은 집합입니다.** 최소성에 의해 $\sigma(\mathcal{E}') \subset \mathcal{G}$이고, 이것은 모든 $A' \in \sigma(\mathcal{E}')$에 대해 $f^{-1}(A') \in \sigma(f^{-1}(\mathcal{E}'))$, 즉 $f^{-1}(\sigma(\mathcal{E}')) \subset \sigma(f^{-1}(\mathcal{E}'))$라는 뜻입니다.
+:::
+
+이 증명의 구조를 일반적인 형태로 적어 두겠습니다. 생성된 σ-대수 $\sigma(\mathcal{E})$의 **모든** 집합이 어떤 성질을 갖는다는 것을 보이고 싶을 때,
+
+1. 그 성질을 갖는 집합을 모두 모은 집합족 $\mathcal{G}$를 정의하고,
+2. 생성자의 집합들이 그 성질을 가짐을, 즉 $\mathcal{E} \subset \mathcal{G}$임을 보이고,
+3. $\mathcal{G}$가 σ-대수임을 보이면,
+4. 최소성에 의해 $\sigma(\mathcal{E}) \subset \mathcal{G}$이므로, $\sigma(\mathcal{E})$의 모든 집합이 그 성질을 갖습니다.
+
+이것을 **좋은 집합 원리**(good sets principle)라고 부릅니다. 원소를 하나하나 확인할 수 없는 거대한 σ-대수에 대해, 생성자만 확인하고 나머지는 "σ-대수의 구조"에 맡기는 방법입니다. 앞으로 이 과목에서 셀 수 없이 많이 쓰게 됩니다.
+
+다만 3단계가 항상 쉬운 것은 아닙니다. 어떤 성질은 여집합이나 서로소 합집합에는 잘 보존되지만 일반적인 합집합에는 보존되지 않아서, $\mathcal{G}$가 σ-대수임을 직접 보이기 어려운 경우가 있습니다. 대표적인 예가 "두 측도의 값이 같다"는 성질입니다. 이 문제를 해결하는 도구가 [1.4](04-dynkin-uniqueness.qmd)의 딘킨 계와 π-λ 정리입니다.
+
+## 정리
+
+- **σ-대수**는 전체 공간을 포함하고 여집합과 가산 합집합에 닫힌 집합족이며, 그 결과 가산 번의 모든 집합 연산에 닫혀 있습니다. 유한 합집합에만 닫힌 **대수**와의 차이는 가산 무한 번의 연산에서 드러납니다.
+- 집합족 $\mathcal{E}$가 **생성하는 σ-대수** $\sigma(\mathcal{E})$는 $\mathcal{E}$를 포함하는 모든 σ-대수의 교집합이자 그런 σ-대수 중 가장 작은 것입니다. 생성된 σ-대수는 생성자가 구별해 주는 만큼만 구별할 수 있습니다.
+- **보렐 σ-대수**는 열린집합이 생성하는 σ-대수이며, 열린 구간, 반열린 구간, 반직선 $(-\infty, b]$ 중 어느 것으로도 생성됩니다.
+- 역상은 집합 연산과 순서를 바꿀 수 있어서, 함수를 통해 σ-대수를 끌어올 수 있습니다.
+- **좋은 집합 원리**: 생성된 σ-대수의 모든 집합이 어떤 성질을 가짐을 보이려면, 그 성질을 가진 집합들이 σ-대수를 이루고 생성자를 포함함을 보이면 됩니다.
+
+이제 잴 수 있는 집합의 모임이 준비되었습니다. 다음 글에서는 그 위에서 크기를 재는 함수, 측도를 정의합니다.
+
+---
+
+### 연결되는 개념
+* $\leftarrow$ **이전 개념:** [1.1 측도 문제](01-measure-problem.qmd)
+* $\rightarrow$ **다음 개념:** [1.3 측도와 그 성질](03-measures.qmd)

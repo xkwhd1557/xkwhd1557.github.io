@@ -53,7 +53,7 @@ $Y$에 곱하면 "모자를 씌운" $\hat{Y}$가 나온다고 해서 햇 행렬�
 따라서 $H$는 $\mathrm{col}(X)$로의 직교사영이고, $I_n - H$는 그 직교여공간으로의 직교사영입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 1. $(X^\top X)^{-1}$이 대칭이므로 $H^\top = H$입니다. 또 $H^2 = X(X^\top X)^{-1}X^\top X(X^\top X)^{-1}X^\top = X(X^\top X)^{-1}X^\top = H$입니다.
 2. $HX = X(X^\top X)^{-1}X^\top X = X$이므로 $\mathrm{col}(X) \subset \mathrm{range}(H)$이고, $H = X\big((X^\top X)^{-1}X^\top\big)$이므로 $\mathrm{range}(H) \subset \mathrm{col}(X)$입니다.
@@ -118,7 +118,7 @@ H가 대칭인가: True  H^2 = H인가: True  tr(H) = 3.0
 5. $\sum_{i=1}^n \hat{\varepsilon}_i = 0$이고, 따라서 적합값의 평균은 $\bar{Y}$와 같습니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 1. $(I_n - H)X = 0$이므로 $\hat{\varepsilon} = (I_n - H)(X\beta + \varepsilon) = (I_n - H)\varepsilon$이고, 기대값은 $0$입니다.
 2. $\mathrm{Cov}(\hat{\varepsilon}) = (I_n - H)\,\sigma^2 I_n\,(I_n - H)^\top = \sigma^2(I_n - H)$입니다. $I_n - H$가 대칭이고 멱등이기 때문입니다.
@@ -179,7 +179,7 @@ $\hat{Y}_i = \sum_j H_{ij}Y_j$이므로 $H_{ii}$는 $i$번째 관측값 $Y_i$가
 $0 \le H_{ii} \le 1$이고 $\sum_{i=1}^n H_{ii} = d$입니다. 특히 $X$의 어떤 열이 $i$번째 관측값에서만 $1$이고 나머지에서 $0$인 지시변수이면 $H_{ii} = 1$이고 $\hat{\varepsilon}_i = 0$입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 $H$가 대칭이고 멱등이므로 $H_{ii} = (H^2)_{ii} = \sum_j H_{ij}H_{ji} = \sum_j H_{ij}^2 \ge H_{ii}^2$이고, 따라서 $0 \le H_{ii} \le 1$입니다. 합은 $\mathrm{tr}(H) = d$입니다.
 

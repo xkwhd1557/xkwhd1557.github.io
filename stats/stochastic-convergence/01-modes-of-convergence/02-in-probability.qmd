@@ -73,7 +73,7 @@ $$P(|X_n - X| > \varepsilon) \xrightarrow[n \to \infty]{} 0$$
 $X_n \xrightarrow{\text{a.s.}} X$이면 $X_n \xrightarrow{P} X$입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 $\varepsilon > 0$에 대해 $\{|X_n - X| > \varepsilon\} \subset \bigcup_{m \ge n} \{|X_m - X| > \varepsilon\}$이므로
 
@@ -93,7 +93,7 @@ $$P\big(|\bar{X}_n - \tfrac12| \ge \varepsilon\big) \le \frac{1}{4n\varepsilon^2
 이고, 특히 $\bar{X}_n \xrightarrow{P} \tfrac12$입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 독립인 확률변수의 합의 분산은 분산의 합이므로 $V(S_n) = n V(X_1) = n/4$이고 $V(\bar{X}_n) = V(S_n)/n^2 = 1/(4n)$입니다. [마르코프 부등식](01-almost-sure.qmd)을 $Y = \bar{X}_n - \tfrac12$, $r = 2$로 쓰면
 
@@ -136,7 +136,7 @@ $X_n$이 $1$이 되는 구간의 길이는 $\tfrac12, \tfrac12, \tfrac14, \tfrac
 사건 $A_1, A_2, \ldots$가 독립이고 $\sum_{n=1}^{\infty} P(A_n) = \infty$이면 $P(\limsup_n A_n) = 1$입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 여사건으로 보이겠습니다. $n \le N$에 대해, 독립성과 부등식 $1 - x \le e^{-x}$에 의해
 
@@ -188,7 +188,7 @@ X_n = 1이 된 n: [1, 16, 28, 47, 49, 54, 69, 95, 119, 120, 271, 351, 1362, 1981
 2. $X_n \xrightarrow{P} X$일 필요충분조건은, 모든 부분수열 $(n_k)$가 다시 부분수열 $(n_{k_i})$를 가져서 $X_{n_{k_i}} \xrightarrow{\text{a.s.}} X$가 되는 것입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 **1.** 각 $k \in \mathbb{N}$에 대해 $P(|X_n - X| > \tfrac1k) \to 0$이므로, $P(|X_{n_k} - X| > \tfrac1k) < 2^{-k}$인 $n_k$를 $n_1 < n_2 < \cdots$가 되도록 고를 수 있습니다. 임의의 $\varepsilon > 0$에 대해 $\tfrac1k < \varepsilon$인 $k$부터는 $P(|X_{n_k} - X| > \varepsilon) \le P(|X_{n_k} - X| > \tfrac1k) < 2^{-k}$이므로 $\sum_k P(|X_{n_k} - X| > \varepsilon) < \infty$입니다. [따름정리 1.1.4](01-almost-sure.qmd)에 의해 $X_{n_k} \xrightarrow{\text{a.s.}} X$입니다.
 
@@ -203,7 +203,7 @@ X_n = 1이 된 n: [1, 16, 28, 47, 49, 54, 69, 95, 119, 120, 271, 351, 1362, 1981
 2. $X_n \xrightarrow{P} X$이고 $g: \mathbb{R} \to \mathbb{R}$가 연속이면 $g(X_n) \xrightarrow{P} g(X)$입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 **1.** 정리 1.2.7의 1에 의해 $X_{n_k} \xrightarrow{\text{a.s.}} X$인 부분수열이 있습니다. 이 부분수열도 $Y$로 확률수렴하므로, 다시 그 부분수열 $X_{n_{k_i}} \xrightarrow{\text{a.s.}} Y$를 고를 수 있습니다. $X_{n_{k_i}}$는 $X$로도 거의 확실하게 수렴하므로, 거의 확실한 극한의 유일성([1.1](01-almost-sure.qmd))에 의해 $X = Y$ a.s.입니다.
 

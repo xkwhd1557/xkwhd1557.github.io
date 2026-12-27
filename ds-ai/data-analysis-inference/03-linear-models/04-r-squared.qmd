@@ -42,7 +42,7 @@ $$\mathrm{SST} = \mathrm{RSS} + \mathrm{ESS}$$
 가 성립합니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 $Y - \bar{Y}\mathbf{1}_n = \hat{\varepsilon} + (\hat{Y} - \bar{Y}\mathbf{1}_n)$으로 나눕니다. 3.3절의 정리 3.3.2에 의해 잔차 $\hat{\varepsilon}$은 열공간 $\mathrm{col}(X)$에 수직입니다. 그런데 $\hat{Y} \in \mathrm{col}(X)$이고, 절편 열 $\mathbf{1}_n$이 $X$의 첫 열이므로 $\bar{Y}\mathbf{1}_n \in \mathrm{col}(X)$이어서 $\hat{Y} - \bar{Y}\mathbf{1}_n \in \mathrm{col}(X)$입니다. 따라서 두 항은 직교하고, 피타고라스 정리에 의해
 $$\lVert Y - \bar{Y}\mathbf{1}_n \rVert^2 = \lVert \hat{\varepsilon} \rVert^2 + \lVert \hat{Y} - \bar{Y}\mathbf{1}_n \rVert^2$$
@@ -67,7 +67,7 @@ $$R^2 := \frac{\mathrm{ESS}}{\mathrm{SST}} = 1 - \frac{\mathrm{RSS}}{\mathrm{SST
 정의 3.2.1의 선형 모형에서 $R^2$는 관측값 $Y$와 적합값 $\hat{Y}$ 사이의 표본 상관계수의 제곱과 같습니다. 특히 설명변수가 하나인($d = 2$) 단순 선형 회귀에서는 $R^2 = r(x, Y)^2$입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 정리 3.3.3에 의해 $\hat{Y}$의 평균은 $\bar{Y}$이므로, 중심화한 벡터 $a := \hat{Y} - \bar{Y}\mathbf{1}_n$과 $b := Y - \bar{Y}\mathbf{1}_n = \hat{\varepsilon} + a$로 상관계수를 계산할 수 있습니다. 정리 3.4.2의 증명에서 $\hat{\varepsilon} \perp a$이므로 $a^\top b = \lVert a \rVert^2 = \mathrm{ESS}$이고, 따라서
 $$r(Y, \hat{Y})^2 = \frac{(a^\top b)^2}{\lVert a \rVert^2 \lVert b \rVert^2} = \frac{\mathrm{ESS}^2}{\mathrm{ESS}\cdot\mathrm{SST}} = R^2$$
@@ -121,7 +121,7 @@ $R^2$가 높을수록 좋은 모형이라면, 설명변수를 하나라도 더 �
 계획행렬 $X$에 열을 추가해 $\tilde{X} = [X \;\; Z]$로 만들면, 추가한 열이 무엇이든 $\mathrm{RSS}(\tilde{X}) \le \mathrm{RSS}(X)$이고 따라서 $R^2(\tilde{X}) \ge R^2(X)$입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 $\mathrm{col}(X) \subset \mathrm{col}(\tilde{X})$입니다. 잔차제곱합은 $Y$에서 열공간까지의 거리의 제곱, 즉 $\min_{v \in \mathrm{col}(X)} \lVert Y - v \rVert^2$인데, 더 큰 집합에서 최솟값을 찾으면 최솟값은 작아지거나 그대로입니다. 총제곱합 $\mathrm{SST}$는 설명변수와 무관하므로 $R^2 = 1 - \mathrm{RSS}/\mathrm{SST}$는 커지거나 그대로입니다. $\square$
 :::

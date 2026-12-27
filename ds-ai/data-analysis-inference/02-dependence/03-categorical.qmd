@@ -69,7 +69,7 @@ $$\pi_{ij} = \pi_{i+}\,\pi_{+j} \qquad \text{(모든 } i, j\text{에 대해)}$$
 2. 독립 모형에서 $\pi_{ij}$의 최대우도 추정량은 $\hat{\pi}_{i+}\,\hat{\pi}_{+j} = \dfrac{N_{i+}}{n} \cdot \dfrac{N_{+j}}{n}$입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 **1.** 확률표본이므로 우도는 $\prod_{i,j} \pi_{ij}^{N_{ij}}$이고, 로그우도는 $\sum_{i,j} N_{ij}\log\pi_{ij}$입니다. $\hat{p}_{ij} := N_{ij}/n$으로 두고, $N_{ij} > 0$인 칸들에 대해서만 합을 취하면 옌센 부등식에 의해
 $$\frac{1}{n}\sum_{i,j} N_{ij}\log\pi_{ij} - \frac{1}{n}\sum_{i,j} N_{ij}\log\hat{p}_{ij} = \sum_{i,j} \hat{p}_{ij}\log\frac{\pi_{ij}}{\hat{p}_{ij}} \le \log\sum_{i,j} \hat{p}_{ij}\frac{\pi_{ij}}{\hat{p}_{ij}} \le \log 1 = 0$$
@@ -207,7 +207,7 @@ $$V := \sqrt{\frac{X^2}{n\,\min(I - 1, J - 1)}}$$
 $X^2/n \le \min(I - 1, J - 1)$이고, 따라서 $0 \le V \le 1$입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 $X^2/n$의 식에서 분자의 제곱을 전개하고 $\sum_{i,j}\hat{\pi}_{ij} = \sum_{i,j}\hat{\pi}_{i+}\hat{\pi}_{+j} = 1$을 쓰면
 $$\frac{X^2}{n} = \sum_{i,j}\frac{\hat{\pi}_{ij}^2}{\hat{\pi}_{i+}\hat{\pi}_{+j}} - 2\sum_{i,j}\hat{\pi}_{ij} + \sum_{i,j}\hat{\pi}_{i+}\hat{\pi}_{+j} = \sum_{i,j}\frac{\hat{\pi}_{ij}^2}{\hat{\pi}_{i+}\hat{\pi}_{+j}} - 1$$

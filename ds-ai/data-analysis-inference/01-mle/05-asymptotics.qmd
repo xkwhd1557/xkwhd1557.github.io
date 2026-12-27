@@ -62,7 +62,7 @@ $$\hat{\theta}_n \xrightarrow{\ P\ } \theta \qquad (n \to \infty)$$
 $X_1, \ldots, X_n \overset{\text{i.i.d.}}{\sim} P_{\theta_0}$이고 모형이 식별가능하다고 합시다. 우도함수의 연속성, 모수공간의 콤팩트성(또는 로그우도의 오목성), 그리고 로그밀도가 적분가능한 함수이고, $L^1$ 지배 함수라는 조건 등의 적절한 정칙 조건 아래에서, 최대우도 추정량 $\hat{\theta}_n$은 $\theta_0$의 일치추정량입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 정확한 조건과 증명은 반 데르 바르트의 교재를 참고하시기 바랍니다.[^vdv] 아래에서 핵심 아이디어만 설명합니다.
 :::
@@ -84,7 +84,7 @@ $$M(\theta) - M(\theta_0) = \mathbb{E}_{\theta_0}\!\left[\log \frac{f(X_1, \thet
 $\mathbb{R}^d$ 값 확률벡터 $Y_n$과 $d \times d$ 확률행렬 $A_n$에 대해 $Y_n \xrightarrow{\ D\ } Y$이고 $A_n \xrightarrow{\ P\ } A$ ($A$는 상수 행렬)이면 $A_n Y_n \xrightarrow{\ D\ } AY$입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 [측도론적 확률론](../../../stats/measure-prob/index.qmd)의 분포수렴 부분을 참고하시기 바랍니다.
 :::
@@ -103,7 +103,7 @@ $X_1, \ldots, X_n \overset{\text{i.i.d.}}{\sim} P_{\theta_0}$이고, 다음과 �
 $$\sqrt{n}\,(\hat{\theta}_n - \theta_0) \xrightarrow{\ D\ } N_d\big(0,\ i(\theta_0)^{-1}\big)$$
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명 (스케치)
 $\hat{\theta}_n$은 점수 방정식의 해이므로 $U_n(\hat{\theta}_n) = 0$입니다. 점수를 참값 $\theta_0$ 근처에서 일차 테일러 전개하면, 1.4절의 뉴턴-랩슨 방법을 유도할 때와 같은 식
 $$0 = U_n(\hat{\theta}_n) \approx U_n(\theta_0) - J_n(\theta_0)\,(\hat{\theta}_n - \theta_0)$$
@@ -235,7 +235,7 @@ $\Theta \subset \mathbb{R}$이고 정리 1.3.4의 조건이 성립한다고 합�
 $$\mathrm{Var}_\theta\big(T(\mathbf{X})\big) \ge \frac{1}{I_n(\theta)}$$
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 $\mathbb{E}_\theta[T] = \int T\,p\,d\nu = \theta$의 양변을 $\theta$로 미분하고 미분과 적분의 순서를 바꾸면, 1.3절 정리 1.3.4의 증명에서처럼 $\partial p = (\partial \log p)\,p$이므로
 $$1 = \int T\,\frac{\partial \log p}{\partial \theta}\,p\,d\nu = \mathbb{E}_\theta\big[T\,U_n(\theta)\big] = \mathrm{Cov}_\theta\big(T,\ U_n(\theta)\big)$$

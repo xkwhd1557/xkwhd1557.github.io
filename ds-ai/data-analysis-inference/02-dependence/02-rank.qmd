@@ -86,7 +86,7 @@ $$\hat{\tau} := \frac{2}{n(n-1)}\sum_{1 \le i < j \le n} \mathrm{sign}\big((X_i 
 $(X_i, Y_i)$들이 확률표본이면 $\mathbb{E}[\hat{\tau}] = \tau(X, Y)$입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 $i \neq j$이면 $(X_i, Y_i)$와 $(X_j, Y_j)$는 $(X, Y)$의 독립인 두 복사본이므로, 부호함수의 기대값을 그 값이 $1$, $-1$, $0$일 확률로 나눠 계산하면
 $$\mathbb{E}\big[\mathrm{sign}\big((X_i - X_j)(Y_i - Y_j)\big)\big] = \mathbb{P}(\text{일치}) - \mathbb{P}(\text{불일치}) = \tau(X, Y)$$
@@ -104,7 +104,7 @@ $$\rho_S\big(g(X), h(Y)\big) = \rho_S(X, Y), \qquad \tau\big(g(X), h(Y)\big) = \
 입니다. $g$와 $h$ 중 하나만 순감소함수이면 두 값 모두 부호만 바뀝니다. 표본 버전 $r_S$와 $\hat{\tau}$도 같은 성질을 가집니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 $g$가 순증가이면 $g(X) \le g(x) \iff X \le x$이므로 $F_{g(X)}(g(x)) = F_X(x)$이고, 따라서 $F_{g(X)}(g(X)) = F_X(X)$입니다. 즉 균등분포로 바꾼 값이 변하지 않으므로 $\rho_S$도 변하지 않습니다. 켄달의 타우는 $\mathrm{sign}(g(X_1) - g(X_2)) = \mathrm{sign}(X_1 - X_2)$이므로 일치와 불일치가 그대로 유지됩니다. 순감소 변환은 부호를 뒤집습니다. 표본 버전은 순증가 변환이 관측값들의 순서와 동점 관계를 바꾸지 않으므로 순위가 그대로라서 성립합니다. $\square$
 :::

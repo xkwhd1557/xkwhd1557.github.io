@@ -109,7 +109,7 @@ $(\mathbb{R}, \mathcal{B}(\mathbb{R}))$ 위의 확률측도 $\mu, \mu_1, \mu_2, 
 4. 경계 $\partial A$가 $\mu(\partial A) = 0$을 만족하는 모든 $A \in \mathcal{B}(\mathbb{R})$에 대해 $\mu_n(A) \to \mu(A)$입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명 (줄기)
 (1 ⇒ 2)는 $f$를 유계 구간 위에서 계단함수로 근사하고, 그 구간 바깥의 질량이 작다는 것을 이용합니다. (2 ⇒ 3)은 당연하고, (3 ⇒ 4)는 닫힌집합 $C$의 지시함수를 위에서 누르는 립시츠 함수 $f_k(x) = (1 - k \cdot d(x, C))^+$로 근사해 $\limsup_n \mu_n(C) \le \mu(C)$를 얻는 것이 핵심입니다. (4 ⇒ 1)은 $A = (-\infty, x]$, $x \in C_F$로 두면 됩니다. 자세한 증명은 [측도론적 확률론](../../measure-prob/index.qmd)의 약수렴 부분을 참고하시기 바랍니다.
 :::
@@ -133,7 +133,7 @@ $$P(a < Z_n \le b) \approx \Phi(b) - \Phi(a)$$
 $X, X_1, X_2, \ldots$가 하나의 확률공간 위에 있고 $X_n \xrightarrow{P} X$이면 $X_n \xrightarrow{D} X$입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 포르트망토 정리의 3을 확인하겠습니다. $f$가 립시츠 상수 $L$을 가지고 $|f| \le \|f\|_\infty$로 유계라고 합시다. $\varepsilon > 0$에 대해 사건 $\{|X_n - X| > \varepsilon\}$ 위에서는 $|f(X_n) - f(X)| \le 2\|f\|_\infty$이고, 그 여사건 위에서는 $|f(X_n) - f(X)| \le L\varepsilon$이므로
 
@@ -158,7 +158,7 @@ $X \sim \mathrm{Bin}(1, \tfrac12)$이라 하고 모든 $n$에 대해 $X_n := 1 -
 $a \in \mathbb{R}$에 대해 $X_n \xrightarrow{P} a$일 필요충분조건은 $X_n \xrightarrow{D} a$입니다. 이때 $X_n$들은 서로 다른 확률공간 위에 있어도 됩니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 ($\Rightarrow$)는 정리 1.4.5입니다. ($\Leftarrow$) 극한 $a$의 분포함수는 $\mathbf{1}_{[a, \infty)}$이고 $a$를 뺀 모든 점에서 연속입니다. $\varepsilon > 0$에 대해 $a - \varepsilon$과 $a + \varepsilon$은 연속점이므로
 
@@ -176,7 +176,7 @@ $$P_n(|X_n - a| > \varepsilon) \le P_n(X_n \le a - \varepsilon) + 1 - P_n(X_n \l
 $X_n \xrightarrow{D} X$이고 $g: \mathbb{R} \to \mathbb{R}$가 연속이면 $g(X_n) \xrightarrow{D} g(X)$입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 $f$가 연속이고 유계이면 $f \circ g$도 연속이고 유계입니다. 포르트망토 정리의 2에 의해 $E(f(g(X_n))) = E((f \circ g)(X_n)) \to E((f \circ g)(X)) = E(f(g(X)))$이고, 다시 포르트망토 정리의 2에 의해 $g(X_n) \xrightarrow{D} g(X)$입니다.
 :::

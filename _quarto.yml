@@ -1,10 +1,13 @@
 project:
+  pre-render: _scripts/sidebar-parts.ts
   type: website
   output-dir: _site
   resources:
     - robots.txt
     - naver69e558c72a1c3fbeb9ceebfbd3ad0eae.html
     - googleb6b4c2b7b848f590.html
+  preview:
+    watch-inputs: false
 
 website:
   title: "Study Archive"
@@ -291,11 +294,27 @@ website:
     - id: "math-math-intro"
       title: "대학 수학 입문"
       style: "docked"
-      collapse-level: 4
+      collapse-level: 2
       search: true
       contents:
         - href: math/math-intro/index.qmd
-          contents: "math/math-intro/**"
+          contents:
+            - section: "1부 수학의 언어"
+              contents:
+                - href: math/math-intro/01-what-is-mathematics/index.qmd
+                  contents: "math/math-intro/01-what-is-mathematics/**"
+                - href: math/math-intro/02-logic/index.qmd
+                  contents: "math/math-intro/02-logic/**"
+                - href: math/math-intro/03-sets-and-functions/index.qmd
+                  contents: "math/math-intro/03-sets-and-functions/**"
+            - section: "2부 증명과 구조"
+              contents:
+                - href: math/math-intro/04-proofs/index.qmd
+                  contents: "math/math-intro/04-proofs/**"
+                - href: math/math-intro/05-number-systems/index.qmd
+                  contents: "math/math-intro/05-number-systems/**"
+                - href: math/math-intro/06-algebraic-structures/index.qmd
+                  contents: "math/math-intro/06-algebraic-structures/**"
     - id: "math-analysis"
       title: "해석학"
       style: "docked"
@@ -305,37 +324,8 @@ website:
         - href: math/analysis/index.qmd
           contents:
             - section: "1부 일변수 해석학"
-              contents:
-                - auto: "math/analysis/01-real-numbers"
-                - auto: "math/analysis/02-complex-numbers-polynomials"
-                - auto: "math/analysis/03-limits-of-sequences"
-                - auto: "math/analysis/04-subsequences-completeness"
-                - auto: "math/analysis/05-series"
-                - auto: "math/analysis/06-continuous-functions"
-                - auto: "math/analysis/07-differentiation"
-                - auto: "math/analysis/08-riemann-integral"
-                - auto: "math/analysis/09-sequences-of-functions"
-                - auto: "math/analysis/10-stirling-gamma"
             - section: "2부 다변수 해석학"
-              contents:
-                - auto: "math/analysis/11-metric-spaces"
-                - auto: "math/analysis/12-topology-of-metric-spaces"
-                - auto: "math/analysis/13-continuity-in-metric-spaces"
-                - auto: "math/analysis/14-normed-spaces"
-                - auto: "math/analysis/15-multivariable-differentiation"
-                - auto: "math/analysis/16-higher-derivatives-extrema"
-                - auto: "math/analysis/17-inverse-implicit-functions"
-                - auto: "math/analysis/18-curves-line-integrals"
-                - auto: "math/analysis/19-multiple-integrals"
             - section: "3부 벡터 해석과 푸리에 해석 개론"
-              contents:
-                - auto: "math/analysis/20-simply-connected-domains"
-                - auto: "math/analysis/21-mollifiers-partition-of-unity"
-                - auto: "math/analysis/22-submanifolds"
-                - auto: "math/analysis/23-surface-integrals-divergence-theorem"
-                - auto: "math/analysis/24-fourier-series"
-                - auto: "math/analysis/25-hilbert-spaces-l2"
-                - auto: "math/analysis/26-fourier-transform"
     - id: "math-linear-algebra"
       title: "선형대수학"
       style: "docked"
@@ -371,11 +361,29 @@ website:
     - id: "math-scientific-writing"
       title: "수학 학술 논문 작성법"
       style: "docked"
-      collapse-level: 4
+      collapse-level: 2
       search: true
       contents:
         - href: math/scientific-writing/index.qmd
-          contents: "math/scientific-writing/**"
+          contents:
+            - section: "1부 논문과 연구 준비"
+              contents:
+                - href: math/scientific-writing/01-papers-in-context/index.qmd
+                  contents: "math/scientific-writing/01-papers-in-context/**"
+                - href: math/scientific-writing/02-research-preparation/index.qmd
+                  contents: "math/scientific-writing/02-research-preparation/**"
+            - section: "2부 논문 쓰기"
+              contents:
+                - href: math/scientific-writing/03-structure-and-process/index.qmd
+                  contents: "math/scientific-writing/03-structure-and-process/**"
+                - href: math/scientific-writing/04-clear-sentences/index.qmd
+                  contents: "math/scientific-writing/04-clear-sentences/**"
+                - href: math/scientific-writing/05-figures/index.qmd
+                  contents: "math/scientific-writing/05-figures/**"
+            - section: "3부 AI 시대의 연구"
+              contents:
+                - href: math/scientific-writing/06-research-in-the-ai-era/index.qmd
+                  contents: "math/scientific-writing/06-research-in-the-ai-era/**"
     - id: "math-math-toolkit"
       title: "수학 계산 툴킷"
       style: "docked"
@@ -571,19 +579,35 @@ website:
     - id: "stats-basic-stats"
       title: "기초 통계학"
       style: "docked"
-      collapse-level: 4
+      collapse-level: 2
       search: true
       contents:
         - href: stats/basic-stats/index.qmd
-          contents: "stats/basic-stats/**"
+          contents:
+            - section: "1부 기술 통계"
+              contents:
+                - href: stats/basic-stats/01-what-is-statistics/index.qmd
+                  contents: "stats/basic-stats/01-what-is-statistics/**"
+                - href: stats/basic-stats/02-data-and-distributions/index.qmd
+                  contents: "stats/basic-stats/02-data-and-distributions/**"
+                - href: stats/basic-stats/03-summary-statistics/index.qmd
+                  contents: "stats/basic-stats/03-summary-statistics/**"
+                - href: stats/basic-stats/04-two-variables/index.qmd
+                  contents: "stats/basic-stats/04-two-variables/**"
     - id: "stats-linear-models"
       title: "기초 선형 모델"
       style: "docked"
-      collapse-level: 4
+      collapse-level: 2
       search: true
       contents:
         - href: stats/linear-models/index.qmd
-          contents: "stats/linear-models/**"
+          contents:
+            - section: "1부 선형 모델의 기초"
+              contents:
+                - href: stats/linear-models/01-linear-model/index.qmd
+                  contents: "stats/linear-models/01-linear-model/**"
+                - href: stats/linear-models/02-inference/index.qmd
+                  contents: "stats/linear-models/02-inference/**"
     - id: "stats-stat-programming"
       title: "통계적 프로그래밍"
       style: "docked"
@@ -602,49 +626,24 @@ website:
           contents:
             - section: "1부 측도와 적분"
               contents:
-                - auto: "stats/measure-prob/01-sigma-algebras-and-measures"
-                - auto: "stats/measure-prob/02-construction-of-measures"
-                - auto: "stats/measure-prob/03-measurable-functions-integration"
-                - auto: "stats/measure-prob/04-densities-image-measures"
-                - auto: "stats/measure-prob/05-product-measures-fubini"
-                - auto: "stats/measure-prob/06-lp-spaces"
+                - href: stats/measure-prob/01-sigma-algebras-and-measures/index.qmd
+                  contents: "stats/measure-prob/01-sigma-algebras-and-measures/**"
             - section: "2부 확률공간과 확률변수"
-              contents:
-                - auto: "stats/measure-prob/07-probability-spaces"
-                - auto: "stats/measure-prob/08-random-variables-distributions"
-                - auto: "stats/measure-prob/09-expectation-moments"
-                - auto: "stats/measure-prob/10-important-distributions"
-                - auto: "stats/measure-prob/11-independence"
             - section: "3부 극한정리"
-              contents:
-                - auto: "stats/measure-prob/12-inequalities-zero-one"
-                - auto: "stats/measure-prob/13-convergence-of-random-variables"
-                - auto: "stats/measure-prob/14-laws-of-large-numbers"
-                - auto: "stats/measure-prob/15-weak-convergence"
-                - auto: "stats/measure-prob/16-characteristic-functions"
-                - auto: "stats/measure-prob/17-central-limit-theorem"
-                - auto: "stats/measure-prob/18-uniform-integrability"
-                - auto: "stats/measure-prob/19-large-deviations"
             - section: "4부 조건부 기대값과 마틴게일"
-              contents:
-                - auto: "stats/measure-prob/20-radon-nikodym"
-                - auto: "stats/measure-prob/21-conditional-expectation"
-                - auto: "stats/measure-prob/22-regular-conditional-distributions"
-                - auto: "stats/measure-prob/23-stochastic-processes-basics"
-                - auto: "stats/measure-prob/24-martingales"
             - section: "5부 마르코프 연쇄와 확률과정"
-              contents:
-                - auto: "stats/measure-prob/25-markov-chains"
-                - auto: "stats/measure-prob/26-ergodic-theory"
-                - auto: "stats/measure-prob/27-poisson-brownian"
     - id: "stats-stochastic-convergence"
       title: "확률적 수렴과 오차 분석"
       style: "docked"
-      collapse-level: 4
+      collapse-level: 2
       search: true
       contents:
         - href: stats/stochastic-convergence/index.qmd
-          contents: "stats/stochastic-convergence/**"
+          contents:
+            - section: "1부 수렴의 개념"
+              contents:
+                - href: stats/stochastic-convergence/01-modes-of-convergence/index.qmd
+                  contents: "stats/stochastic-convergence/01-modes-of-convergence/**"
     - id: "stats-stochastic-processes"
       title: "확률과정론"
       style: "docked"
@@ -664,11 +663,21 @@ website:
     - id: "stats-stochastic-simulation"
       title: "확률적 시뮬레이션"
       style: "docked"
-      collapse-level: 4
+      collapse-level: 2
       search: true
       contents:
         - href: stats/stochastic-simulation/index.qmd
-          contents: "stats/stochastic-simulation/**"
+          contents:
+            - section: "1부 난수와 몬테카를로의 기초"
+              contents:
+                - href: stats/stochastic-simulation/01-monte-carlo/index.qmd
+                  contents: "stats/stochastic-simulation/01-monte-carlo/**"
+                - href: stats/stochastic-simulation/02-transformation-methods/index.qmd
+                  contents: "stats/stochastic-simulation/02-transformation-methods/**"
+            - section: "2부 분산 감소와 중요도 샘플링"
+            - section: "3부 민감도/최적값의 시뮬레이션"
+            - section: "4부 마르코프 연쇄 몬테카를로(MCMC)"
+            - section: "5부 공간과 시간 위의 확률 모형"
     - id: "stats-actuarial-math"
       title: "보험수학"
       style: "docked"
@@ -848,19 +857,58 @@ website:
     - id: "ds-ai-ds-intro"
       title: "데이터 사이언스 개론"
       style: "docked"
-      collapse-level: 4
+      collapse-level: 2
       search: true
       contents:
         - href: ds-ai/ds-intro/index.qmd
-          contents: "ds-ai/ds-intro/**"
+          contents:
+            - section: "1부 데이터 다루기"
+              contents:
+                - href: ds-ai/ds-intro/01-foundations/index.qmd
+                  contents: "ds-ai/ds-intro/01-foundations/**"
+                - href: ds-ai/ds-intro/02-data-exploration/index.qmd
+                  contents: "ds-ai/ds-intro/02-data-exploration/**"
+                - href: ds-ai/ds-intro/03-reproducible-workflow/index.qmd
+                  contents: "ds-ai/ds-intro/03-reproducible-workflow/**"
+            - section: "2부 통계적 추론"
+              contents:
+                - href: ds-ai/ds-intro/04-statistical-inference/index.qmd
+                  contents: "ds-ai/ds-intro/04-statistical-inference/**"
+            - section: "3부 머신러닝 첫걸음"
+              contents:
+                - href: ds-ai/ds-intro/05-machine-learning-basics/index.qmd
+                  contents: "ds-ai/ds-intro/05-machine-learning-basics/**"
+            - section: "4부 데이터를 담고 다듬는 인프라"
+              contents:
+                - href: ds-ai/ds-intro/06-storage-and-compute/index.qmd
+                  contents: "ds-ai/ds-intro/06-storage-and-compute/**"
+            - section: "5부 분석과 운영"
     - id: "ds-ai-ds-society"
       title: "데이터 사이언스와 사회"
       style: "docked"
-      collapse-level: 4
+      collapse-level: 2
       search: true
       contents:
         - href: ds-ai/ds-society/index.qmd
-          contents: "ds-ai/ds-society/**"
+          contents:
+            - section: "1부 윤리와 프라이버시"
+              contents:
+                - href: ds-ai/ds-society/01-ethics-foundations/index.qmd
+                  contents: "ds-ai/ds-society/01-ethics-foundations/**"
+                - href: ds-ai/ds-society/02-privacy-security/index.qmd
+                  contents: "ds-ai/ds-society/02-privacy-security/**"
+            - section: "2부 법과 규제"
+              contents:
+                - href: ds-ai/ds-society/03-gdpr/index.qmd
+                  contents: "ds-ai/ds-society/03-gdpr/**"
+                - href: ds-ai/ds-society/04-regulation/index.qmd
+                  contents: "ds-ai/ds-society/04-regulation/**"
+            - section: "3부 데이터와 사회"
+              contents:
+                - href: ds-ai/ds-society/05-data-and-society/index.qmd
+                  contents: "ds-ai/ds-society/05-data-and-society/**"
+                - href: ds-ai/ds-society/06-responsibility/index.qmd
+                  contents: "ds-ai/ds-society/06-responsibility/**"
     - id: "ds-ai-ai-math-intro"
       title: "고등학교 인공지능 수학"
       style: "docked"
@@ -904,11 +952,23 @@ website:
     - id: "ds-ai-data-analysis-inference"
       title: "수리적 데이터 분석과 통계적 추론"
       style: "docked"
-      collapse-level: 4
+      collapse-level: 2
       search: true
       contents:
         - href: ds-ai/data-analysis-inference/index.qmd
-          contents: "ds-ai/data-analysis-inference/**"
+          contents:
+            - section: "1부 추정과 의존성"
+              contents:
+                - href: ds-ai/data-analysis-inference/01-mle/index.qmd
+                  contents: "ds-ai/data-analysis-inference/01-mle/**"
+                - href: ds-ai/data-analysis-inference/02-dependence/index.qmd
+                  contents: "ds-ai/data-analysis-inference/02-dependence/**"
+            - section: "2부 회귀 모형"
+              contents:
+                - href: ds-ai/data-analysis-inference/03-linear-models/index.qmd
+                  contents: "ds-ai/data-analysis-inference/03-linear-models/**"
+                - href: ds-ai/data-analysis-inference/04-logistic/index.qmd
+                  contents: "ds-ai/data-analysis-inference/04-logistic/**"
     - id: "ds-ai-statistical-foundations"
       title: "데이터 사이언스의 통계적 기초"
       style: "docked"
@@ -1040,11 +1100,19 @@ website:
     - id: "biz-econ-time-series"
       title: "시계열 분석"
       style: "docked"
-      collapse-level: 4
+      collapse-level: 2
       search: true
       contents:
         - href: biz-econ/time-series/index.qmd
-          contents: "biz-econ/time-series/**"
+          contents:
+            - section: "1부 시계열 읽기"
+              contents:
+                - href: biz-econ/time-series/01-time-series-data/index.qmd
+                  contents: "biz-econ/time-series/01-time-series-data/**"
+                - href: biz-econ/time-series/02-trend-and-seasonality/index.qmd
+                  contents: "biz-econ/time-series/02-trend-and-seasonality/**"
+            - section: "2부 ARIMA로 예측하기"
+            - section: "3부 변동성과 위험"
     - id: "biz-econ-econometrics"
       title: "계량경제학"
       style: "docked"

@@ -100,7 +100,7 @@ $$\limsup_{n \to \infty} A_n := \bigcap_{n=1}^{\infty} \bigcup_{m \ge n} A_m = \
 3. 모든 $\varepsilon > 0$에 대해 $P\Big(\bigcup_{m \ge n} A_m(\varepsilon)\Big) \xrightarrow[n \to \infty]{} 0$
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 **(1 ⇔ 2)** 실수열 $X_n(\omega)$가 $X(\omega)$로 수렴하지 않는다는 것은, 어떤 정밀도 $1/k$에 대해 무한히 많은 $n$에서 $|X_n(\omega) - X(\omega)| > 1/k$라는 뜻입니다. 따라서
 
@@ -128,7 +128,7 @@ $$P\Big(\sup_{m \ge n} |X_m - X| > \varepsilon\Big) \xrightarrow[n \to \infty]{}
 사건 $A_1, A_2, \ldots \in \mathcal{A}$가 $\sum_{n=1}^{\infty} P(A_n) < \infty$를 만족하면 $P(\limsup_n A_n) = 0$입니다. 사건들이 독립일 필요는 없습니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 모든 $n$에 대해 $\limsup_k A_k \subset \bigcup_{m \ge n} A_m$이므로, 확률의 셀 수 있는 준가법성에 의해
 
@@ -144,7 +144,7 @@ $$P\big(\limsup_k A_k\big) \le P\Big(\bigcup_{m \ge n} A_m\Big) \le \sum_{m = n}
 모든 $\varepsilon > 0$에 대해 $\sum_{n=1}^{\infty} P(|X_n - X| > \varepsilon) < \infty$이면 $X_n \xrightarrow{\text{a.s.}} X$입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 정리 1.1.3을 $A_n = A_n(\varepsilon)$에 적용하면 모든 $\varepsilon > 0$에 대해 $P(\limsup_n A_n(\varepsilon)) = 0$이고, 정리 1.1.2의 조건 2가 성립합니다.
 :::
@@ -162,7 +162,7 @@ $$P\big(\limsup_k A_k\big) \le P\Big(\bigcup_{m \ge n} A_m\Big) \le \sum_{m = n}
 $$P(|Y| \ge \varepsilon) \le \frac{E(|Y|^r)}{\varepsilon^r} \qquad \text{모든 } \varepsilon > 0$$
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 사건 $\{|Y| \ge \varepsilon\}$ 위에서는 $|Y|^r \ge \varepsilon^r$이고, 그 밖에서는 $|Y|^r \ge 0$이므로 $\varepsilon^r \mathbf{1}_{\{|Y| \ge \varepsilon\}} \le |Y|^r$입니다. 양변의 기대값을 취하면 $\varepsilon^r P(|Y| \ge \varepsilon) \le E(|Y|^r)$입니다.
 :::
@@ -176,7 +176,7 @@ $X_1, X_2, \ldots$가 $\mathrm{Bin}(1, \tfrac12)$를 따르는 i.i.d. 확률변�
 $$\bar{X}_n \xrightarrow{\text{a.s.}} \frac{1}{2}$$
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 $Y_i := X_i - \tfrac12$로 두면 $Y_i$는 $\pm\tfrac12$를 각각 확률 $\tfrac12$로 가지는 독립인 확률변수이고, $E(Y_i) = 0$, $E(Y_i^2) = \tfrac14$, $E(Y_i^4) = \tfrac{1}{16}$입니다. 또 $S_n - \tfrac{n}{2} = Y_1 + \cdots + Y_n$입니다.
 

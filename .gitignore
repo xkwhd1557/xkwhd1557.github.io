@@ -55,3 +55,7 @@ desktop.ini
 
 # ── 압축 파일 (Claude가 준 zip을 레포 안에 둘 때 대비) ──
 *.zip
+
+# ── 블로그 관리용 스크립트·설정 (내 컴퓨터에만 둠) ──
+/setup_blog.py
+/sidebar-parts.txt

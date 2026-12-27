@@ -78,7 +78,7 @@ $$\mathcal{R}(f) = \mathbb{E}\big[(f(X) - f_0(X))^2\big] + \mathcal{R}(f_0)$$
 가 성립합니다. 따라서 $f_0$는 제곱 위험을 최소로 하는 함수이고, 최소화하는 함수는 $P_X$에 대해 거의 어디서나 $f_0$뿐입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 $f(X) - Y = \big(f(X) - f_0(X)\big) + \big(f_0(X) - Y\big)$의 양변을 제곱하고 기대값을 취하면
 $$\mathcal{R}(f) = \mathbb{E}\big[(f(X) - f_0(X))^2\big] + \mathcal{R}(f_0) + 2\,\mathbb{E}\big[(f(X) - f_0(X))(f_0(X) - Y)\big]$$
@@ -147,7 +147,7 @@ E[ε g(X)] ≈ -0.0008   (g(x) = sin x)
 가측함수 $f : \mathbb{R}^{d-1} \to \mathbb{R}$와 확률변수 $\eta$가 $\mathbb{E}|f(X)| < \infty$, $Y = f(X) + \eta$, $\mathbb{E}[\eta \mid X] = 0$을 만족하면, $P_X$에 대해 거의 어디서나 $f = f_0$이고 $\eta = \varepsilon$입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 $f(X)$는 $\sigma(X)$-가측이므로 $\mathbb{E}[f(X) \mid X] = f(X)$이고, 따라서
 $$f_0(X) = \mathbb{E}[Y \mid X] = f(X) + \mathbb{E}[\eta \mid X] = f(X)$$

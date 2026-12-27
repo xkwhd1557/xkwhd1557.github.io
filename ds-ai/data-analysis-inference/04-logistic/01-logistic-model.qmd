@@ -82,7 +82,7 @@ $$\sigma(\eta) := \frac{e^\eta}{1 + e^\eta} = \frac{1}{1 + e^{-\eta}}, \qquad \e
 3. $\sigma'(\eta) = \sigma(\eta)\{1 - \sigma(\eta)\}$입니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 2: $1 - \dfrac{1}{1 + e^{-\eta}} = \dfrac{e^{-\eta}}{1 + e^{-\eta}} = \dfrac{1}{e^{\eta} + 1} = \sigma(-\eta)$입니다.
 
@@ -141,7 +141,7 @@ $$\binom{m}{y}\pi^y(1 - \pi)^{m - y} = \binom{m}{y}\exp\big\{y\eta - m\log(1 + e
 으로 쓸 수 있습니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 $\pi^y(1 - \pi)^{m - y} = \Big(\dfrac{\pi}{1 - \pi}\Big)^y(1 - \pi)^m$이고, 정리 4.1.2에 의해 $\pi / (1 - \pi) = e^\eta$, $1 - \pi = 1/(1 + e^\eta)$입니다. 따라서 이 값은 $e^{y\eta}(1 + e^\eta)^{-m} = \exp\{y\eta - m\log(1 + e^\eta)\}$입니다. $\square$
 :::
@@ -185,7 +185,7 @@ $$\mathrm{OR}\big(\pi(x'), \pi(x)\big) = e^{\Delta\beta_j}$$
 입니다. 특히 $x_j$가 $1$ 늘면 오즈는 출발점 $x$와 상관없이 $e^{\beta_j}$배가 됩니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 정리 4.1.2에 의해 $\pi(x)/(1 - \pi(x)) = \exp(\beta_0 + \beta_1x_1 + \cdots + \beta_{d-1}x_{d-1})$입니다. $x'$와 $x$에서 지수의 차이는 $\beta_j\Delta$뿐이므로 두 오즈의 비는 $e^{\Delta\beta_j}$입니다. $\square$
 :::
@@ -201,7 +201,7 @@ $$\frac{\partial \pi(x)}{\partial x_j} = \beta_j\,\pi(x)\{1 - \pi(x)\}$$
 입니다. 따라서 $|\partial\pi/\partial x_j| \le |\beta_j|/4$이고, 등호는 $\pi(x) = 1/2$일 때 성립합니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 연쇄 법칙과 정리 4.1.2의 3에 의해 $\dfrac{\partial}{\partial x_j}\sigma(\eta) = \sigma'(\eta)\dfrac{\partial\eta}{\partial x_j} = \sigma(\eta)\{1 - \sigma(\eta)\}\beta_j$입니다. $\pi(1 - \pi) \le 1/4$이고 등호는 $\pi = 1/2$일 때뿐입니다. $\square$
 :::

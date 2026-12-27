@@ -1,0 +1,313 @@
+---
+title: "1.4 π-λ 정리와 측도의 유일성"
+subtitle: "1장 σ-대수와 측도 · 구간만 보고도 측도 전체를 알 수 있는 이유"
+description: "서로소 합집합에만 닫힌 딘킨 계를 정의하고, 교집합에 닫힌 생성자에 대한 딘킨의 π-λ 정리를 증명합니다. 이를 이용해 두 측도가 생성자 위에서 같으면 전체에서 같다는 유일성 정리를 얻고, 실수 위의 측도가 구간과 반직선 위의 값으로 결정됨을 보입니다."
+date: "2026-11-30"
+categories: ["확률과 통계", "측도론적 확률론"]
+---
+
+## 들어가며
+
+[1.2](02-sigma-algebras.qmd)에서 보렐 σ-대수가 반열린 구간 $(a, b]$들만으로 생성된다는 것을 보았습니다. 그렇다면 보렐 σ-대수 위의 두 측도 $\mu_1$, $\mu_2$가 모든 구간 $(a, b]$에서 같은 값을 가지면, 두 측도는 모든 보렐 집합에서 같을까요?
+
+직관적으로는 당연히 그래야 할 것 같습니다. 보렐 집합은 모두 구간에서 출발해 집합 연산을 반복해서 만든 것이니까요. 실제로 확인해 보려면 1.2의 **좋은 집합 원리**를 쓰면 될 것 같습니다. 두 측도가 유한하다고 하고, 값이 같은 집합들을 모아
+
+$$\mathcal{G} := \{A \in \mathcal{B}(\mathbb{R}) \mid \mu_1(A) = \mu_2(A)\}$$
+
+로 둡시다. 생성자인 구간들은 $\mathcal{G}$에 들어 있으니, $\mathcal{G}$가 σ-대수임을 보이면 끝입니다. 하나씩 확인해 보겠습니다.
+
+- **전체 공간**: $\mu_1(\mathbb{R}) = \mu_2(\mathbb{R})$이면 $\mathbb{R} \in \mathcal{G}$입니다.
+- **여집합**: $A \in \mathcal{G}$이면 $\mu_1(A^c) = \mu_1(\mathbb{R}) - \mu_1(A) = \mu_2(\mathbb{R}) - \mu_2(A) = \mu_2(A^c)$이므로 $A^c \in \mathcal{G}$입니다.
+- **서로소인 합집합**: $A_1, A_2, \ldots \in \mathcal{G}$가 서로소이면 σ-가법성에 의해 $\mu_1\big(\bigcup_i A_i\big) = \sum_i \mu_1(A_i) = \sum_i \mu_2(A_i) = \mu_2\big(\bigcup_i A_i\big)$입니다.
+- **일반적인 합집합**: 여기서 막힙니다. $A, B \in \mathcal{G}$가 겹쳐 있으면 $\mu_i(A \cup B) = \mu_i(A) + \mu_i(B) - \mu_i(A \cap B)$인데, $A \cap B$가 $\mathcal{G}$에 속하는지는 알 수 없습니다.
+
+즉 "값이 같다"는 성질은 여집합과 **서로소인** 합집합에는 잘 보존되지만, 겹치는 합집합에는 보존된다고 말할 수 없습니다. 이번 글에서는 이렇게 "σ-대수에 조금 못 미치는" 집합족에 이름을 붙이고(딘킨 계), 생성자가 교집합에 닫혀 있으면 그 정도만으로도 충분하다는 것(π-λ 정리)을 보입니다. 그 결과로 측도의 유일성 정리를 얻습니다.
+
+## 딘킨 계
+
+::: {.callout-note icon=false .callout-definition}
+### 정의 1.4.1 (딘킨 계)
+집합족 $\mathcal{D} \subset \mathcal{P}(\Omega)$가 다음을 만족하면 **딘킨 계**(Dynkin system) 또는 **λ-계**(λ-system)라고 합니다.
+
+1. $\Omega \in \mathcal{D}$,
+2. $A \in \mathcal{D}$이면 $A^c \in \mathcal{D}$,
+3. **서로소인** $A_1, A_2, \ldots \in \mathcal{D}$에 대해 $\bigcup_{i=1}^\infty A_i \in \mathcal{D}$.
+:::
+
+σ-대수의 정의에서 세 번째 조건만 서로소인 집합열로 약하게 한 것입니다. 따라서 모든 σ-대수는 딘킨 계이고, 위에서 본 $\mathcal{G}$는 (두 측도가 유한하고 전체 크기가 같다면) 딘킨 계입니다. 그 반대는 성립하지 않습니다.
+
+::: {.callout-note icon=false}
+### 예제 1.4.2 (σ-대수가 아닌 딘킨 계)
+$\Omega = \{1, 2, 3, 4\}$ 위에서 원소의 개수가 짝수인 부분집합들의 모임
+
+$$\mathcal{D} := \{A \subset \Omega \mid A \text{의 원소의 개수가 짝수}\}$$
+
+를 생각합시다. $\Omega$는 원소가 $4$개이므로 $\mathcal{D}$에 속하고, 짝수 개짜리 집합의 여집합은 $4$에서 짝수를 뺀 개수이므로 다시 짝수 개입니다. 서로소인 짝수 개짜리 집합들을 합치면 원소의 개수가 더해지므로 역시 짝수 개입니다. 따라서 $\mathcal{D}$는 딘킨 계입니다.
+
+하지만 $\{1, 2\} \cup \{2, 3\} = \{1, 2, 3\}$은 원소가 세 개이므로 $\mathcal{D}$에 속하지 않습니다. 따라서 $\mathcal{D}$는 σ-대수도, 대수도 아닙니다.
+:::
+
+이 예에서 문제가 된 것은 겹치는 원소 $2$였습니다. 겹친 부분 $\{1, 2\} \cap \{2, 3\} = \{2\}$가 $\mathcal{D}$에 들어 있지 않으니, 겹친 부분을 따로 떼어 내 서로소인 합집합으로 바꿀 방법이 없습니다.
+
+거꾸로, 대수이지만 딘킨 계가 아닌 집합족도 있습니다. 예제 1.2.5의 "유한 또는 여유한" 대수에서 서로소인 한 점 집합 $\{n\}$들의 합집합 $\mathbb{N}$은 빠져나갔습니다. 대수와 딘킨 계는 서로 다른 방향으로 σ-대수에 못 미치는 개념이고, 어느 쪽이 다른 쪽을 포함하지는 않습니다.
+
+딘킨 계가 일반적인 차집합에는 닫혀 있지 않더라도, 포함관계에 있는 두 집합의 차집합에는 닫혀 있습니다.
+
+::: {.callout-important icon=false .callout-satz}
+### 보조정리 1.4.3 (딘킨 계와 차집합)
+$\mathcal{D}$가 딘킨 계이면 $\varnothing \in \mathcal{D}$이고, $A, B \in \mathcal{D}$이고 $A \subset B$이면 $B \setminus A \in \mathcal{D}$입니다.
+:::
+
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
+### 증명
+$\varnothing = \Omega^c \in \mathcal{D}$입니다. $A \subset B$이면 $A$와 $B^c$는 서로소이므로 $A \cup B^c \in \mathcal{D}$이고, 그 여집합 $B \cap A^c = B \setminus A$도 $\mathcal{D}$에 속합니다. 두 집합만 합할 때는 나머지를 $\varnothing$으로 채워 정의의 3을 쓰면 됩니다.
+:::
+
+이제 무엇이 더해지면 딘킨 계가 σ-대수가 되는지 보겠습니다. 예제 1.4.2에서 빠져 있던 것은 겹친 부분, 즉 교집합이었습니다.
+
+::: {.callout-note icon=false .callout-definition}
+### 정의 1.4.4 (교집합에 닫힌 집합족)
+집합족 $\mathcal{E}$가 $A, B \in \mathcal{E}$일 때마다 $A \cap B \in \mathcal{E}$를 만족하면, $\mathcal{E}$가 **교집합에 닫혀 있다**(∩-stable) 또는 $\mathcal{E}$가 **π-계**(π-system)라고 합니다.
+:::
+
+σ-대수와 대수는 교집합에 닫혀 있습니다(정리 1.2.3). 1.2의 생성자 가운데 반열린 구간들의 모임은 $\varnothing$을 함께 넣으면 교집합에 닫혀 있습니다. $(a, b] \cap (c, d] = (\max(a, c), \min(b, d)]$이고, 이것은 비어 있거나 다시 반열린 구간이기 때문입니다. 반직선의 모임은 $(-\infty, a] \cap (-\infty, b] = (-\infty, \min(a, b)]$이므로 그대로 교집합에 닫혀 있습니다.
+
+::: {.callout-important icon=false .callout-satz}
+### 보조정리 1.4.5 (교집합에 닫힌 딘킨 계)
+교집합에 닫힌 딘킨 계는 σ-대수입니다.
+:::
+
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
+### 증명
+$\mathcal{D}$가 교집합에 닫힌 딘킨 계라고 합시다. σ-대수의 정의 가운데 가산 합집합만 확인하면 됩니다. $A_1, A_2, \ldots \in \mathcal{D}$에 대해 보조정리 1.3.8처럼
+
+$$B_1 := A_1, \qquad B_n := A_n \setminus (A_1 \cup \cdots \cup A_{n-1}) = A_n \cap A_1^c \cap \cdots \cap A_{n-1}^c$$
+
+로 둡니다. 여집합과 유한 교집합에 닫혀 있으므로 $B_n \in \mathcal{D}$이고, $B_n$들은 서로소이며 $\bigcup_n B_n = \bigcup_n A_n$입니다. 따라서 딘킨 계의 정의에 의해 $\bigcup_n A_n = \bigcup_n B_n \in \mathcal{D}$입니다.
+:::
+
+즉 딘킨 계에 빠져 있는 것은 정확히 교집합에 대한 닫힘입니다. 교집합에 닫혀 있으면 겹치는 집합들을 서로소화해서 서로소인 합집합으로 바꿀 수 있기 때문입니다. 같은 이유로, 대수에 "서로소인 가산 합집합에 닫혀 있다"는 조건을 더하면 σ-대수가 됩니다. 대수는 교집합에 닫혀 있고, 그러면 딘킨 계이기도 하기 때문입니다.
+
+σ-대수와 마찬가지로 딘킨 계들의 교집합은 딘킨 계입니다. 증명은 보조정리 1.2.6과 똑같습니다. 따라서 집합족 $\mathcal{E}$에 대해
+
+$$\delta(\mathcal{E}) := \bigcap \{\mathcal{D} \mid \mathcal{D} \text{는 } \Omega \text{ 위의 딘킨 계이고 } \mathcal{E} \subset \mathcal{D}\}$$
+
+를 $\mathcal{E}$가 **생성하는 딘킨 계**라 하고, 이것은 $\mathcal{E}$를 포함하는 가장 작은 딘킨 계입니다. $\sigma(\mathcal{E})$도 $\mathcal{E}$를 포함하는 딘킨 계이므로 항상 $\delta(\mathcal{E}) \subset \sigma(\mathcal{E})$입니다.
+
+## π-λ 정리
+
+보조정리 1.4.5에 따르면, $\delta(\mathcal{E})$가 교집합에 닫혀 있기만 하면 그것은 σ-대수이고, 따라서 $\sigma(\mathcal{E})$와 같아집니다. 그런데 $\delta(\mathcal{E})$의 원소도 나열할 수 없기는 마찬가지인데, 교집합에 닫혀 있다는 것을 어떻게 보일까요? 놀랍게도 **생성자가 교집합에 닫혀 있다는 것만으로** 충분합니다.
+
+::: {.callout-important icon=false .callout-satz}
+### 정리 1.4.6 (딘킨의 π-λ 정리)
+$\mathcal{E} \subset \mathcal{P}(\Omega)$가 교집합에 닫혀 있다고 합시다.
+
+1. $\delta(\mathcal{E}) = \sigma(\mathcal{E})$입니다.
+2. $\mathcal{D}$가 $\mathcal{E}$를 포함하는 딘킨 계이면 $\sigma(\mathcal{E}) \subset \mathcal{D}$입니다.
+:::
+
+2는 좋은 집합 원리를 강하게 만든 것입니다. 생성자가 교집합에 닫혀 있으면, 좋은 집합들의 모임이 σ-대수임을 보일 필요 없이 **딘킨 계임만 보이면** 됩니다. 들어가며에서 막혔던 바로 그 지점을 넘어갈 수 있게 해 주는 정리입니다.
+
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
+### 증명
+핵심은 다음 주장입니다.
+
+$$(\ast) \quad \mathcal{E} \text{가 교집합에 닫혀 있으면 } \delta(\mathcal{E}) \text{도 교집합에 닫혀 있다.}$$
+
+$(\ast)$가 증명되면 보조정리 1.4.5에 의해 $\delta(\mathcal{E})$는 $\mathcal{E}$를 포함하는 σ-대수이므로 $\sigma(\mathcal{E}) \subset \delta(\mathcal{E})$이고, $\delta(\mathcal{E}) \subset \sigma(\mathcal{E})$는 항상 성립하므로 1을 얻습니다. 2는 $\delta(\mathcal{E})$가 $\mathcal{E}$를 포함하는 가장 작은 딘킨 계라는 데서 $\sigma(\mathcal{E}) = \delta(\mathcal{E}) \subset \mathcal{D}$로 나옵니다.
+
+$(\ast)$의 증명에도 좋은 집합 원리를 두 번 씁니다. 다만 이번에는 좋은 집합들의 모임이 **딘킨 계**임을 보이고, 최소성은 $\delta(\mathcal{E})$의 최소성을 씁니다.
+
+**1단계.** 집합 $B \in \delta(\mathcal{E})$를 하나 고정하고
+
+$$\mathcal{D}_B := \{A \subset \Omega \mid A \cap B \in \delta(\mathcal{E})\}$$
+
+로 두면, $\mathcal{D}_B$는 딘킨 계입니다.
+
+- $\Omega \cap B = B \in \delta(\mathcal{E})$이므로 $\Omega \in \mathcal{D}_B$입니다.
+- $A \in \mathcal{D}_B$이면 $A \cap B$와 $B$가 모두 $\delta(\mathcal{E})$에 속하고 $A \cap B \subset B$이므로, 보조정리 1.4.3에 의해 $A^c \cap B = B \setminus (A \cap B) \in \delta(\mathcal{E})$입니다. 즉 $A^c \in \mathcal{D}_B$입니다.
+- $A_1, A_2, \ldots \in \mathcal{D}_B$가 서로소이면 $A_i \cap B$들도 서로소인 $\delta(\mathcal{E})$의 원소이므로 $\big(\bigcup_i A_i\big) \cap B = \bigcup_i (A_i \cap B) \in \delta(\mathcal{E})$입니다.
+
+**2단계.** 이제 $E \in \mathcal{E}$를 고정합니다. $\mathcal{E}$가 교집합에 닫혀 있으므로 모든 $\tilde{E} \in \mathcal{E}$에 대해 $\tilde{E} \cap E \in \mathcal{E} \subset \delta(\mathcal{E})$, 즉 $\mathcal{E} \subset \mathcal{D}_E$입니다. 1단계에 의해 $\mathcal{D}_E$는 딘킨 계이므로 $\delta(\mathcal{E}) \subset \mathcal{D}_E$입니다. 풀어 쓰면
+
+$$A \in \delta(\mathcal{E}), \ E \in \mathcal{E} \quad \Longrightarrow \quad A \cap E \in \delta(\mathcal{E}).$$
+
+**3단계.** 이번에는 $B \in \delta(\mathcal{E})$를 고정합니다. 2단계에 의해 모든 $E \in \mathcal{E}$에 대해 $E \cap B \in \delta(\mathcal{E})$, 즉 $\mathcal{E} \subset \mathcal{D}_B$입니다. 다시 1단계에 의해 $\delta(\mathcal{E}) \subset \mathcal{D}_B$이고, 이것은 모든 $A \in \delta(\mathcal{E})$에 대해 $A \cap B \in \delta(\mathcal{E})$라는 뜻입니다. $B \in \delta(\mathcal{E})$는 임의로 골랐으므로 $(\ast)$가 증명되었습니다.
+:::
+
+2단계와 3단계는 같은 논법을 두 번 쓴 것입니다. 처음에는 "생성자와의 교집합"에 대해, 그다음에는 그 결과를 이용해 "$\delta(\mathcal{E})$의 원소끼리의 교집합"에 대해 닫혀 있음을 보였습니다. 생성자의 성질을 한 단계씩 끌어올리는 이런 방식은 이후에도 자주 보게 됩니다.
+
+### 교집합에 닫혀 있다는 조건은 꼭 필요할까
+
+π-λ 정리의 조건이 없으면 어떻게 되는지, 유한 집합에서 확인해 보겠습니다. $\Omega = \{1, 2, 3, 4\}$ 위의 두 측도
+
+$$\mu_1 := \delta_1 + \delta_3, \qquad \mu_2 := \delta_2 + \delta_4$$
+
+를 생각하고, 값이 같은 집합들의 모임 $\mathcal{D} := \{A \subset \Omega \mid \mu_1(A) = \mu_2(A)\}$를 직접 구해 보겠습니다.
+
+```python
+from itertools import combinations
+
+omega = frozenset({1, 2, 3, 4})
+subsets = [frozenset(c) for r in range(5) for c in combinations(sorted(omega), r)]
+
+mu1 = lambda A: len(A & {1, 3})   # δ_1 + δ_3
+mu2 = lambda A: len(A & {2, 4})   # δ_2 + δ_4
+
+D = [A for A in subsets if mu1(A) == mu2(A)]
+print([sorted(A) for A in D])
+
+def is_dynkin(D):
+    D = set(D)
+    if omega not in D: return False
+    if any(omega - A not in D for A in D): return False
+    # 유한 집합이므로 서로소인 두 집합의 합집합만 확인하면 충분하다
+    return all(A | B in D for A in D for B in D if not A & B)
+
+print("딘킨 계인가:", is_dynkin(D))
+print("교집합에 닫혀 있는가:", all(A & B in set(D) for A in D for B in D))
+print("{1,2} ∩ {2,3} =", sorted(frozenset({1, 2}) & frozenset({2, 3})),
+      " μ1:", mu1({2}), " μ2:", mu2({2}))
+```
+
+```
+[[], [1, 2], [1, 4], [2, 3], [3, 4], [1, 2, 3, 4]]
+딘킨 계인가: True
+교집합에 닫혀 있는가: False
+{1,2} ∩ {2,3} = [2]  μ1: 0  μ2: 1
+```
+
+$\mathcal{D}$는 예상대로 딘킨 계입니다. 그리고 $\mathcal{E} := \{\{1, 2\}, \{2, 3\}\}$은 $\mathcal{D}$에 들어 있습니다. 즉 두 측도는 $\mathcal{E}$의 모든 집합에서, 그리고 전체 공간 $\Omega$에서도 같은 값 $1$, $1$, $2$를 가집니다. 그런데 [1.2의 계산](02-sigma-algebras.qmd)과 같은 방식으로 보면 $\{1, 2\}$와 $\{2, 3\}$은 $\Omega$를 $\{1\}$, $\{2\}$, $\{3\}$, $\{4\}$로 완전히 쪼개므로 $\sigma(\mathcal{E}) = \mathcal{P}(\Omega)$입니다. 그럼에도 두 측도는 $\{2\}$에서 $0$과 $1$로 다릅니다.
+
+원인은 $\mathcal{E}$가 교집합에 닫혀 있지 않다는 데 있습니다. $\{1, 2\} \cap \{2, 3\} = \{2\}$가 $\mathcal{E}$에 없으니, 두 측도는 $\mathcal{E}$ 위에서 같으면서도 겹친 부분 $\{2\}$에 질량을 다르게 나누어 줄 수 있었습니다. 생성자가 교집합에 닫혀 있다는 조건은 "겹친 부분에서의 값까지 이미 알고 있다"는 보장인 셈입니다.
+
+## 측도의 유일성
+
+이제 들어가며의 질문에 답할 준비가 되었습니다.
+
+::: {.callout-important icon=false .callout-satz}
+### 정리 1.4.7 (측도의 유일성 정리)
+$\mu_1$, $\mu_2$가 가측공간 $(\Omega, \mathcal{A})$ 위의 측도이고, $\mathcal{E}$가 교집합에 닫힌 $\mathcal{A}$의 생성자($\sigma(\mathcal{E}) = \mathcal{A}$)라고 합시다. 다음 두 조건이 성립하면 $\mathcal{A}$ 전체에서 $\mu_1 = \mu_2$입니다.
+
+1. 모든 $E \in \mathcal{E}$에 대해 $\mu_1(E) = \mu_2(E)$.
+2. $E_n \uparrow \Omega$이고 모든 $n$에 대해 $\mu_1(E_n) < \infty$인 $E_1, E_2, \ldots \in \mathcal{E}$가 있다.
+:::
+
+2는 두 측도가 생성자 안에서 이미 σ-유한하다는 조건입니다. 증명의 아이디어는 들어가며에서 시도한 그대로입니다. 다만 측도가 무한할 수 있으므로, 먼저 크기가 유한한 $E_n$ 안으로 들어가서 비교하고 마지막에 $n \to \infty$로 보냅니다.
+
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
+### 증명
+**1단계.** $E \in \mathcal{E}$이고 $\mu_1(E) = \mu_2(E) < \infty$라고 합시다. 좋은 집합들의 모임
+
+$$\mathcal{D}_E := \{A \in \mathcal{A} \mid \mu_1(A \cap E) = \mu_2(A \cap E)\}$$
+
+는 딘킨 계입니다.
+
+- $\Omega \cap E = E$이므로 조건 1에 의해 $\Omega \in \mathcal{D}_E$입니다.
+- $A \in \mathcal{D}_E$이면 $A^c \cap E = E \setminus (A \cap E)$이고 $\mu_i(E) < \infty$이므로, 정리 1.3.9의 차집합 공식에 의해
+$$\mu_1(A^c \cap E) = \mu_1(E) - \mu_1(A \cap E) = \mu_2(E) - \mu_2(A \cap E) = \mu_2(A^c \cap E)$$
+입니다. 즉 $A^c \in \mathcal{D}_E$입니다.
+- $A_1, A_2, \ldots \in \mathcal{D}_E$가 서로소이면 $A_i \cap E$도 서로소이므로 σ-가법성에 의해
+$$\mu_1\Big(\bigcup_i A_i \cap E\Big) = \sum_i \mu_1(A_i \cap E) = \sum_i \mu_2(A_i \cap E) = \mu_2\Big(\bigcup_i A_i \cap E\Big)$$
+입니다.
+
+**2단계.** $\mathcal{E}$가 교집합에 닫혀 있으므로 모든 $\tilde{E} \in \mathcal{E}$에 대해 $\tilde{E} \cap E \in \mathcal{E}$이고, 조건 1에 의해 $\mu_1(\tilde{E} \cap E) = \mu_2(\tilde{E} \cap E)$입니다. 즉 $\mathcal{E} \subset \mathcal{D}_E$입니다. π-λ 정리(정리 1.4.6의 2)에 의해 $\mathcal{A} = \sigma(\mathcal{E}) \subset \mathcal{D}_E$이므로
+
+$$\mu_1(A \cap E) = \mu_2(A \cap E) \qquad (A \in \mathcal{A}).$$
+
+**3단계.** 조건 2의 $E_n$에 대해 2단계를 쓰고, $A \cap E_n \uparrow A$에 아래로부터의 연속성(정리 1.3.9의 5)을 쓰면
+
+$$\mu_1(A) = \lim_{n \to \infty} \mu_1(A \cap E_n) = \lim_{n \to \infty} \mu_2(A \cap E_n) = \mu_2(A) \qquad (A \in \mathcal{A}).$$
+:::
+
+두 측도가 유한하면 조건 2를 따로 확인할 필요가 거의 없습니다.
+
+::: {.callout-important icon=false .callout-satz}
+### 따름정리 1.4.8 (유한 측도의 유일성)
+$\mu_1$, $\mu_2$가 $(\Omega, \mathcal{A})$ 위의 유한 측도이고 $\mu_1(\Omega) = \mu_2(\Omega)$라고 합시다. 교집합에 닫힌 $\mathcal{A}$의 생성자 $\mathcal{E}$ 위에서 두 측도가 같으면 $\mathcal{A}$ 전체에서 $\mu_1 = \mu_2$입니다.
+:::
+
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
+### 증명
+$\mathcal{E}' := \mathcal{E} \cup \{\Omega\}$도 교집합에 닫힌 $\mathcal{A}$의 생성자이고, 두 측도는 $\mathcal{E}'$ 위에서 같습니다. $E_n := \Omega$로 두면 정리 1.4.7의 조건 2도 성립합니다.
+:::
+
+위의 파이썬 예에서 $\mu_1(\Omega) = \mu_2(\Omega)$였는데도 결론이 깨졌던 것은, 따름정리 1.4.8의 조건 가운데 "교집합에 닫혀 있다"가 빠졌기 때문입니다. 정리 1.4.7의 조건 2도 마찬가지로 빼면 안 됩니다.
+
+::: {.callout-note icon=false}
+### 예제 1.4.9 (σ-유한성이 없으면 유일성이 깨진다)
+$\mathbb{R}$ 위의 반열린 구간들에 공집합을 더한 $\mathcal{E} := \{(a, b] \mid a < b\} \cup \{\varnothing\}$은 교집합에 닫힌 $\mathcal{B}(\mathbb{R})$의 생성자입니다. 이 위에서 다음 두 측도를 생각합시다.
+
+- $\mu_1(A) := \infty$ ($A \neq \varnothing$), $\mu_1(\varnothing) := 0$. 서로소인 집합열의 합집합이 비어 있지 않으려면 그중 하나가 비어 있지 않아야 하므로, 양변이 모두 $\infty$이거나 모두 $0$이 되어 측도입니다.
+- $\mu_2 := \sum_{q \in \mathbb{Q}} \delta_q$, 즉 유리수만 세는 셈측도. 정리 1.3.5에 의해 측도입니다.
+
+모든 구간 $(a, b]$ ($a < b$)에는 유리수가 무한히 많으므로 $\mu_1((a, b]) = \mu_2((a, b]) = \infty$이고, 두 측도는 $\mathcal{E}$ 위에서 같습니다. 그러나 $\mu_1(\{0\}) = \infty \neq 1 = \mu_2(\{0\})$입니다. 유한한 크기를 갖는 구간이 하나도 없어서 정리 1.4.7의 조건 2가 성립하지 않기 때문입니다.
+:::
+
+## 실수 위의 측도는 구간이 결정한다
+
+정리 1.4.7을 1.2의 보렐 σ-대수 생성자에 적용하면 이 글의 목표였던 결론을 얻습니다.
+
+::: {.callout-important icon=false .callout-satz}
+### 정리 1.4.10 (보렐 σ-대수 위의 측도의 유일성)
+$\mu_1$, $\mu_2$가 $(\mathbb{R}, \mathcal{B}(\mathbb{R}))$ 위의 측도라고 합시다.
+
+1. 모든 $a < b$에 대해 $\mu_1((a, b]) = \mu_2((a, b]) < \infty$이면 $\mu_1 = \mu_2$입니다.
+2. $\mu_1$, $\mu_2$가 유한하고 모든 $x \in \mathbb{R}$에 대해 $\mu_1((-\infty, x]) = \mu_2((-\infty, x])$이면 $\mu_1 = \mu_2$입니다.
+
+$\mathbb{R}^n$에서도 상자 $(a, b]$와 반직선 $(-\infty, x]$에 대해 똑같이 성립합니다.
+:::
+
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
+### 증명
+**1.** 예제 1.4.9의 $\mathcal{E}$는 교집합에 닫힌 생성자이고(정리 1.2.11), 두 측도는 그 위에서 같으며, $E_n := (-n, n] \uparrow \mathbb{R}$은 유한한 크기를 가집니다. 정리 1.4.7을 쓰면 됩니다.
+
+**2.** 반직선들의 모임 $\{(-\infty, x] \mid x \in \mathbb{R}\}$은 교집합에 닫힌 생성자이고(정리 1.2.11), 두 측도는 그 위에서 같으며, $E_n := (-\infty, n] \uparrow \mathbb{R}$은 측도가 유한하므로 유한한 크기를 가집니다. 정리 1.4.7을 쓰면 됩니다.
+
+$\mathbb{R}^n$에서도 상자와 반직선의 모임은 교집합에 닫혀 있고, $(-n, n]^n$이나 $(-\infty, (n, \ldots, n)]$이 같은 역할을 합니다.
+:::
+
+2에서 전체 크기 $\mu_1(\mathbb{R}) = \mu_2(\mathbb{R})$을 따로 가정하지 않았다는 점에 주목하시기 바랍니다. 아래로부터의 연속성에 의해 $\mu_i(\mathbb{R}) = \lim_n \mu_i((-\infty, n])$이므로 저절로 같아집니다.
+
+정리 1.4.10의 2는 유한 측도 $\mu$에 대해 실수 하나를 받아 수 하나를 돌려주는 함수
+
+$$x \mapsto \mu((-\infty, x])$$
+
+만 알면, 보렐 집합 전체에서의 $\mu$가 완전히 결정된다는 뜻입니다. 보렐 집합은 나열할 수조차 없을 만큼 많은데, 측도라는 대상은 실수 위의 함수 하나로 요약됩니다. 2장에서는 이 방향을 거꾸로 따라갑니다. 적절한 함수 $G$에서 출발해 $\mu((a, b]) = G(b) - G(a)$인 측도를 **만들고**, 그 측도가 하나뿐이라는 것은 정리 1.4.10이 보장합니다. 2부에서는 바로 이 함수가 확률분포를 다루는 가장 기본적인 도구가 됩니다.
+
+마지막으로, 이 정리를 이용하면 1.1에서 길이에게 바랐던 성질 가운데 평행이동 불변성이 저절로 따라 나온다는 것도 볼 수 있습니다.
+
+::: {.callout-note icon=false}
+### 예제 1.4.11 (길이 측도는 하나뿐이고 평행이동에 불변이다)
+$\mathcal{B}(\mathbb{R})$ 위의 측도 $\lambda$가 모든 $a < b$에 대해 $\lambda((a, b]) = b - a$를 만족한다고 합시다. 이런 측도가 실제로 존재한다는 것은 2장에서 증명합니다.
+
+**유일성.** 정리 1.4.10의 1에 의해 이런 측도는 많아야 하나입니다.
+
+**평행이동 불변성.** $x \in \mathbb{R}$를 고정하고 $f(y) := y - x$로 두면, 보렐 집합 $A$에 대해 $A + x = f^{-1}(A)$입니다. 정리 1.2.13에 의해
+
+$$f^{-1}(\mathcal{B}(\mathbb{R})) = f^{-1}\big(\sigma(\{(a, b]\})\big) = \sigma\big(\{f^{-1}((a, b])\}\big) = \sigma(\{(a + x, b + x]\}) = \mathcal{B}(\mathbb{R})$$
+
+이므로 $A + x$도 보렐 집합입니다. 따라서 $\nu(A) := \lambda(A + x)$는 $\mathcal{B}(\mathbb{R})$ 위에서 잘 정의되고, 서로소인 집합을 평행이동해도 서로소이므로 측도입니다. 그런데
+
+$$\nu((a, b]) = \lambda((a + x, b + x]) = b - a = \lambda((a, b])$$
+
+이므로 정리 1.4.10의 1에 의해 $\nu = \lambda$, 즉 모든 보렐 집합 $A$에 대해 $\lambda(A + x) = \lambda(A)$입니다.
+:::
+
+1.1에서 나열한 길이의 성질 가운데 (L4)는, 보렐 σ-대수 위에서는 (L1)과 측도의 정의로부터 공짜로 얻어지는 셈입니다. 남은 질문은 이런 $\lambda$가 정말로 **존재하는가**입니다. 이것이 2장의 주제입니다.
+
+## 정리
+
+- **딘킨 계**는 σ-대수의 정의에서 합집합 조건을 서로소인 합집합으로 약하게 한 집합족입니다. 두 측도의 값이 같은 집합들의 모임처럼, 서로소인 합집합에는 잘 보존되지만 겹치는 합집합에는 보존되지 않는 성질을 다룰 때 자연스럽게 나타납니다.
+- 딘킨 계에 빠져 있는 것은 정확히 교집합에 대한 닫힘이며, 교집합에 닫힌 딘킨 계는 σ-대수입니다.
+- **π-λ 정리**: 생성자가 교집합에 닫혀 있으면, 그것을 포함하는 딘킨 계는 생성된 σ-대수 전체를 포함합니다. 좋은 집합 원리에서 "σ-대수임"을 "딘킨 계임"으로 낮춰도 됩니다.
+- **유일성 정리**: 두 측도가 교집합에 닫힌 생성자 위에서 같고 그 안에서 σ-유한하면, 두 측도는 같습니다. 교집합에 닫혀 있다는 조건과 σ-유한성은 모두 빼면 안 됩니다.
+- 실수 위의 측도는 구간 $(a, b]$ 위의 값으로, 유한 측도는 반직선 $(-\infty, x]$ 위의 값으로 결정됩니다. 길이 측도가 존재한다면 그것은 하나뿐이고 평행이동에 불변입니다.
+
+이것으로 1장에서 "무엇을 잴 수 있고, 잰다는 것이 무엇인가"를 정했습니다. 다음 장에서는 구간 위에서만 정해진 크기를 보렐 σ-대수 전체로 넓혀 실제로 측도를 만들어 내는 카라테오도리 확장 정리를 다룹니다.
+
+---
+
+### 연결되는 개념
+* $\leftarrow$ **이전 개념:** [1.3 측도와 그 성질](03-measures.qmd)
+* $\rightarrow$ **다음 개념:** 2 측도의 구성 (추후 작성 예정)

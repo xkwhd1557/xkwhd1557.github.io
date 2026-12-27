@@ -97,7 +97,7 @@ $$\lVert \theta^{(i+1)} - \theta^* \rVert \le C\, \lVert \theta^{(i)} - \theta^*
 가 성립합니다.
 :::
 
-::: {.callout-tip collapse="false" icon=false .callout-beweis}
+::: {.callout-tip collapse="true" icon=false .callout-beweis}
 ### 증명
 [수치해석](../../../math/numerical-methods/index.qmd)의 뉴턴 방법 부분을 참고하시기 바랍니다.
 :::
