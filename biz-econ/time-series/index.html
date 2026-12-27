@@ -6,7 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-10-31">
+<meta name="dcterms.date" content="2026-12-23">
+<meta name="description" content="매출, GDP, 금리, 주가처럼 시간 순서로 쌓이는 데이터를 읽고 예측하는 시계열 분석을 소개합니다. 추세와 계절성, ARIMA 예측, GARCH 변동성 모형까지 세 부의 구성과 사전 지식을 정리합니다.">
 
 <title>시계열 분석(Time Series Analysis) – Study Archive</title>
 <style>
@@ -27,6 +28,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -37,6 +73,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
+<link href="../../biz-econ/time-series/01-time-series-data/index.html" rel="next">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -47,7 +84,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-80faba0d91968c4d729cc309e4edd5f8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-a49f9dcd2cee84608714aac2541b67f9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -76,13 +113,48 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <meta property="og:title" content="시계열 분석(Time Series Analysis) – Study Archive">
-<meta property="og:description" content="이 과목은 무엇을 다루는가">
+<meta property="og:description" content="매출, GDP, 금리, 주가처럼 시간 순서로 쌓이는 데이터를 읽고 예측하는 시계열 분석을 소개합니다. 추세와 계절성, ARIMA 예측, GARCH 변동성 모형까지 세 부의 구성과 사전 지식을 정리합니다.">
+<meta property="og:image" content="https://xkwhd1557.github.io/biz-econ/time-series/figures/airline-original-vs-shuffled.png">
 <meta property="og:site_name" content="Study Archive">
+<meta property="og:image:alt" content="위아래 두 개의 선 그래프. 위는 1949년부터 1960년까지의 월별 국제선 승객 수로, 해마다 여름에 솟았다가 내려오기를 반복하면서 전체적으로 꾸준히 늘어난다. 아래는 똑같은 144개의 값을 무작위로 섞은 것으로, 추세도 계절의 반복도 보이지 않고 불규칙하게 오르내린다.">
+<meta property="og:image:height" content="900">
+<meta property="og:image:width" content="1200">
 <meta name="twitter:title" content="시계열 분석(Time Series Analysis) – Study Archive">
-<meta name="twitter:description" content="이 과목은 무엇을 다루는가">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:description" content="매출, GDP, 금리, 주가처럼 시간 순서로 쌓이는 데이터를 읽고 예측하는 시계열 분석을 소개합니다. 추세와 계절성, ARIMA 예측, GARCH 변동성 모형까지 세 부의 구성과 사전 지식을 정리합니다.">
+<meta name="twitter:image" content="https://xkwhd1557.github.io/biz-econ/time-series/figures/airline-original-vs-shuffled.png">
+<meta name="twitter:image:alt" content="위아래 두 개의 선 그래프. 위는 1949년부터 1960년까지의 월별 국제선 승객 수로, 해마다 여름에 솟았다가 내려오기를 반복하면서 전체적으로 꾸준히 늘어난다. 아래는 똑같은 144개의 값을 무작위로 섞은 것으로, 추세도 계절의 반복도 보이지 않고 불규칙하게 오르내린다.">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -654,16 +726,117 @@ ul.task-list li input[type="checkbox"] {
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../biz-econ/time-series/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">시계열 분석(Time Series Analysis)</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="true" aria-label="Toggle section: 시계열 분석(Time Series Analysis)">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">1부 시계열 읽기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../biz-econ/time-series/01-time-series-data/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 시계열 데이터 첫걸음</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="false" aria-label="Toggle section: 1 시계열 데이터 첫걸음">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../biz-econ/time-series/01-time-series-data/01-what-is-a-time-series.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.1 시계열 데이터란 무엇인가</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../biz-econ/time-series/01-time-series-data/02-log-and-growth-rates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.2 로그 변환과 증가율</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../biz-econ/time-series/01-time-series-data/03-components.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.3 추세, 순환, 계절성으로 나누어 보기</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../biz-econ/time-series/02-trend-and-seasonality/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 추세와 계절성</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="false" aria-label="Toggle section: 2 추세와 계절성">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../biz-econ/time-series/02-trend-and-seasonality/01-trend-curves.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.1 추세선 맞추기: 선형, 지수, 로지스틱 추세</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../biz-econ/time-series/02-trend-and-seasonality/02-moving-average-and-hp-filter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.2 이동평균과 호드릭-프레스콧 필터</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../biz-econ/time-series/02-trend-and-seasonality/03-seasonal-dummies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.3 계절 더미와 계절조정</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
       <span class="sidebar-item-text sidebar-link text-start">
- <span class="menu-text">시계열 분석(Time Series Analysis)</span></span>
+ <span class="menu-text">2부 ARIMA로 예측하기</span></span>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">3부 변동성과 위험</span></span>
+  </li>
+      </ul>
   </li>
     </ul>
     </div>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#지난달보다-11-늘었습니다.-기뻐해도-될까요" id="toc-지난달보다-11-늘었습니다.-기뻐해도-될까요" class="nav-link active" data-scroll-target="#지난달보다-11-늘었습니다.-기뻐해도-될까요">지난달보다 11% 늘었습니다. 기뻐해도 될까요?</a></li>
+  <li><a href="#순서를-섞으면-사라지는-것들" id="toc-순서를-섞으면-사라지는-것들" class="nav-link" data-scroll-target="#순서를-섞으면-사라지는-것들">순서를 섞으면 사라지는 것들</a></li>
+  <li><a href="#순서를-무시하면-생기는-사고" id="toc-순서를-무시하면-생기는-사고" class="nav-link" data-scroll-target="#순서를-무시하면-생기는-사고">순서를 무시하면 생기는 사고</a></li>
+  <li><a href="#이-과목에서-다루는-것" id="toc-이-과목에서-다루는-것" class="nav-link" data-scroll-target="#이-과목에서-다루는-것">이 과목에서 다루는 것</a>
+  <ul class="collapse">
+  <li><a href="#부-시계열-읽기" id="toc-부-시계열-읽기" class="nav-link" data-scroll-target="#부-시계열-읽기">1부 시계열 읽기</a></li>
+  <li><a href="#부-arima로-예측하기" id="toc-부-arima로-예측하기" class="nav-link" data-scroll-target="#부-arima로-예측하기">2부 ARIMA로 예측하기</a></li>
+  <li><a href="#부-변동성과-위험" id="toc-부-변동성과-위험" class="nav-link" data-scroll-target="#부-변동성과-위험">3부 변동성과 위험</a></li>
+  </ul></li>
+  <li><a href="#이-과목의-성격" id="toc-이-과목의-성격" class="nav-link" data-scroll-target="#이-과목의-성격">이 과목의 성격</a></li>
+  <li><a href="#읽기-전에-필요한-사전-지식" id="toc-읽기-전에-필요한-사전-지식" class="nav-link" data-scroll-target="#읽기-전에-필요한-사전-지식">읽기 전에: 필요한 사전 지식</a></li>
+  <li><a href="#이-과목-다음에는" id="toc-이-과목-다음에는" class="nav-link" data-scroll-target="#이-과목-다음에는">이 과목 다음에는</a>
+  <ul class="collapse">
+  <li><a href="#연결되는-개념" id="toc-연결되는-개념" class="nav-link" data-scroll-target="#연결되는-개념">연결되는 개념</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -678,6 +851,11 @@ ul.task-list li input[type="checkbox"] {
   </div>
   </div>
 
+<div>
+  <div class="description">
+    매출, GDP, 금리, 주가처럼 시간 순서로 쌓이는 데이터를 읽고 예측하는 시계열 분석을 소개합니다. 추세와 계절성, ARIMA 예측, GARCH 변동성 모형까지 세 부의 구성과 사전 지식을 정리합니다.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -686,7 +864,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">October 31, 2026</p>
+      <p class="date">December 23, 2026</p>
     </div>
   </div>
   
@@ -698,11 +876,129 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>이 과목의 소개 글은 준비 중입니다.</p>
+<section id="지난달보다-11-늘었습니다.-기뻐해도-될까요" class="level2">
+<h2 class="anchored" data-anchor-id="지난달보다-11-늘었습니다.-기뻐해도-될까요">지난달보다 11% 늘었습니다. 기뻐해도 될까요?</h2>
+<p>1960년 12월, 한 항공 업계 담당자가 실적표를 받아 든다고 상상해 보겠습니다. 11월에 39만 명이던 국제선 승객이 12월에는 43만 2천 명이 되었습니다.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> 한 달 만에 약 11%가 늘었으니 꽤 좋은 소식처럼 들립니다. 보고서에 “승객 급증”이라고 적어도 될까요?</p>
+<p>지난 기록을 펼쳐 보면 생각이 달라집니다. 이 데이터가 있는 1949년부터 1960년까지 12년 동안, 12월 승객은 <strong>한 해도 빠짐없이</strong> 11월보다 많았습니다. 평균 증가율은 약 13%입니다. 12월이면 으레 늘어나는 만큼 늘었을 뿐이고, 1960년의 증가폭은 오히려 평소보다 조금 작았던 셈입니다. 대신 1년 전인 1959년 12월과 비교하면 승객은 약 7% 늘었습니다. 이쪽이 “사업이 성장하고 있는가”라는 질문에 더 가까운 숫자입니다.</p>
+<p>숫자는 하나도 틀리지 않았는데, <strong>무엇과 비교하느냐</strong>에 따라 결론이 달라졌습니다. 매출, 방문자 수, 물가, 실업률처럼 경영과 경제에서 만나는 숫자는 대부분 이렇게 시간을 따라 쌓입니다. 그리고 그런 숫자 앞에서 우리가 묻는 것은 대개 비슷합니다.</p>
+<ul>
+<li>이번 달의 변화는 <strong>진짜 변화</strong>일까요, 아니면 해마다 돌아오는 <strong>계절의 반복</strong>일까요?</li>
+<li>이대로라면 <strong>다음 달, 내년에는</strong> 얼마가 될까요? 그 예측은 얼마나 빗나갈 수 있을까요?</li>
+<li>주가나 환율처럼 방향을 맞히기 어려운 숫자라면, 적어도 <strong>얼마나 크게 출렁일지</strong>는 말할 수 있을까요?</li>
+</ul>
+<p>이런 질문을 다루는 방법이 <strong>시계열 분석</strong>(time series analysis)입니다. <strong>시계열</strong>(time series)은 시간 순서대로 관측한 데이터를 뜻합니다.</p>
+</section>
+<section id="순서를-섞으면-사라지는-것들" class="level2">
+<h2 class="anchored" data-anchor-id="순서를-섞으면-사라지는-것들">순서를 섞으면 사라지는 것들</h2>
+<p>그런데 데이터를 다루는 방법이라면 <a href="../../stats/basic-stats/index.html">기초 통계학</a>에서 이미 배웠습니다. 평균과 표준편차를 구하고, 신뢰구간을 만들고, 회귀직선을 그으면 되지 않을까요? 시계열에 별도의 과목이 필요한 이유를 그림으로 확인해 보겠습니다.</p>
+<p><img src="figures/airline-original-vs-shuffled.png" class="img-fluid" style="width:80.0%" alt="위아래 두 개의 선 그래프. 위는 1949년부터 1960년까지의 월별 국제선 승객 수로, 해마다 여름에 솟았다가 내려오기를 반복하면서 전체적으로 꾸준히 늘어난다. 아래는 똑같은 144개의 값을 무작위로 섞은 것으로, 추세도 계절의 반복도 보이지 않고 불규칙하게 오르내린다."></p>
+<p>위쪽은 앞에서 이야기한 월별 승객 수이고, 아래쪽은 <strong>똑같은 144개의 숫자</strong>를 무작위로 섞은 것입니다. 두 데이터의 평균은 280.3(천 명), 표준편차는 119.5로 완전히 같습니다. 히스토그램을 그려도 구별할 수 없습니다. 하지만 위쪽 그림에서 한눈에 보이던 꾸준한 성장과 여름마다 솟는 봉우리가 아래쪽에서는 흔적도 없습니다.</p>
+<p>바로 전달의 값과 이번 달 값 사이의 상관계수를 구해 보면 차이가 숫자로도 드러납니다. 원래 순서에서는 0.96인데, 섞은 뒤에는 0.07입니다. 원래 데이터에서는 지난달을 알면 이번 달을 꽤 잘 짐작할 수 있지만, 섞은 데이터에서는 지난달이 거의 아무것도 알려 주지 않습니다.</p>
+<p>기초 통계학의 도구는 대부분 관측값들이 서로 <strong>독립</strong>이라고 가정했습니다. 설문에 응한 사람들의 답을 적은 순서가 중요하지 않듯, 독립인 표본에서는 순서를 섞어도 잃는 것이 없습니다. 시계열은 정반대입니다. <strong>순서 자체가 정보</strong>이고, 과거가 현재와 이어져 있기 때문에 비로소 미래를 예측해 볼 수 있습니다.</p>
+</section>
+<section id="순서를-무시하면-생기는-사고" class="level2">
+<h2 class="anchored" data-anchor-id="순서를-무시하면-생기는-사고">순서를 무시하면 생기는 사고</h2>
+<p>이 연결을 못 본 척하고 평소처럼 회귀분석을 돌리면 어떻게 될까요? 간단한 실험을 해 보겠습니다. 매 시점 무작위로 조금씩 오르내리는 시계열 두 개를 <strong>서로 아무 상관 없이</strong> 따로 만듭니다. 그리고 하나로 다른 하나를 설명하는 단순 회귀를 한 다음, 기울기가 유의수준 5%에서 유의한지 검정합니다. 이 일을 10,000번 반복합니다.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">1557</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>n, reps <span class="op">=</span> <span class="dv">200</span>, <span class="dv">10_000</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>significant <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(reps):</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> rng.standard_normal(n).cumsum()   <span class="co"># 서로 아무 상관 없이</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> rng.standard_normal(n).cumsum()   <span class="co"># 제멋대로 움직이는 두 시계열</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> np.corrcoef(x, y)[<span class="dv">0</span>, <span class="dv">1</span>]</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> r <span class="op">*</span> np.sqrt((n <span class="op">-</span> <span class="dv">2</span>) <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> r<span class="op">**</span><span class="dv">2</span>))  <span class="co"># 단순 회귀의 기울기에 대한 t값</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    significant <span class="op">+=</span> <span class="bu">abs</span>(t) <span class="op">&gt;</span> <span class="fl">1.97</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(significant <span class="op">/</span> reps)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>0.8354</code></pre>
+<p>두 시계열은 정말로 아무 관계가 없으므로, 검정이 제대로 작동한다면 “유의하다”는 결론은 약 5%만 나와야 합니다. 그런데 실제로는 <strong>약 84%</strong>가 나왔습니다. 이렇게 떠도는 시계열끼리 회귀분석을 하면, 아무 관계가 없어도 열 번 중 여덟 번은 “통계적으로 유의한 관계를 발견했다”고 보고하게 된다는 뜻입니다.</p>
+<p>이 현상을 <strong>가성 회귀</strong>(spurious regression)라고 합니다. 그레인저(Clive Granger)와 뉴볼드(Paul Newbold)가 1974년 논문에서 시뮬레이션으로 보여 주며 널리 알려졌습니다.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> 경제 데이터에는 이런 시계열이 흔하기 때문에, 이것은 교과서 속 장난이 아니라 실제로 조심해야 하는 함정입니다. 왜 이런 일이 생기는지, 그리고 어떻게 피하는지는 4장에서 살펴봅니다.</p>
+</section>
+<section id="이-과목에서-다루는-것" class="level2">
+<h2 class="anchored" data-anchor-id="이-과목에서-다루는-것">이 과목에서 다루는 것</h2>
+<p><strong>시계열 분석</strong>은 시간 순서로 쌓인 경제·경영 데이터를 읽고, 예측하고, 위험을 재는 방법을 다룹니다. 앞에서 던진 세 질문이 그대로 세 부가 됩니다.</p>
+<section id="부-시계열-읽기" class="level3">
+<h3 class="anchored" data-anchor-id="부-시계열-읽기">1부 시계열 읽기</h3>
+<p>이번 달의 변화가 무엇 때문인지를 가려내는 부입니다. 복잡해 보이는 시계열도 몇 개의 단순한 움직임으로 나누어 보면 훨씬 읽기 쉬워집니다.</p>
+<ol type="1">
+<li><a href="../../biz-econ/time-series/01-time-series-data/index.html"><strong>시계열 데이터 첫걸음</strong></a>: 시계열이 보통의 표본과 어떻게 다른지 살펴보고, 경제 데이터에 로그를 씌우는 이유와 증가율을 읽는 법, 그리고 시계열을 추세와 순환, 계절성으로 나누는 생각을 소개합니다.</li>
+<li><a href="../../biz-econ/time-series/02-trend-and-seasonality/index.html"><strong>추세와 계절성</strong></a>: 추세선을 맞추는 방법, 이동평균과 호드릭-프레스콧 필터로 경기의 큰 흐름을 읽는 방법, 계절 더미로 계절의 영향을 덜어 내는 방법을 다룹니다.</li>
+<li><strong>지수평활</strong>: 최근의 값에 더 큰 무게를 두어 다음 값을 예측하는 단순 지수평활과, 추세와 계절성까지 담는 홀트-윈터스 방법을 다룹니다.</li>
+</ol>
+</section>
+<section id="부-arima로-예측하기" class="level3">
+<h3 class="anchored" data-anchor-id="부-arima로-예측하기">2부 ARIMA로 예측하기</h3>
+<p>다음 값이 얼마일지를 확률 모형으로 답하는 부입니다. 예측값 하나만 내놓는 것이 아니라, 그 예측이 얼마나 빗나갈 수 있는지도 함께 말할 수 있게 됩니다.</p>
+<ol start="4" type="1">
+<li><strong>정상성과 자기상관</strong>: 과거로 미래를 말하려면 무엇이 변하지 않아야 하는지(정상성), 과거와 현재가 얼마나 이어져 있는지(자기상관)를 다루고, 떠도는 시계열인 랜덤 워크와 이를 가려내는 단위근 검정, 위에서 본 가성 회귀를 살펴봅니다.</li>
+<li><strong>ARIMA 모형</strong>: 과거의 값으로 현재를 설명하는 AR 모형, 과거의 충격으로 설명하는 MA 모형, 둘을 합친 ARMA, 그리고 추세와 계절성이 있는 데이터까지 다루는 ARIMA 모형을 차례로 만듭니다.</li>
+<li><strong>모형 고르기와 예측</strong>: 데이터에 맞는 모형을 고르고, 남은 잔차로 모형을 점검하고, 예측값과 예측구간을 만든 뒤, 그 예측이 정말 쓸 만한지 새로운 데이터로 평가합니다.</li>
+</ol>
+</section>
+<section id="부-변동성과-위험" class="level3">
+<h3 class="anchored" data-anchor-id="부-변동성과-위험">3부 변동성과 위험</h3>
+<p>방향이 아니라 출렁임의 크기를 다루는 부입니다. 주식 시장에는 조용한 시기와 요동치는 시기가 번갈아 찾아옵니다. 엥글(Robert Engle)은 이렇게 시간에 따라 달라지는 변동성을 모형으로 만든 공로로 2003년 노벨 경제학상을 받았습니다.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<ol start="7" type="1">
+<li><strong>변동성 모형 GARCH</strong>: 금융 수익률에서 공통으로 나타나는 특징들을 살펴보고, 어제의 충격이 오늘의 변동성을 키우는 ARCH와 GARCH 모형, 그리고 나쁜 소식이 더 크게 작용하는 현상과 두꺼운 꼬리를 다룹니다.</li>
+<li><strong>여러 자산의 위험</strong>: 자산을 나누어 담으면 위험이 얼마나 줄어드는지, 자산 사이의 상관이 시간에 따라 어떻게 변하는지, 그리고 위기 때 자산들이 왜 함께 무너지는지를 살펴봅니다.</li>
+</ol>
+</section>
+</section>
+<section id="이-과목의-성격" class="level2">
+<h2 class="anchored" data-anchor-id="이-과목의-성격">이 과목의 성격</h2>
+<p>이 과목은 시계열을 <strong>도구로 쓰려는 분</strong>을 위한 과목입니다. 경영학이나 경제학을 공부하면서 데이터를 다뤄야 하는 분들을 먼저 떠올리며 썼습니다.</p>
+<ul>
+<li><strong>데이터와 결과 해석이 먼저입니다.</strong> 경제·금융 데이터나 시뮬레이션에서 출발해, 파이썬으로 직접 계산한 결과를 싣고, 출력된 숫자를 어떻게 읽어야 하는지까지 설명합니다.</li>
+<li><strong>식은 정확하게, 계산은 가장 간단한 경우로 합니다.</strong> 모형의 식과 계수의 뜻은 분명하게 적습니다. 다만 직접 손으로 풀어 보는 것은 바로 전 시점만 돌아보는 가장 단순한 모형들이고, 더 복잡한 경우는 결과와 쓰임새를 소개합니다.</li>
+<li><strong>엄밀한 이론은 다른 과목에 맡깁니다.</strong> 두세 줄로 끝나는 증명은 접힌 상자에 넣어 두고, 그보다 긴 이야기는 <a href="../../stats/time-series-foundations/index.html">시계열 분석의 통계적 기초</a>로 안내합니다. 모형이 왜 수학적으로 잘 작동하는지까지 궁금하신 분은 그쪽에서 이어서 읽으시면 됩니다.</li>
+</ul>
+</section>
+<section id="읽기-전에-필요한-사전-지식" class="level2">
+<h2 class="anchored" data-anchor-id="읽기-전에-필요한-사전-지식">읽기 전에: 필요한 사전 지식</h2>
+<p><strong>기본으로 전제하는 것</strong></p>
+<ul>
+<li><a href="../../stats/basic-stats/index.html">기초 통계학</a>: 평균과 분산, 상관계수, 신뢰구간, 가설 검정과 p-값이 무엇인지 알고 있다고 가정합니다.</li>
+<li><a href="../../stats/linear-models/index.html">기초 선형 모델</a>: 회귀계수의 해석과 최소제곱법, t-검정 정도면 충분합니다. 시계열 모형의 상당수는 “과거의 자기 자신을 설명변수로 쓰는 회귀”로 볼 수 있어서, 회귀분석을 알고 계시면 절반은 준비된 셈입니다.</li>
+</ul>
+<p><strong>있으면 좋은 것</strong></p>
+<ul>
+<li><a href="../../stats/prob-theory/index.html">기초 확률론</a>: 기대값, 분산, 공분산의 계산 규칙에 익숙하면 2부가 훨씬 수월합니다.</li>
+<li><a href="../../biz-econ/econ-intro/index.html">경제학 원론</a>: GDP, 물가, 금리 같은 말이 낯설지 않으면 예시가 더 잘 와닿습니다. 필요한 뜻은 그때그때 설명하므로 필수는 아닙니다.</li>
+<li>로그와 지수의 계산: 1장에서 필요한 만큼 다시 짚습니다.</li>
+<li>행렬은 거의 쓰지 않습니다. 8장에서 자산 두 개의 분산과 공분산을 2×2 표처럼 정리할 때 잠깐 등장하는 정도입니다.</li>
+<li>파이썬: 코드를 직접 돌려 보시면 좋지만, 건너뛰고 결과와 그림만 따라가셔도 흐름을 이해하는 데에는 지장이 없습니다.</li>
+</ul>
+</section>
+<section id="이-과목-다음에는" class="level2">
+<h2 class="anchored" data-anchor-id="이-과목-다음에는">이 과목 다음에는</h2>
+<ul>
+<li><a href="../../biz-econ/econometrics/index.html">계량경제학</a>: 경제 변수들 사이의 관계를 회귀분석으로 밝히는 과목입니다. 시간에 따라 쌓인 데이터를 다룰 때 이 과목의 정상성과 자기상관이 다시 등장합니다.</li>
+<li><a href="../../biz-econ/quantitative-risk/index.html">계량 리스크 관리</a>: 3부에서 맛본 변동성과 꼬리 위험을 본격적으로 다루어, 큰 손실의 가능성을 수치로 재고 관리하는 방법으로 이어집니다.</li>
+<li><a href="../../biz-econ/finance-investment/index.html">재무와 투자론</a>: 8장에서 본 분산 투자와 포트폴리오 위험을 투자 의사결정의 관점에서 다룹니다.</li>
+<li><a href="../../stats/time-series-foundations/index.html">시계열 분석의 통계적 기초</a>: 이 과목에서 결과만 받아들인 내용을 수학적으로 다시 세웁니다.</li>
+</ul>
+<hr>
+<section id="연결되는-개념" class="level3">
+<h3 class="anchored" data-anchor-id="연결되는-개념">연결되는 개념</h3>
+<ul>
+<li><span class="math inline">\(\leftarrow\)</span> <strong>이전 개념:</strong> <a href="../../biz-econ/index.html">과목 전체 목차</a></li>
+<li><span class="math inline">\(\rightarrow\)</span> <strong>다음 개념:</strong> <a href="../../biz-econ/time-series/01-time-series-data/index.html">1 시계열 데이터 첫걸음</a></li>
+</ul>
 
 
+</section>
+</section>
 
-</main> <!-- /main -->
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>1949년 1월부터 1960년 12월까지의 월별 국제선 항공 승객 수로, G. E. P. Box, G. M. Jenkins, <em>Time Series Analysis: Forecasting and Control</em>, Holden-Day, 1970에 “Series G”로 실려 유명해진 데이터입니다. 이 글에서는 파이썬 시각화 라이브러리 seaborn이 제공하는 <a href="https://github.com/mwaskom/seaborn-data">flights 데이터</a>를 사용했습니다. 담당자 이야기는 설명을 위해 지어낸 것입니다.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>C. W. J. Granger, P. Newbold, “Spurious Regressions in Econometrics”, <em>Journal of Econometrics</em> 2(2), 1974, 111–120쪽.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>그레인저와 공동 수상했습니다. The Royal Swedish Academy of Sciences, <a href="https://www.nobelprize.org/prizes/economic-sciences/2003/press-release/">“The Prize in Economic Sciences 2003”</a>, 보도 자료, 2003년 10월 8일. ARCH 모형을 처음 제안한 논문은 R. F. Engle, “Autoregressive Conditional Heteroscedasticity with Estimates of the Variance of United Kingdom Inflation”, <em>Econometrica</em> 50(4), 1982, 987–1007쪽입니다.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main> <!-- /main -->
 <script>
 document.addEventListener("DOMContentLoaded", function() {
   const categoryLinks = {
@@ -815,6 +1111,22 @@ document.addEventListener("DOMContentLoaded", function () {
   en.className = "menu-subtitle";
   en.textContent = m[2];
   el.appendChild(en);
+});
+</script>
+
+<script>
+/* open-first-part: 과목 소개 글을 보고 있으면 사이드바의 첫 번째 부를 펼쳐 둠 */
+document.addEventListener("DOMContentLoaded", function () {
+  var root = document.querySelector("#quarto-sidebar .sidebar-menu-container > ul > li");
+  if (!root || !root.querySelector(":scope > .sidebar-item-container > a.active")) return;
+  var label = root.querySelector(":scope > .depth1 > li > .sidebar-item-container > a.sidebar-item-text:not([href])");
+  if (!label) return;
+  var part = label.closest("li");
+  part.querySelector(":scope > ul").classList.add("show");
+  part.querySelectorAll(':scope > .sidebar-item-container > [data-bs-toggle="collapse"]').forEach(function (a) {
+    a.classList.remove("collapsed");
+    a.setAttribute("aria-expanded", "true");
+  });
 });
 </script>
 <script data-goatcounter="https://xkwhd1557.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
@@ -1294,6 +1606,15 @@ document.addEventListener("DOMContentLoaded", function () {
   <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../biz-econ/time-series/01-time-series-data/index.html" class="pagination-link" aria-label="1 시계열 데이터 첫걸음">
+        <span class="nav-page-text">1 시계열 데이터 첫걸음</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">

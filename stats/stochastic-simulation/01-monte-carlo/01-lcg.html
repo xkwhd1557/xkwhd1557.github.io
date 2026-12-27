@@ -85,7 +85,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-80faba0d91968c4d729cc309e4edd5f8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-a49f9dcd2cee84608714aac2541b67f9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -706,7 +706,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../stats/stochastic-simulation/index.html">확률적 시뮬레이션(Stochastic Simulation)</a></li><li class="breadcrumb-item"><a href="../../../stats/stochastic-simulation/01-monte-carlo/index.html">1 몬테카를로 시뮬레이션</a></li><li class="breadcrumb-item"><a href="../../../stats/stochastic-simulation/01-monte-carlo/01-lcg.html">1.1 선형 합동 생성기</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../stats/stochastic-simulation/index.html">확률적 시뮬레이션(Stochastic Simulation)</a></li><li class="breadcrumb-item"><a href="../../../stats/stochastic-simulation/01-monte-carlo/index.html">1부 난수와 몬테카를로의 기초</a></li><li class="breadcrumb-item"><a href="../../../stats/stochastic-simulation/01-monte-carlo/index.html">1 몬테카를로 시뮬레이션</a></li><li class="breadcrumb-item"><a href="../../../stats/stochastic-simulation/01-monte-carlo/01-lcg.html">1.1 선형 합동 생성기</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -737,13 +737,19 @@ window.Quarto = {
       <ul id="" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">1부 난수와 몬테카를로의 기초</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
             <a href="../../../stats/stochastic-simulation/01-monte-carlo/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-1-label">1 몬테카를로 시뮬레이션</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: 1 몬테카를로 시뮬레이션">
+ <span class="menu-text">1 몬테카를로 시뮬레이션</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="true" aria-label="Toggle section: 1 몬테카를로 시뮬레이션">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth2 show">  
+      <ul id="" class="collapse list-unstyled sidebar-section depth3 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../stats/stochastic-simulation/01-monte-carlo/01-lcg.html" class="sidebar-item-text sidebar-link active">
@@ -764,17 +770,76 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../stats/stochastic-simulation/01-monte-carlo/04-quasi-random.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1.4 고르게 찍으면 더 빠를까: 준난수와 불일치도</span></a>
+  <a href="../../../stats/stochastic-simulation/01-monte-carlo/04-monte-carlo-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.4 적중법에서 몬테카를로 적분으로</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../stats/stochastic-simulation/01-monte-carlo/05-randomized-qmc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1.5 무작위로 밀어서 오차 재기: 무작위화 준몬테카를로</span></a>
+  <a href="../../../stats/stochastic-simulation/01-monte-carlo/05-quasi-random.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.5 고르게 찍으면 더 빠를까: 준난수와 불일치도</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../stats/stochastic-simulation/01-monte-carlo/06-randomized-qmc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.6 무작위로 밀어서 오차 재기: 무작위화 준몬테카를로</span></a>
   </div>
 </li>
       </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../stats/stochastic-simulation/02-transformation-methods/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 역변환 샘플링</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="false" aria-label="Toggle section: 2 역변환 샘플링">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../stats/stochastic-simulation/02-transformation-methods/01-inverse-transform.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.1 역변환법과 일반화 역함수</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../stats/stochastic-simulation/02-transformation-methods/02-quantile-estimation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.2 경험 분위수와 분위수 추정</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../stats/stochastic-simulation/02-transformation-methods/03-discrete-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.3 이산분포의 시뮬레이션</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../stats/stochastic-simulation/02-transformation-methods/04-location-scale-truncation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.4 위치-척도족과 절단분포</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">2부 분산 감소와 중요도 샘플링</span></span>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">3부 민감도/최적값의 시뮬레이션</span></span>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">4부 마르코프 연쇄 몬테카를로(MCMC)</span></span>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">5부 공간과 시간 위의 확률 모형</span></span>
   </li>
       </ul>
   </li>
@@ -808,7 +873,7 @@ window.Quarto = {
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../stats/stochastic-simulation/index.html">확률적 시뮬레이션(Stochastic Simulation)</a></li><li class="breadcrumb-item"><a href="../../../stats/stochastic-simulation/01-monte-carlo/index.html">1 몬테카를로 시뮬레이션</a></li><li class="breadcrumb-item"><a href="../../../stats/stochastic-simulation/01-monte-carlo/01-lcg.html">1.1 선형 합동 생성기</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../stats/stochastic-simulation/index.html">확률적 시뮬레이션(Stochastic Simulation)</a></li><li class="breadcrumb-item"><a href="../../../stats/stochastic-simulation/01-monte-carlo/index.html">1부 난수와 몬테카를로의 기초</a></li><li class="breadcrumb-item"><a href="../../../stats/stochastic-simulation/01-monte-carlo/index.html">1 몬테카를로 시뮬레이션</a></li><li class="breadcrumb-item"><a href="../../../stats/stochastic-simulation/01-monte-carlo/01-lcg.html">1.1 선형 합동 생성기</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">1.1 선형 합동 생성기</h1>
 <p class="subtitle lead">균등난수는 어디서 오는가? 에 대한 하나의 답변</p>
@@ -845,22 +910,23 @@ window.Quarto = {
 
 <section id="들어가며" class="level2">
 <h2 class="anchored" data-anchor-id="들어가며">들어가며</h2>
-<p><a href="../../../stats/stochastic-simulation/01-monte-carlo/index.html">지난 글</a>에서는 무작위로 점을 찍어 원주율 <span class="math inline">\(\pi\)</span>를 구하고, 같은 아이디어로 정적분을 계산했습니다. 그런데 두 알고리즘을 다시 보면 첫 줄이 똑같습니다. “<strong><span class="math inline">\([0,1]\)</span> 위의 균등난수를 생성합니다.</strong>” 지난 글은 이 한 줄을 당연하게 넘어갔고, 글의 끝에서 “균등난수는 어디서 오는가?”라는 질문을 남겼습니다.</p>
+<p><a href="../../../stats/stochastic-simulation/01-monte-carlo/index.html">지난 글</a>에서는 무작위로 점을 찍어 원주율 <span class="math inline">\(\pi\)</span>를 구했습니다. 그런데 그 알고리즘의 첫 줄을 다시 보면 이렇게 적혀 있습니다. “<strong><span class="math inline">\([0,1]\)</span> 위의 균등난수를 생성합니다.</strong>” 지난 글은 이 한 줄을 당연하게 넘어갔고, 글의 끝에서 “균등난수는 어디서 오는가?”라는 질문을 남겼습니다.</p>
 <p><a href="../../../stats/stochastic-simulation/index.html">과목 소개 글</a>에서는 이 질문에 대해 비유로만 답했습니다. 컴퓨터의 유사 난수 생성기는 아주 긴 난수표 책을 들고 다니는 대신, 책갈피(상태)를 정해진 규칙에 따라 한 칸씩 옮기며 다음 숫자를 계산해 낸다는 것이었습니다. 이번 글에서는 그 “규칙”의 가장 고전적인 예인 <strong>선형 합동 생성기</strong>(linear congruential generator, LCG)를 실제로 살펴봅니다.</p>
 <p>참고로 LCG의 파라미터를 잘 고르는 문제는 정수론의 영역입니다. 이 글에서는 나머지 연산으로 LCG를 정의하는 데 필요한 만큼만 정수론을 쓰고, 긴 주기를 보장하는 조건은 결과 위주로 소개합니다. 이 글 이후로는 “<span class="math inline">\([0,1]\)</span> 위의 i.i.d. 균등난수를 얻을 수 있다”는 것을 주어진 사실로 두고, 그것을 이용해 무엇을 할 수 있는지에 집중합니다.</p>
 <p>그리고 선형 합동 생성기는 상당히 오래되어, 더이상 사용되지 않는 구시대의 산물입니다. 우리는 그냥 균등난수를 얻을 수 있다는 이론적 근거를 얻기 위한 하나의 예시로서만 선형 합동 생성기를 다룰 뿐임을 유의하셔야합니다.</p>
 </section>
 <section id="문제-상황-결정론적인-규칙으로-균등난수-흉내-내기" class="level2">
 <h2 class="anchored" data-anchor-id="문제-상황-결정론적인-규칙으로-균등난수-흉내-내기">문제 상황: 결정론적인 규칙으로 균등난수 흉내 내기</h2>
-<p>우리가 원하는 것은 서로 독립이고 모두 <span class="math inline">\(\mathrm{Unif}[0,1]\)</span>을 따르는 확률변수들 <span class="math inline">\(U_1, U_2, \ldots\)</span>의 <strong>실현값</strong>처럼 보이는 숫자 <span class="math inline">\(u_1, u_2, \ldots \in [0,1]\)</span>입니다. 그런데 <a href="../../../stats/stochastic-simulation/index.html">과목 소개 글</a>에서 이야기했듯이, 컴퓨터는 정해진 명령을 정해진 대로 수행하는 기계라서 진짜로 무작위인 숫자를 스스로 만들어 낼 수 없습니다.</p>
+<p>우리가 원하는 것은 서로 독립이고 모두 <span class="math inline">\(U(0,1)\)</span>을 따르는 확률변수들 <span class="math inline">\(U_1, U_2, \ldots\)</span>의 <strong>실현값</strong>처럼 보이는 숫자 <span class="math inline">\(u_1, u_2, \ldots \in [0,1]\)</span>입니다. 그런데 <a href="../../../stats/stochastic-simulation/index.html">과목 소개 글</a>에서 이야기했듯이, 컴퓨터는 정해진 명령을 정해진 대로 수행하는 기계라서 진짜로 무작위인 숫자를 스스로 만들어 낼 수 없습니다.</p>
 <p>그렇다면 타협이 필요합니다. 수열 자체는 <strong>완전히 결정론적인 규칙</strong>으로 만들되, 그 결과가 “i.i.d. 균등분포를 따르는 수열”이라고 봐도 이상할 것이 없을 만큼 그럴듯하게 만드는 것입니다. 이런 수를 <strong>유사 난수</strong>(pseudo-random number, PRN)라고 부릅니다. 말 그대로 난수와 유사한 무언가를 의미하는거죠. 이번 글의 질문은 이것입니다.</p>
 <blockquote class="blockquote">
 <p>아주 단순한 계산 규칙만으로, 균등분포를 흉내 내는 긴 수열을 어떻게 만들 수 있을까요?</p>
 </blockquote>
+<p>참고로 확률적 시뮬레이션 과목에서는 “난수”라는 표현을 자주 사용하는데요, 정확히는 당연히 유사 난수(PRN)로 부르는게 맞겠지만, 이를 크게 구분하지 않고 사용하도록 하겠습니다.</p>
 </section>
 <section id="접근-아이디어-시계-위의-점프" class="level2">
 <h2 class="anchored" data-anchor-id="접근-아이디어-시계-위의-점프">접근 아이디어: 시계 위의 점프</h2>
-<p>시곗바늘을 떠올려 봅시다. 시계에는 <span class="math inline">\(0\)</span>부터 <span class="math inline">\(m-1\)</span>까지 <span class="math inline">\(m\)</span>개의 칸이 있고, 바늘은 지금 칸에서 <strong>정해진 규칙에 따라</strong> 다음 칸으로 점프합니다. 다음 칸이 어디인지는 오직 지금 시계바늘이 위치한 칸에 의해 결정됩니다. 바늘이 서 있는 칸 <span class="math inline">\(j\in\{0,...,m-1\}\)</span>를 <span class="math inline">\(m\)</span>으로 나누면, 그 결과물은 <span class="math inline">\(\frac{j}{m} \in [0,1)\)</span>이 만족되는데, 이것을 난수로 쓰자는 것이 기본 아이디어입니다.</p>
+<p>시곗바늘을 떠올려 봅시다. 시계에는 <span class="math inline">\(0\)</span>부터 <span class="math inline">\(m-1\)</span>까지 <span class="math inline">\(m\)</span>개의 칸이 있고, 바늘은 지금 칸에서 <strong>정해진 규칙에 따라</strong> 다음 칸으로 점프합니다. 다음 칸이 어디인지는 오직 지금 시계바늘이 위치한 칸에 의해 결정됩니다. 바늘이 서 있는 칸 <span class="math inline">\(j\in\{0,...,m-1\}\)</span>를 <span class="math inline">\(m\)</span>으로 나누면, 그 결과물은 <span class="math inline">\(\frac{j}{m} \in [0,1)\)</span>이 만족되므로, 이 시계의 칸을 특정 규칙에 따라 우리가 느끼기에는 불규칙에 가까운 형태로 점프시킨 후, 저렇게 <span class="math inline">\(m\)</span>으로 나눈 값을 난수로 쓰자는 것이 기본 아이디어입니다.</p>
 <p>이 그림만으로도 중요한 사실 하나를 바로 알 수 있습니다. 칸은 <span class="math inline">\(m\)</span>개뿐이므로, 바늘이 <span class="math inline">\(m+1\)</span>번 서고 나면 적어도 한 칸은 두 번 밟게 됩니다(비둘기집 원리). 그리고 다음 칸은 지금 칸만으로 결정되므로, 한 번 밟았던 칸으로 돌아온 순간부터는 <strong>이전과 똑같은 경로가 그대로 반복</strong>됩니다. 즉 이런 방식으로 만든 수열은 언젠가 반드시 되풀이되며, 반복 없이 나올 수 있는 숫자는 많아야 <span class="math inline">\(m\)</span>개입니다. 반복 자체는 피할 수 없으니, 우리가 할 수 있는 일은 다음과 같습니다.</p>
 <ul>
 <li>시계의 칸 수 <span class="math inline">\(m\)</span>을 아주 크게 잡습니다.</li>
@@ -870,9 +936,9 @@ window.Quarto = {
 <p><img src="figures/lcg-clock.png" class="img-fluid" alt="세 개의 원형 시계 그림. 왼쪽은 7칸 시계에서 3칸씩 더하며 0, 3, 6, 2, 5, 1, 4를 거쳐 0으로 돌아오며 모든 칸을 방문한다. 가운데는 6칸 시계에서 2칸씩 더하며 0, 2, 4만 방문하고 1, 3, 5는 방문하지 않는다. 오른쪽은 7칸 시계에서 3배씩 곱하며 1, 3, 2, 6, 4, 5를 거쳐 1로 돌아오며 0을 제외한 모든 칸을 방문한다."></p>
 <p>위 그림은 점프 규칙에 따라 결과가 얼마나 달라지는지 보여 줍니다.</p>
 <ul>
-<li><strong>(가)</strong> 7칸 시계에서 0에서 출발해 매번 3칸씩 앞으로 갑니다. 결과가 6을 넘으면 7을 빼 줍니다(예: <span class="math inline">\(6 + 3 = 9 \to 9 - 7 = 2\)</span>). 이렇게 하면 <span class="math inline">\(0, 3, 6, 2, 5, 1, 4\)</span>를 거쳐 모든 칸을 다 밟고 <span class="math inline">\(0\)</span>으로 돌아옵니다.</li>
-<li><strong>(나)</strong> 6칸 시계에서 0에서 출발해 매번 2칸씩 앞으로 갑니다. 결과가 5를 넘으면 6을 빼 줍니다(예: <span class="math inline">\(4 + 2 = 6 \to 6 - 6 = 0\)</span>). 이 경우에는 <span class="math inline">\(0, 2, 4\)</span>만 맴돌고, <span class="math inline">\(1, 3, 5\)</span>는 한 번도 밟지 못합니다.</li>
-<li><strong>(다)</strong> 7칸 시계에서 1에서 출발해 매번 3을 곱한 뒤, 7로 나눈 나머지 칸으로 이동합니다(예: <span class="math inline">\(3 \times 3 = 9 \to 9 \bmod 7 = 2\)</span>). 이렇게 하면 <span class="math inline">\(1, 3, 2, 6, 4, 5\)</span>를 거쳐 <span class="math inline">\(1\)</span>로 돌아오며, <span class="math inline">\(0\)</span>을 제외한 모든 칸을 거칩니다.</li>
+<li><strong>(가)</strong> 7칸 시계에서 0에서 출발해 매번 3칸씩 앞으로 갑니다. 결과가 6을 넘으면 7을 빼 줍니다(예: <span class="math inline">\(6 + 3 = 9 \to 9 - 7 = 2\)</span>). 이렇게 하면 <span class="math inline">\(0, 3, 6, 2, 5, 1, 4\)</span>를 거쳐 모든 칸을 다 밟고 <span class="math inline">\(0\)</span>으로 돌아옵니다. 즉, 이 시계로는 <span class="math inline">\(0, \frac{3}{7}, \frac{6}{7}, \frac{2}{7}, \frac{5}{7}, \frac{1}{7}, \frac{4}{7} \in [0,1]\)</span>이 반복적으로 생성됩니다.</li>
+<li><strong>(나)</strong> 6칸 시계에서 0에서 출발해 매번 2칸씩 앞으로 갑니다. 결과가 5를 넘으면 6을 빼 줍니다(예: <span class="math inline">\(4 + 2 = 6 \to 6 - 6 = 0\)</span>). 이 경우에는 <span class="math inline">\(0, 2, 4\)</span>만 맴돌고, <span class="math inline">\(1, 3, 5\)</span>는 한 번도 밟지 못합니다. 따라서 <span class="math inline">\(0, \frac{2}{6}, \frac{4}{6}\)</span>이 생성됩니다.</li>
+<li><strong>(다)</strong> 7칸 시계에서 1에서 출발해 매번 3을 곱한 뒤, 7로 나눈 나머지 칸으로 이동합니다(예: <span class="math inline">\(3 \times 3 = 9 \to 9 \bmod 7 = 2\)</span>). 이렇게 하면 <span class="math inline">\(1, 3, 2, 6, 4, 5\)</span>를 거쳐 <span class="math inline">\(1\)</span>로 돌아오며, <span class="math inline">\(0\)</span>을 제외한 모든 칸을 거칩니다. 이 경우에는 <span class="math inline">\(\frac{1}{7}, \frac{3}{7}, \frac{2}{7}, \frac{6}{7}, \frac{4}{7}, \frac{5}{7}\)</span>이 생성됩니다.</li>
 </ul>
 <p>이 차이가 어디서 오는지 정확히 말하려면 먼저 “시계 위의 계산”을 수학적으로 정의해야 합니다.</p>
 </section>
@@ -913,8 +979,9 @@ window.Quarto = {
 </div>
 </div>
 <p><span class="math inline">\(a\)</span>를 <strong>곱수</strong>(multiplier), <span class="math inline">\(c\)</span>를 <strong>증분</strong>(increment), <span class="math inline">\(m\)</span>을 <strong>법</strong>(modulus)이라고 부릅니다. <span class="math inline">\(z_k\)</span>는 결국 어떤 수를 <span class="math inline">\(m\)</span>으로 나눈 나머지가 되므로, 항상 <span class="math inline">\(z_k \in \{0, 1, \ldots, m-1\}\)</span>이고, 따라서 <span class="math inline">\(u_k \in [0, 1)\)</span>입니다. 고전적인 파라미터 선택으로는 <span class="math inline">\(m = 2^{31} - 1\)</span>, <span class="math inline">\(a = 16807\)</span>, <span class="math inline">\(c = 0\)</span>이 있는데, 이 선택은 뒤에서 다시 살펴보겠습니다.</p>
-<p>여기서 시드 <span class="math inline">\(z_0\)</span>이 바로 <a href="../../../stats/stochastic-simulation/index.html">과목 소개 글</a>에서 이야기한 “첫 책갈피의 위치”입니다. 같은 시드를 넣으면 <span class="math inline">\(z_1, z_2, \ldots\)</span>가 똑같이 계산되므로 같은 수열이 나오고, 이것이 시드를 고정하면 결과가 재현되는 이유입니다. 파이썬에서 <code>numpy.random.rand(n)</code>으로 균등난수 <span class="math inline">\(n\)</span>개를 만들고 <code>numpy.random.seed(...)</code>로 시작점을 고정하는 것도 같은 원리입니다. NumPy의 기본 생성기는 LCG보다 훨씬 정교하지만, “상태를 정해진 규칙으로 갱신한다”는 구조는 같습니다.</p>
-<p>결국 우리가 i.i.d. 균등난수라고 부르며 쓰는 수열은 <strong>실제로는 완전히 결정론적인 수열</strong>입니다. 이 수열이 얼마나 오래 반복되지 않는지를 재는 양이 주기입니다.</p>
+<p>여기서 시드 <span class="math inline">\(z_0\)</span>이 바로 <a href="../../../stats/stochastic-simulation/index.html">과목 소개 글</a>에서 이야기한 “첫 책갈피의 위치”입니다. 같은 시드를 넣으면 <span class="math inline">\(z_1, z_2, \ldots\)</span>가 똑같이 계산되므로 같은 수열이 나오고, 이것이 시드를 고정하면 결과가 재현되는 이유입니다. 파이썬에서 <code>numpy.random.rand(n)</code>으로 균등난수 <span class="math inline">\(n\)</span>개를 만들고 <code>numpy.random.seed(...)</code>로 시작점을 고정하는 것도 같은 원리입니다. NumPy의 기본 생성기는 LCG보다 훨씬 정교하지만, “상태(다음 난수)를 정해진 규칙(곱수, 증분, 법, 그리고 사용자로부터 입력받는 시드 <span class="math inline">\(z_0\)</span>)으로 갱신한다”는 구조는 같습니다.</p>
+<p>결국 우리가 i.i.d. 균등난수라고 부르며 쓰는 수열은 <strong>실제로는 완전히 결정론적인 수열</strong>입니다.</p>
+<p>LCG는 위에서 설명한 시계 위의 점프의 아이디어를 사용하므로, 항상 주기적입니다. 언제나 특정 값들을 반복하는 형태가 된다는거에요. 우리는 수열이 얼마나 오래 반복되지는를 주기라는 개념으로 정의하여 측정합니다.</p>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1247,6 +1314,22 @@ document.addEventListener("DOMContentLoaded", function () {
   en.className = "menu-subtitle";
   en.textContent = m[2];
   el.appendChild(en);
+});
+</script>
+
+<script>
+/* open-first-part: 과목 소개 글을 보고 있으면 사이드바의 첫 번째 부를 펼쳐 둠 */
+document.addEventListener("DOMContentLoaded", function () {
+  var root = document.querySelector("#quarto-sidebar .sidebar-menu-container > ul > li");
+  if (!root || !root.querySelector(":scope > .sidebar-item-container > a.active")) return;
+  var label = root.querySelector(":scope > .depth1 > li > .sidebar-item-container > a.sidebar-item-text:not([href])");
+  if (!label) return;
+  var part = label.closest("li");
+  part.querySelector(":scope > ul").classList.add("show");
+  part.querySelectorAll(':scope > .sidebar-item-container > [data-bs-toggle="collapse"]').forEach(function (a) {
+    a.classList.remove("collapsed");
+    a.setAttribute("aria-expanded", "true");
+  });
 });
 </script>
 <script data-goatcounter="https://xkwhd1557.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>

@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-80faba0d91968c4d729cc309e4edd5f8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a49f9dcd2cee84608714aac2541b67f9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -785,6 +785,22 @@ document.addEventListener("DOMContentLoaded", function () {
   en.className = "menu-subtitle";
   en.textContent = m[2];
   el.appendChild(en);
+});
+</script>
+
+<script>
+/* open-first-part: 과목 소개 글을 보고 있으면 사이드바의 첫 번째 부를 펼쳐 둠 */
+document.addEventListener("DOMContentLoaded", function () {
+  var root = document.querySelector("#quarto-sidebar .sidebar-menu-container > ul > li");
+  if (!root || !root.querySelector(":scope > .sidebar-item-container > a.active")) return;
+  var label = root.querySelector(":scope > .depth1 > li > .sidebar-item-container > a.sidebar-item-text:not([href])");
+  if (!label) return;
+  var part = label.closest("li");
+  part.querySelector(":scope > ul").classList.add("show");
+  part.querySelectorAll(':scope > .sidebar-item-container > [data-bs-toggle="collapse"]').forEach(function (a) {
+    a.classList.remove("collapsed");
+    a.setAttribute("aria-expanded", "true");
+  });
 });
 </script>
 <script data-goatcounter="https://xkwhd1557.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>

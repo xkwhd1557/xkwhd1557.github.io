@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-11-30">
+<meta name="description" content="여집합과 가산 합집합에 닫힌 집합족인 σ-대수를 정의하고, 주어진 집합들을 포함하는 가장 작은 σ-대수를 만듭니다. 보렐 σ-대수와 구간·반직선 생성자, 역상 σ-대수, 앞으로 계속 쓰일 좋은 집합 원리를 다룹니다.">
+
+<title>1.2 σ-대수와 생성된 σ-대수 – Study Archive</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../stats/measure-prob/01-sigma-algebras-and-measures/03-measures.html" rel="next">
+<link href="../../../stats/measure-prob/01-sigma-algebras-and-measures/01-measure-problem.html" rel="prev">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-a49f9dcd2cee84608714aac2541b67f9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="1.2 σ-대수와 생성된 σ-대수 – Study Archive">
+<meta property="og:description" content="여집합과 가산 합집합에 닫힌 집합족인 σ-대수를 정의하고, 주어진 집합들을 포함하는 가장 작은 σ-대수를 만듭니다. 보렐 σ-대수와 구간·반직선 생성자, 역상 σ-대수, 앞으로 계속 쓰일 좋은 집합 원리를 다룹니다.">
+<meta property="og:site_name" content="Study Archive">
+<meta name="twitter:title" content="1.2 σ-대수와 생성된 σ-대수 – Study Archive">
+<meta name="twitter:description" content="여집합과 가산 합집합에 닫힌 집합족인 σ-대수를 정의하고, 주어진 집합들을 포함하는 가장 작은 σ-대수를 만듭니다. 보렐 σ-대수와 구간·반직선 생성자, 역상 σ-대수, 앞으로 계속 쓰일 좋은 집합 원리를 다룹니다.">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Study Archive</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../articles/index.html"> 
+<span class="menu-text">일반 아티클</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">수학</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-">    
+        <li>
+    <a class="dropdown-item" href="../../../math/index.html">
+ <span class="dropdown-text">📋 수학 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../math/math-intro/index.html">
+ <span class="dropdown-text">대학 수학 입문</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/analysis/index.html">
+ <span class="dropdown-text">해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/linear-algebra/index.html">
+ <span class="dropdown-text">선형대수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/discrete-math/index.html">
+ <span class="dropdown-text">이산수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/math-programming/index.html">
+ <span class="dropdown-text">수학적 프로그래밍 (Python)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/latex/index.html">
+ <span class="dropdown-text">LaTeX</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/scientific-writing/index.html">
+ <span class="dropdown-text">수학 학술 논문 작성법</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/math-toolkit/index.html">
+ <span class="dropdown-text">수학 계산 툴킷</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 수학 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../math/complex-analysis/index.html">
+ <span class="dropdown-text">복소해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/ode/index.html">
+ <span class="dropdown-text">상미분방정식</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/dynamical-systems/index.html">
+ <span class="dropdown-text">동적 시스템</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/measure-theory/index.html">
+ <span class="dropdown-text">측도론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/pde-intro/index.html">
+ <span class="dropdown-text">기초 편미분방정식</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/general-topology/index.html">
+ <span class="dropdown-text">일반위상수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/algebra/index.html">
+ <span class="dropdown-text">대수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/number-theory/index.html">
+ <span class="dropdown-text">정수론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/geometry/index.html">
+ <span class="dropdown-text">기하학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/mathematical-logic/index.html">
+ <span class="dropdown-text">수리논리학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/set-theory/index.html">
+ <span class="dropdown-text">공리적 집합론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/numerical-methods/index.html">
+ <span class="dropdown-text">수치적 방법론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/optimization/index.html">
+ <span class="dropdown-text">수학적 최적화</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../math/functional-analysis/index.html">
+ <span class="dropdown-text">함수해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/topological-vector-spaces/index.html">
+ <span class="dropdown-text">위상벡터공간론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/pde-advanced/index.html">
+ <span class="dropdown-text">편미분방정식</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/manifold-analysis/index.html">
+ <span class="dropdown-text">다양체 해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/rkhs/index.html">
+ <span class="dropdown-text">RKHS 이론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/differential-geometry/index.html">
+ <span class="dropdown-text">미분기하학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/numerical-ode/index.html">
+ <span class="dropdown-text">수치적 상미분방정식</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/scientific-computing/index.html">
+ <span class="dropdown-text">과학계산</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/inverse-problems/index.html">
+ <span class="dropdown-text">역문제</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--1" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">확률과 통계</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--1">    
+        <li>
+    <a class="dropdown-item" href="../../../stats/index.html">
+ <span class="dropdown-text">📋 확률과 통계 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../stats/prob-theory/index.html">
+ <span class="dropdown-text">기초 확률론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/basic-stats/index.html">
+ <span class="dropdown-text">기초 통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/linear-models/index.html">
+ <span class="dropdown-text">기초 선형 모델</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stat-programming/index.html">
+ <span class="dropdown-text">통계적 프로그래밍</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../stats/measure-prob/index.html">
+ <span class="dropdown-text">측도론적 확률론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stochastic-convergence/index.html">
+ <span class="dropdown-text">확률적 수렴과 오차 분석</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stochastic-processes/index.html">
+ <span class="dropdown-text">확률과정론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/math-stats/index.html">
+ <span class="dropdown-text">수리통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stochastic-simulation/index.html">
+ <span class="dropdown-text">확률적 시뮬레이션</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/actuarial-math/index.html">
+ <span class="dropdown-text">보험수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/prob-toolkit/index.html">
+ <span class="dropdown-text">확률 계산 툴킷</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../stats/stochastic-calculus/index.html">
+ <span class="dropdown-text">확률해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/markov-processes/index.html">
+ <span class="dropdown-text">마르코프 프로세스</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/diffusion-models/index.html">
+ <span class="dropdown-text">디퓨전 모델</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/gaussian-processes/index.html">
+ <span class="dropdown-text">가우시안 프로세스</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/non-euclidean-stats/index.html">
+ <span class="dropdown-text">비유클리드 통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stats-for-stoch-proc/index.html">
+ <span class="dropdown-text">확률과정의 통계추론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/nonparametric-stats/index.html">
+ <span class="dropdown-text">비모수 통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/topological-data-analysis/index.html">
+ <span class="dropdown-text">위상수학적 데이터 분석</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/statistical-learning-theory/index.html">
+ <span class="dropdown-text">통계적 학습 이론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/statistical-inverse-problems/index.html">
+ <span class="dropdown-text">통계적 역문제</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/statistical-modelling/index.html">
+ <span class="dropdown-text">통계적 모델링</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/asymptotic-statistics/index.html">
+ <span class="dropdown-text">점근 통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/time-series-foundations/index.html">
+ <span class="dropdown-text">시계열 분석의 통계적 기초</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--2" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">컴퓨터 공학</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--2">    
+        <li>
+    <a class="dropdown-item" href="../../../cs/index.html">
+ <span class="dropdown-text">📋 컴퓨터 공학 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../cs/cs-intro/index.html">
+ <span class="dropdown-text">컴퓨터 과학 원론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../cs/c-programming/index.html">
+ <span class="dropdown-text">C언어</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../cs/algorithms-data-structures/index.html">
+ <span class="dropdown-text">알고리즘과 자료구조</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../cs/theoretical-cs/index.html">
+ <span class="dropdown-text">이론 컴퓨터과학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../cs/database-systems/index.html">
+ <span class="dropdown-text">데이터베이스 시스템</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../cs/formal-systems/index.html">
+ <span class="dropdown-text">형식 시스템</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../cs/advanced/index.html">
+ <span class="dropdown-text">심화 과정 (준비 중)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-ai" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">데이터 사이언스·AI</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-ai">    
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/index.html">
+ <span class="dropdown-text">📋 데이터 사이언스·AI 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/ds-intro/index.html">
+ <span class="dropdown-text">데이터 사이언스 개론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/ds-society/index.html">
+ <span class="dropdown-text">데이터 사이언스와 사회</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/ai-math-intro/index.html">
+ <span class="dropdown-text">고등학교 인공지능 수학</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/numerical-optimization/index.html">
+ <span class="dropdown-text">수치적 방법론과 최적화</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/machine-learning/index.html">
+ <span class="dropdown-text">머신러닝</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/deep-learning-cv/index.html">
+ <span class="dropdown-text">딥러닝과 컴퓨터 비전</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/ai-intro/index.html">
+ <span class="dropdown-text">인공지능 원론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/data-analysis-inference/index.html">
+ <span class="dropdown-text">수리적 데이터 분석과 통계적 추론</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/statistical-foundations/index.html">
+ <span class="dropdown-text">데이터 사이언스의 통계적 기초</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/mathematical-foundations/index.html">
+ <span class="dropdown-text">머신러닝의 수리적 기초</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/advanced-linear-algebra/index.html">
+ <span class="dropdown-text">데이터 사이언스를 위한 선형대수학</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--3" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">경영/경제</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--3">    
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/index.html">
+ <span class="dropdown-text">📋 경영/경제 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/biz-intro/index.html">
+ <span class="dropdown-text">경영학 원론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/econ-intro/index.html">
+ <span class="dropdown-text">경제학 원론</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/accounting/index.html">
+ <span class="dropdown-text">회계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/production-logistics/index.html">
+ <span class="dropdown-text">생산물류관리</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/decision-theory/index.html">
+ <span class="dropdown-text">의사결정론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/microeconomics/index.html">
+ <span class="dropdown-text">미시경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/macroeconomics/index.html">
+ <span class="dropdown-text">거시경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/finance-investment/index.html">
+ <span class="dropdown-text">재무와 투자론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/monetary-economics/index.html">
+ <span class="dropdown-text">화폐금융론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/labor-economics/index.html">
+ <span class="dropdown-text">노동경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/game-theory/index.html">
+ <span class="dropdown-text">게임이론 개론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/supply-chain/index.html">
+ <span class="dropdown-text">공급망 관리 (SCM)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/market-research/index.html">
+ <span class="dropdown-text">시장조사론의 기초</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/time-series/index.html">
+ <span class="dropdown-text">시계열 분석</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/econometrics/index.html">
+ <span class="dropdown-text">계량경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/insurance-economics/index.html">
+ <span class="dropdown-text">보험경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/quantitative-risk/index.html">
+ <span class="dropdown-text">계량 리스크 관리</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/corporate-finance/index.html">
+ <span class="dropdown-text">기업재무론</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--4" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">의학통계·바이오메트리</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--4">    
+        <li>
+    <a class="dropdown-item" href="../../../biostat/index.html">
+ <span class="dropdown-text">📋 의학통계·바이오메트리 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biostat/biostat-intro/index.html">
+ <span class="dropdown-text">의학통계학 개론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biostat/epidemiology/index.html">
+ <span class="dropdown-text">역학 연구방법론</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biostat/clinical-trials/index.html">
+ <span class="dropdown-text">임상시험 통계방법론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biostat/survival-analysis/index.html">
+ <span class="dropdown-text">생존분석</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biostat/bioinformatics/index.html">
+ <span class="dropdown-text">생물정보통계학</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biostat/causal-inference/index.html">
+ <span class="dropdown-text">인과추론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biostat/longitudinal-data/index.html">
+ <span class="dropdown-text">종단적 데이터 분석</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-language" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">🌐 Language</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-language">    
+        <li>
+    <a class="dropdown-item" href="../../../index.html">
+ <span class="dropdown-text">한국어 (KO)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../lang/en-coming-soon.html">
+ <span class="dropdown-text">English (EN)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../lang/de-coming-soon.html">
+ <span class="dropdown-text">Deutsch (DE)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/xkwhd1557/xkwhd1557.github.io"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../stats/measure-prob/index.html">측도론적 확률론(Measure-Theoretic Probability)</a></li><li class="breadcrumb-item"><a href="../../../stats/measure-prob/01-sigma-algebras-and-measures/index.html">1부 측도와 적분</a></li><li class="breadcrumb-item"><a href="../../../stats/measure-prob/01-sigma-algebras-and-measures/index.html">1 σ-대수와 측도</a></li><li class="breadcrumb-item"><a href="../../../stats/measure-prob/01-sigma-algebras-and-measures/02-sigma-algebras.html">1.2 σ-대수와 생성된 σ-대수</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../stats/measure-prob/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">측도론적 확률론(Measure-Theoretic Probability)</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="true" aria-label="Toggle section: 측도론적 확률론(Measure-Theoretic Probability)">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">1부 측도와 적분</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../stats/measure-prob/01-sigma-algebras-and-measures/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 σ-대수와 측도</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="true" aria-label="Toggle section: 1 σ-대수와 측도">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth3 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../stats/measure-prob/01-sigma-algebras-and-measures/01-measure-problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.1 측도 문제</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../stats/measure-prob/01-sigma-algebras-and-measures/02-sigma-algebras.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">1.2 σ-대수와 생성된 σ-대수</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../stats/measure-prob/01-sigma-algebras-and-measures/03-measures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.3 측도와 그 성질</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../stats/measure-prob/01-sigma-algebras-and-measures/04-dynkin-uniqueness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.4 π-λ 정리와 측도의 유일성</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">2부 확률공간과 확률변수</span></span>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">3부 극한정리</span></span>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">4부 조건부 기대값과 마틴게일</span></span>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">5부 마르코프 연쇄와 확률과정</span></span>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#들어가며" id="toc-들어가며" class="nav-link active" data-scroll-target="#들어가며">들어가며</a></li>
+  <li><a href="#σ-대수" id="toc-σ-대수" class="nav-link" data-scroll-target="#σ-대수">σ-대수</a></li>
+  <li><a href="#원하는-집합을-모두-담는-가장-작은-σ-대수" id="toc-원하는-집합을-모두-담는-가장-작은-σ-대수" class="nav-link" data-scroll-target="#원하는-집합을-모두-담는-가장-작은-σ-대수">원하는 집합을 모두 담는 가장 작은 σ-대수</a>
+  <ul class="collapse">
+  <li><a href="#유한-집합에서-직접-만들어-보기" id="toc-유한-집합에서-직접-만들어-보기" class="nav-link" data-scroll-target="#유한-집합에서-직접-만들어-보기">유한 집합에서 직접 만들어 보기</a></li>
+  <li><a href="#한-점-집합들이-생성하는-σ-대수" id="toc-한-점-집합들이-생성하는-σ-대수" class="nav-link" data-scroll-target="#한-점-집합들이-생성하는-σ-대수">한 점 집합들이 생성하는 σ-대수</a></li>
+  </ul></li>
+  <li><a href="#보렐-σ-대수" id="toc-보렐-σ-대수" class="nav-link" data-scroll-target="#보렐-σ-대수">보렐 σ-대수</a></li>
+  <li><a href="#역상으로-만드는-σ-대수" id="toc-역상으로-만드는-σ-대수" class="nav-link" data-scroll-target="#역상으로-만드는-σ-대수">역상으로 만드는 σ-대수</a></li>
+  <li><a href="#좋은-집합-원리" id="toc-좋은-집합-원리" class="nav-link" data-scroll-target="#좋은-집합-원리">좋은 집합 원리</a></li>
+  <li><a href="#정리" id="toc-정리" class="nav-link" data-scroll-target="#정리">정리</a>
+  <ul class="collapse">
+  <li><a href="#연결되는-개념" id="toc-연결되는-개념" class="nav-link" data-scroll-target="#연결되는-개념">연결되는 개념</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../stats/measure-prob/index.html">측도론적 확률론(Measure-Theoretic Probability)</a></li><li class="breadcrumb-item"><a href="../../../stats/measure-prob/01-sigma-algebras-and-measures/index.html">1부 측도와 적분</a></li><li class="breadcrumb-item"><a href="../../../stats/measure-prob/01-sigma-algebras-and-measures/index.html">1 σ-대수와 측도</a></li><li class="breadcrumb-item"><a href="../../../stats/measure-prob/01-sigma-algebras-and-measures/02-sigma-algebras.html">1.2 σ-대수와 생성된 σ-대수</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">1.2 σ-대수와 생성된 σ-대수</h1>
+<p class="subtitle lead">1장 σ-대수와 측도 · 잴 수 있는 집합들의 모임</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">확률과 통계</div>
+    <div class="quarto-category">측도론적 확률론</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    여집합과 가산 합집합에 닫힌 집합족인 σ-대수를 정의하고, 주어진 집합들을 포함하는 가장 작은 σ-대수를 만듭니다. 보렐 σ-대수와 구간·반직선 생성자, 역상 σ-대수, 앞으로 계속 쓰일 좋은 집합 원리를 다룹니다.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">November 30, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="들어가며" class="level2">
+<h2 class="anchored" data-anchor-id="들어가며">들어가며</h2>
+<p><a href="../../../stats/measure-prob/01-sigma-algebras-and-measures/01-measure-problem.html">1.1</a>에서 우리는 길이에 기대하는 성질을 모두 지키면서 실수의 <strong>모든</strong> 부분집합을 잴 수는 없다는 것을 보았습니다. 그래서 잴 수 있는 집합의 범위를 제한하기로 했고, 그 범위가 적어도 갖춰야 할 조건으로 세 가지를 꼽았습니다. 전체 공간을 포함할 것, 여집합을 취해도 빠져나가지 않을 것, 가산 개를 합해도 빠져나가지 않을 것.</p>
+<p>이번 글에서는 이 조건을 정확한 정의로 옮깁니다. 그다음 두 가지 질문에 답합니다.</p>
+<ul>
+<li>구간처럼 <strong>반드시 잴 수 있어야 하는 집합들</strong>이 정해져 있을 때, 그것들을 모두 포함하는 σ-대수를 어떻게 만들 수 있을까요? 그리고 그렇게 만든 σ-대수에는 어떤 집합들이 들어 있을까요?</li>
+<li>어떤 집합족의 모든 집합이 원하는 성질을 갖는다는 것을 보이고 싶은데, 그 집합족의 원소를 하나하나 그려 볼 수조차 없다면 어떻게 해야 할까요?</li>
+</ul>
+<p>두 번째 질문에 대한 답인 <strong>좋은 집합 원리</strong>는 앞으로 이 과목에서 가장 자주 쓰는 증명 기법이 됩니다.</p>
+<p>이 글에서 <span class="math inline">\(\Omega\)</span>는 항상 공집합이 아닌 집합이고, <span class="math inline">\(\Omega\)</span>의 부분집합들의 모임 <span class="math inline">\(\mathcal{M} \subset \mathcal{P}(\Omega)\)</span>를 <strong>집합족</strong>(set system)이라고 부릅니다. <span class="math inline">\(A^c := \Omega \setminus A\)</span>는 <span class="math inline">\(\Omega\)</span>에 대한 여집합입니다.</p>
+</section>
+<section id="σ-대수" class="level2">
+<h2 class="anchored" data-anchor-id="σ-대수">σ-대수</h2>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>정의 1.2.1 (σ-대수)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>집합족 <span class="math inline">\(\mathcal{A} \subset \mathcal{P}(\Omega)\)</span>가 다음을 만족하면 <span class="math inline">\(\Omega\)</span> 위의 <strong>σ-대수</strong>(σ-algebra)라고 합니다.</p>
+<ol type="1">
+<li><span class="math inline">\(\Omega \in \mathcal{A}\)</span>,</li>
+<li><span class="math inline">\(A \in \mathcal{A}\)</span>이면 <span class="math inline">\(A^c \in \mathcal{A}\)</span> (여집합에 닫혀 있음),</li>
+<li><span class="math inline">\(A_1, A_2, \ldots \in \mathcal{A}\)</span>이면 <span class="math inline">\(\bigcup_{i=1}^\infty A_i \in \mathcal{A}\)</span> (가산 합집합에 닫혀 있음).</li>
+</ol>
+<p>이때 <span class="math inline">\(\mathcal{A}\)</span>의 원소를 <strong>가측집합</strong>(measurable set)이라 하고, 순서쌍 <span class="math inline">\((\Omega, \mathcal{A})\)</span>를 <strong>가측공간</strong>(measurable space)이라고 합니다.</p>
+</div>
+</div>
+<p>세 번째 조건을 유한 개의 합집합으로만 약하게 하면 다음 개념이 됩니다.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>정의 1.2.2 (대수)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>집합족 <span class="math inline">\(\mathcal{A} \subset \mathcal{P}(\Omega)\)</span>가 다음을 만족하면 <span class="math inline">\(\Omega\)</span> 위의 <strong>대수</strong>(algebra)라고 합니다.</p>
+<ol type="1">
+<li><span class="math inline">\(\Omega \in \mathcal{A}\)</span>,</li>
+<li><span class="math inline">\(A \in \mathcal{A}\)</span>이면 <span class="math inline">\(A^c \in \mathcal{A}\)</span>,</li>
+<li><span class="math inline">\(A_1, \ldots, A_n \in \mathcal{A}\)</span>이면 <span class="math inline">\(\bigcup_{i=1}^n A_i \in \mathcal{A}\)</span>.</li>
+</ol>
+</div>
+</div>
+<p>정의에는 여집합과 합집합만 들어 있지만, 드모르간 법칙 덕분에 교집합과 차집합도 자동으로 따라옵니다.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>정리 1.2.3 (σ-대수의 기본 성질)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\mathcal{A}\)</span>가 <span class="math inline">\(\Omega\)</span> 위의 σ-대수이고 <span class="math inline">\(A, B, A_1, A_2, \ldots \in \mathcal{A}\)</span>라고 합시다. 그러면</p>
+<ol type="1">
+<li><span class="math inline">\(\varnothing \in \mathcal{A}\)</span>,</li>
+<li><span class="math inline">\(A_1 \cup \cdots \cup A_n \in \mathcal{A}\)</span>, 특히 모든 σ-대수는 대수입니다,</li>
+<li><span class="math inline">\(\bigcap_{i=1}^\infty A_i \in \mathcal{A}\)</span>이고 <span class="math inline">\(A_1 \cap \cdots \cap A_n \in \mathcal{A}\)</span>,</li>
+<li><span class="math inline">\(A \setminus B \in \mathcal{A}\)</span>이고 <span class="math inline">\(A \,\triangle\, B := (A \setminus B) \cup (B \setminus A) \in \mathcal{A}\)</span>.</li>
+</ol>
+<p>대수에 대해서는 1, 2와 유한 교집합, 4가 성립합니다.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>증명
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><span class="math inline">\(\varnothing = \Omega^c\)</span>입니다.</li>
+<li><span class="math inline">\(A_{n+1} = A_{n+2} = \cdots = \varnothing\)</span>으로 두면 <span class="math inline">\(A_1 \cup \cdots \cup A_n = \bigcup_{i=1}^\infty A_i \in \mathcal{A}\)</span>입니다.</li>
+<li>드모르간 법칙에 의해 <span class="math inline">\(\bigcap_i A_i = \big(\bigcup_i A_i^c\big)^c\)</span>이고, 오른쪽은 여집합과 가산 합집합만으로 만들어졌습니다. 유한 교집합도 마찬가지입니다.</li>
+<li><span class="math inline">\(A \setminus B = A \cap B^c\)</span>이므로 3에 의해 <span class="math inline">\(\mathcal{A}\)</span>에 속하고, 대칭차는 그런 두 집합의 합집합입니다.</li>
+</ol>
+<p>대수의 경우에는 같은 논증을 유한 개의 집합에만 쓰면 됩니다.</p>
+</div>
+</div>
+</div>
+<p>즉 σ-대수는 <strong>가산 번의 집합 연산을 아무렇게나 해도 빠져나갈 수 없는</strong> 집합족입니다. 가측집합들로 합집합, 교집합, 여집합, 차집합을 가산 번 취하면 그 결과도 가측집합입니다. 유한 번이 아니라 가산 번이라는 점이 중요합니다. 1.1에서 이야기했듯 우리는 극한을 다루고 싶고, 극한은 무한히 많은 단계를 거쳐야 얻어지기 때문입니다.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>예제 1.2.4 (σ-대수의 기본적인 예)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><span class="math inline">\(\{\varnothing, \Omega\}\)</span>는 가장 작은 σ-대수입니다. 이 σ-대수로는 “아무것도 아닌 것”과 “전부”만 잴 수 있습니다.</li>
+<li>멱집합 <span class="math inline">\(\mathcal{P}(\Omega)\)</span>는 가장 큰 σ-대수입니다. 1.1에서 보았듯 <span class="math inline">\(\Omega = \mathbb{R}\)</span>일 때는 너무 커서 길이를 줄 수 없습니다.</li>
+<li><span class="math inline">\(A \subset \Omega\)</span> 하나에 대해 <span class="math inline">\(\{\varnothing, A, A^c, \Omega\}\)</span>는 σ-대수입니다. <span class="math inline">\(A\)</span>를 잴 수 있으려면 최소한 이만큼은 있어야 합니다.</li>
+<li><span class="math inline">\(\{A \subset \Omega \mid A\)</span> 또는 <span class="math inline">\(A^c\)</span>가 가산집합<span class="math inline">\(\}\)</span>은 σ-대수입니다. 여집합에 닫혀 있는 것은 정의에서 바로 보입니다. 가산 합집합에 대해서는, <span class="math inline">\(A_i\)</span>가 모두 가산이면 합집합도 가산이고, 어떤 <span class="math inline">\(A_j\)</span>의 여집합이 가산이면 <span class="math inline">\(\big(\bigcup_i A_i\big)^c \subset A_j^c\)</span>도 가산입니다.</li>
+</ol>
+</div>
+</div>
+<p>쓸 만한 σ-대수는 대개 1과 2 사이 어딘가에 있습니다. 다음 예는 대수와 σ-대수의 차이가 어디에서 드러나는지 보여 줍니다.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>예제 1.2.5 (대수이지만 σ-대수가 아닌 집합족)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega = \mathbb{R}\)</span> 위의 집합족</p>
+<p><span class="math display">\[\mathcal{A} := \{A \subset \mathbb{R} \mid A \text{ 또는 } A^c \text{가 유한집합}\}\]</span></p>
+<p>은 대수이지만 σ-대수가 아닙니다.</p>
+<p><strong>대수입니다.</strong> <span class="math inline">\(\mathbb{R}^c = \varnothing\)</span>은 유한하므로 <span class="math inline">\(\mathbb{R} \in \mathcal{A}\)</span>이고, 여집합에 닫혀 있는 것은 정의에서 바로 보입니다. <span class="math inline">\(A, B \in \mathcal{A}\)</span>일 때, 둘 다 유한하면 <span class="math inline">\(A \cup B\)</span>도 유한하고, 그렇지 않으면 예를 들어 <span class="math inline">\(A^c\)</span>가 유한할 때 <span class="math inline">\((A \cup B)^c \subset A^c\)</span>도 유한합니다.</p>
+<p><strong>σ-대수가 아닙니다.</strong> 한 점 집합 <span class="math inline">\(\{n\}\)</span>은 유한하므로 모두 <span class="math inline">\(\mathcal{A}\)</span>에 속하지만, 그 가산 합집합 <span class="math inline">\(\mathbb{N} = \bigcup_{n=1}^\infty \{n\}\)</span>은 자신도 무한집합이고 여집합 <span class="math inline">\(\mathbb{R} \setminus \mathbb{N}\)</span>도 무한집합이므로 <span class="math inline">\(\mathcal{A}\)</span>에 속하지 않습니다.</p>
+</div>
+</div>
+<p>유한 개씩 아무리 합쳐도 유한집합은 유한집합이지만, 가산 무한 번 합치면 비로소 전혀 다른 종류의 집합이 나타납니다. σ-대수의 “σ”는 바로 이 가산 무한 번의 연산을 허용한다는 표시입니다.</p>
+</section>
+<section id="원하는-집합을-모두-담는-가장-작은-σ-대수" class="level2">
+<h2 class="anchored" data-anchor-id="원하는-집합을-모두-담는-가장-작은-σ-대수">원하는 집합을 모두 담는 가장 작은 σ-대수</h2>
+<p>이제 첫 번째 질문으로 돌아가겠습니다. 실수 위에서 우리는 모든 구간을 잴 수 있는 σ-대수를 원합니다. 그런 σ-대수는 분명히 있습니다. 멱집합 <span class="math inline">\(\mathcal{P}(\mathbb{R})\)</span>이 그렇습니다. 하지만 멱집합은 너무 크다는 것을 1.1에서 이미 확인했습니다. 그렇다면 구간들을 포함하는 σ-대수 중 <strong>가장 작은 것</strong>을 찾으면 어떨까요? 필요한 것은 모두 들어 있으면서 쓸데없는 것은 최대한 덜어 낸 σ-대수입니다.</p>
+<p>“가장 작은 것”을 만드는 방법은, 조건을 만족하는 것들을 <strong>모두 모아 교집합을 취하는</strong> 것입니다. 이 방법이 통하려면 σ-대수들의 교집합이 다시 σ-대수여야 합니다.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>보조정리 1.2.6 (σ-대수의 교집합)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(I \neq \varnothing\)</span>이 임의의 첨자집합이고 각 <span class="math inline">\(i \in I\)</span>에 대해 <span class="math inline">\(\mathcal{A}_i\)</span>가 <span class="math inline">\(\Omega\)</span> 위의 σ-대수이면,</p>
+<p><span class="math display">\[\bigcap_{i \in I} \mathcal{A}_i = \{A \subset \Omega \mid \text{모든 } i \in I \text{에 대해 } A \in \mathcal{A}_i\}\]</span></p>
+<p>도 <span class="math inline">\(\Omega\)</span> 위의 σ-대수입니다. 대수에 대해서도 같습니다.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>증명
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span>는 모든 <span class="math inline">\(\mathcal{A}_i\)</span>에 속하므로 교집합에 속합니다. <span class="math inline">\(A\)</span>가 교집합에 속하면 모든 <span class="math inline">\(i\)</span>에 대해 <span class="math inline">\(A \in \mathcal{A}_i\)</span>이고, 각 <span class="math inline">\(\mathcal{A}_i\)</span>가 σ-대수이므로 모든 <span class="math inline">\(i\)</span>에 대해 <span class="math inline">\(A^c \in \mathcal{A}_i\)</span>, 즉 <span class="math inline">\(A^c\)</span>도 교집합에 속합니다. 가산 합집합도 똑같습니다. 첨자집합 <span class="math inline">\(I\)</span>가 비가산이어도 상관없다는 점에 주목하시기 바랍니다. 각 <span class="math inline">\(\mathcal{A}_i\)</span> 안에서 따로따로 확인하기만 하면 되기 때문입니다.</p>
+</div>
+</div>
+</div>
+<p>교집합과 달리 합집합은 σ-대수가 되지 않을 수 있습니다. 예를 들어 <span class="math inline">\(\Omega = \{1, 2, 3\}\)</span>에서 <span class="math inline">\(\{\varnothing, \{1\}, \{2, 3\}, \Omega\}\)</span>와 <span class="math inline">\(\{\varnothing, \{2\}, \{1, 3\}, \Omega\}\)</span>는 둘 다 σ-대수이지만, 그 합집합에는 <span class="math inline">\(\{1\} \cup \{2\} = \{1, 2\}\)</span>가 없습니다.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>정의 1.2.7 (생성된 σ-대수)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>집합족 <span class="math inline">\(\mathcal{E} \subset \mathcal{P}(\Omega)\)</span>에 대해</p>
+<p><span class="math display">\[\sigma(\mathcal{E}) := \bigcap \{\mathcal{A} \mid \mathcal{A} \text{는 } \Omega \text{ 위의 σ-대수이고 } \mathcal{E} \subset \mathcal{A}\}\]</span></p>
+<p>를 <span class="math inline">\(\mathcal{E}\)</span>가 <strong>생성하는 σ-대수</strong>(σ-algebra generated by <span class="math inline">\(\mathcal{E}\)</span>)라 하고, <span class="math inline">\(\mathcal{E}\)</span>를 <span class="math inline">\(\sigma(\mathcal{E})\)</span>의 <strong>생성자</strong>(generator)라고 합니다. 같은 방식으로 <span class="math inline">\(\mathcal{E}\)</span>가 생성하는 대수 <span class="math inline">\(\alpha(\mathcal{E})\)</span>도 정의합니다.</p>
+</div>
+</div>
+<p>교집합을 취하는 대상에는 언제나 <span class="math inline">\(\mathcal{P}(\Omega)\)</span>가 들어 있으므로, 교집합의 대상이 비는 일은 없습니다. 그리고 보조정리 1.2.6에 의해 <span class="math inline">\(\sigma(\mathcal{E})\)</span>는 σ-대수입니다.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>정리 1.2.8 (생성된 σ-대수의 성질)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\mathcal{E}, \mathcal{E}_1, \mathcal{E}_2 \subset \mathcal{P}(\Omega)\)</span>라고 합시다.</p>
+<ol type="1">
+<li>(최소성) <span class="math inline">\(\sigma(\mathcal{E})\)</span>는 <span class="math inline">\(\mathcal{E}\)</span>를 포함하는 σ-대수이고, <span class="math inline">\(\mathcal{E}\)</span>를 포함하는 σ-대수 <span class="math inline">\(\mathcal{A}\)</span>가 있으면 <span class="math inline">\(\sigma(\mathcal{E}) \subset \mathcal{A}\)</span>입니다.</li>
+<li><span class="math inline">\(\mathcal{E}_1 \subset \mathcal{E}_2\)</span>이면 <span class="math inline">\(\sigma(\mathcal{E}_1) \subset \sigma(\mathcal{E}_2)\)</span>입니다.</li>
+<li><span class="math inline">\(\mathcal{E}_1 \subset \sigma(\mathcal{E}_2)\)</span>이면 <span class="math inline">\(\sigma(\mathcal{E}_1) \subset \sigma(\mathcal{E}_2)\)</span>입니다.</li>
+<li><span class="math inline">\(\mathcal{E}_1 \subset \sigma(\mathcal{E}_2)\)</span>이고 <span class="math inline">\(\mathcal{E}_2 \subset \sigma(\mathcal{E}_1)\)</span>이면 <span class="math inline">\(\sigma(\mathcal{E}_1) = \sigma(\mathcal{E}_2)\)</span>입니다.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>증명
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>1.</strong> <span class="math inline">\(\sigma(\mathcal{E})\)</span>는 <span class="math inline">\(\mathcal{E}\)</span>를 포함하는 σ-대수들의 교집합이므로 <span class="math inline">\(\mathcal{E}\)</span>를 포함하고, <span class="math inline">\(\mathcal{A}\)</span>는 그 교집합을 취한 대상 중 하나이므로 <span class="math inline">\(\sigma(\mathcal{E}) \subset \mathcal{A}\)</span>입니다.</p>
+<p><strong>3.</strong> <span class="math inline">\(\sigma(\mathcal{E}_2)\)</span>는 <span class="math inline">\(\mathcal{E}_1\)</span>을 포함하는 σ-대수이므로 1에 의해 <span class="math inline">\(\sigma(\mathcal{E}_1) \subset \sigma(\mathcal{E}_2)\)</span>입니다.</p>
+<p><strong>2.</strong> <span class="math inline">\(\mathcal{E}_1 \subset \mathcal{E}_2 \subset \sigma(\mathcal{E}_2)\)</span>이므로 3에서 나옵니다.</p>
+<p><strong>4.</strong> 3을 두 번 쓰면 양쪽 포함관계가 나옵니다.</p>
+</div>
+</div>
+</div>
+<p>선형대수의 생성(span)을 떠올리시면 이 정의가 친숙하게 느껴질 것입니다. 벡터 <span class="math inline">\(v_1, \ldots, v_n\)</span>의 생성은 그 벡터들을 포함하는 가장 작은 부분공간이고, 그 벡터들을 포함하는 모든 부분공간의 교집합으로 정의할 수 있습니다. 차이는, 생성된 부분공간은 “일차결합 전체”라는 구체적인 모습으로 다시 쓸 수 있는 반면, 생성된 σ-대수는 대개 그렇게 원소를 나열할 방법이 없다는 것입니다. 이 차이 때문에 뒤에서 좋은 집합 원리가 필요해집니다.</p>
+<p>성질 4는 <strong>두 생성자가 같은 σ-대수를 만드는지</strong> 확인하는 도구입니다. 각 생성자의 원소가 상대방이 생성하는 σ-대수에 들어 있음을 보이기만 하면 됩니다. 곧 보렐 σ-대수에서 바로 이 방법을 씁니다.</p>
+<section id="유한-집합에서-직접-만들어-보기" class="level3">
+<h3 class="anchored" data-anchor-id="유한-집합에서-직접-만들어-보기">유한 집합에서 직접 만들어 보기</h3>
+<p><span class="math inline">\(\Omega\)</span>가 유한집합이면 가산 합집합은 유한 합집합과 같으므로, 여집합과 합집합을 더 이상 새 집합이 나오지 않을 때까지 반복해서 취하면 <span class="math inline">\(\sigma(\mathcal{E})\)</span>를 직접 얻을 수 있습니다. <span class="math inline">\(\Omega = \{1, 2, 3, 4, 5, 6\}\)</span>에서 <span class="math inline">\(\mathcal{E} = \{\{1, 2\}, \{2, 3\}\}\)</span>이 생성하는 σ-대수를 구해 보겠습니다.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> generate_sigma(omega, E):</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""유한 집합 omega 위에서 E가 생성하는 σ-대수를 구한다."""</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    omega <span class="op">=</span> <span class="bu">frozenset</span>(omega)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    S <span class="op">=</span> {<span class="bu">frozenset</span>(), omega} <span class="op">|</span> {<span class="bu">frozenset</span>(e) <span class="cf">for</span> e <span class="kw">in</span> E}</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="va">True</span>:</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        new <span class="op">=</span> {omega <span class="op">-</span> A <span class="cf">for</span> A <span class="kw">in</span> S} <span class="op">|</span> {A <span class="op">|</span> B <span class="cf">for</span> A <span class="kw">in</span> S <span class="cf">for</span> B <span class="kw">in</span> S}</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> new <span class="op">&lt;=</span> S:          <span class="co"># 여집합과 합집합을 취해도 새 집합이 안 생기면 끝</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> S</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        S <span class="op">|=</span> new</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>omega <span class="op">=</span> {<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>}</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>sigma <span class="op">=</span> generate_sigma(omega, [{<span class="dv">1</span>, <span class="dv">2</span>}, {<span class="dv">2</span>, <span class="dv">3</span>}])</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(sigma))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> A <span class="kw">in</span> <span class="bu">sorted</span>(sigma, key<span class="op">=</span><span class="kw">lambda</span> A: (<span class="bu">len</span>(A), <span class="bu">sorted</span>(A))):</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="bu">sorted</span>(A))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>16
+[]
+[1]
+[2]
+[3]
+[1, 2]
+[1, 3]
+[2, 3]
+[1, 2, 3]
+[4, 5, 6]
+[1, 4, 5, 6]
+[2, 4, 5, 6]
+[3, 4, 5, 6]
+[1, 2, 4, 5, 6]
+[1, 3, 4, 5, 6]
+[2, 3, 4, 5, 6]
+[1, 2, 3, 4, 5, 6]</code></pre>
+<p>결과는 <span class="math inline">\(2^4 = 16\)</span>개의 집합이고, 모두 네 개의 “덩어리” <span class="math inline">\(\{1\}\)</span>, <span class="math inline">\(\{2\}\)</span>, <span class="math inline">\(\{3\}\)</span>, <span class="math inline">\(\{4, 5, 6\}\)</span>의 합집합입니다. <span class="math inline">\(\{2\} = \{1, 2\} \cap \{2, 3\}\)</span>, <span class="math inline">\(\{1\} = \{1, 2\} \setminus \{2, 3\}\)</span>처럼 <span class="math inline">\(\mathcal{E}\)</span>의 집합들로 쪼갤 수 있는 데까지 쪼갠 결과입니다. 반면 <span class="math inline">\(4\)</span>, <span class="math inline">\(5\)</span>, <span class="math inline">\(6\)</span>은 끝까지 한 덩어리로 남습니다. <span class="math inline">\(\mathcal{E}\)</span>의 어떤 집합도 이 세 원소를 구별해 주지 않기 때문입니다. 생성된 σ-대수는 <strong>생성자가 구별해 주는 만큼만</strong> 구별할 수 있습니다. 이 관점은 2부와 4부에서 σ-대수를 “정보”로 해석할 때 다시 등장합니다.</p>
+</section>
+<section id="한-점-집합들이-생성하는-σ-대수" class="level3">
+<h3 class="anchored" data-anchor-id="한-점-집합들이-생성하는-σ-대수">한 점 집합들이 생성하는 σ-대수</h3>
+<p>무한집합에서는 이렇게 손으로 계산할 수 없지만, 생성자가 단순하면 결과를 알아낼 수 있습니다.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>예제 1.2.9 (한 점 집합들이 생성하는 σ-대수)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\mathcal{E} := \{\{\omega\} \mid \omega \in \Omega\}\)</span>를 한 점 집합 전체의 모임이라고 하면</p>
+<p><span class="math display">\[\sigma(\mathcal{E}) = \{A \subset \Omega \mid A \text{ 또는 } A^c \text{가 가산집합}\} =: \mathcal{C}\]</span></p>
+<p>입니다. <span class="math inline">\(\mathcal{C}\)</span>는 예제 1.2.4의 4에서 본 σ-대수이고, 한 점 집합은 가산이므로 <span class="math inline">\(\mathcal{E} \subset \mathcal{C}\)</span>, 따라서 최소성에 의해 <span class="math inline">\(\sigma(\mathcal{E}) \subset \mathcal{C}\)</span>입니다. 반대로 가산집합 <span class="math inline">\(A\)</span>는 한 점 집합들의 가산 합집합이므로 <span class="math inline">\(\sigma(\mathcal{E})\)</span>에 속하고, <span class="math inline">\(A^c\)</span>가 가산이면 <span class="math inline">\(A^c \in \sigma(\mathcal{E})\)</span>이므로 그 여집합 <span class="math inline">\(A\)</span>도 <span class="math inline">\(\sigma(\mathcal{E})\)</span>에 속합니다. 따라서 <span class="math inline">\(\mathcal{C} \subset \sigma(\mathcal{E})\)</span>입니다.</p>
+<p>같은 방법으로 <span class="math inline">\(\alpha(\mathcal{E}) = \{A \subset \Omega \mid A \text{ 또는 } A^c \text{가 유한집합}\}\)</span>, 즉 예제 1.2.5의 대수임을 보일 수 있습니다.</p>
+</div>
+</div>
+<p><span class="math inline">\(\Omega = \mathbb{R}\)</span>이면 <span class="math inline">\([0, 1]\)</span>은 가산집합도 아니고 여집합이 가산집합도 아니므로 <span class="math inline">\(\mathcal{C}\)</span>에 속하지 않습니다. <strong>점만 가지고는 구간을 만들 수 없다</strong>는 것입니다. 그러니 실수 위에서 길이를 재기 위한 σ-대수를 만들려면 처음부터 구간 같은 “두께 있는” 집합을 생성자로 넣어야 합니다.</p>
+</section>
+</section>
+<section id="보렐-σ-대수" class="level2">
+<h2 class="anchored" data-anchor-id="보렐-σ-대수">보렐 σ-대수</h2>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>정의 1.2.10 (보렐 σ-대수)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\mathcal{O}\)</span>를 <span class="math inline">\(\mathbb{R}^n\)</span>의 열린집합 전체의 모임이라고 할 때,</p>
+<p><span class="math display">\[\mathcal{B}(\mathbb{R}^n) := \sigma(\mathcal{O})\]</span></p>
+<p>를 <span class="math inline">\(\mathbb{R}^n\)</span> 위의 <strong>보렐 σ-대수</strong>(Borel σ-algebra)라고 합니다. <span class="math inline">\(\mathcal{B}(\mathbb{R}^n)\)</span>에 속하는 집합을 <strong>보렐 집합</strong>(Borel set)이라고 합니다. <span class="math inline">\(n = 1\)</span>이면 <span class="math inline">\(\mathcal{B} := \mathcal{B}(\mathbb{R})\)</span>로 줄여 쓰기도 합니다.</p>
+</div>
+</div>
+<p>보렐 σ-대수는 매우 간접적으로 정의되어 있습니다. 열린집합이 들어 있으니 그 여집합인 닫힌집합이 모두 들어 있고, 열린집합들의 가산 교집합과 닫힌집합들의 가산 합집합도 들어 있으며, 그렇게 만든 집합들의 가산 합집합과 교집합, 그 여집합, 다시 그것들의 가산 합집합과 교집합… 이 과정은 끝이 없어서, 보렐 집합 전체를 머릿속에 그리는 것은 사실상 불가능합니다.</p>
+<p>그래도 걱정할 필요는 없습니다. 중요한 것은 <strong>우리가 실제로 쓸 집합은 모두 들어 있다</strong>는 점입니다. 모든 구간, 한 점 집합, 유리수 전체 <span class="math inline">\(\mathbb{Q}\)</span>(가산 개의 점의 합집합), 무리수 전체(그 여집합), 연속함수의 그래프 아래 영역 같은 집합이 모두 보렐 집합입니다. 그렇다고 모든 부분집합이 보렐 집합인 것은 아닙니다. <span class="math inline">\(\mathcal{B}(\mathbb{R}) \neq \mathcal{P}(\mathbb{R})\)</span>이라는 사실은 2장에서 비탈리 집합을 다시 만나며 확인합니다.</p>
+<p>보렐 σ-대수는 열린집합으로 정의했지만, 실제로는 훨씬 단순한 생성자로도 만들 수 있습니다. <span class="math inline">\(a = (a_1, \ldots, a_n)\)</span>, <span class="math inline">\(b = (b_1, \ldots, b_n) \in \mathbb{R}^n\)</span>에 대해 상자와 반직선을</p>
+<p><span class="math display">\[(a, b) := \{x \in \mathbb{R}^n \mid a_i &lt; x_i &lt; b_i \ \forall i\}, \quad (a, b] := \{x \in \mathbb{R}^n \mid a_i &lt; x_i \le b_i \ \forall i\}, \quad (-\infty, b] := \{x \in \mathbb{R}^n \mid x_i \le b_i \ \forall i\}\]</span></p>
+<p>로 적고, <span class="math inline">\(a \le b\)</span>는 모든 성분에서 <span class="math inline">\(a_i \le b_i\)</span>라는 뜻으로 씁니다.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>정리 1.2.11 (보렐 σ-대수의 생성자)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\mathcal{B}(\mathbb{R}^n)\)</span>은 다음 집합족들 각각에 의해서도 생성됩니다.</p>
+<ol type="1">
+<li>열린 상자 <span class="math inline">\(\mathcal{E}_1 := \{(a, b) \mid a, b \in \mathbb{R}^n, a \le b\}\)</span>,</li>
+<li>반열린 상자 <span class="math inline">\(\mathcal{E}_2 := \{(a, b] \mid a, b \in \mathbb{R}^n, a \le b\}\)</span>,</li>
+<li>반직선 <span class="math inline">\(\mathcal{E}_3 := \{(-\infty, b] \mid b \in \mathbb{R}^n\}\)</span>.</li>
+</ol>
+<p>또한 각각에서 <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>를 유리수 좌표를 갖는 점으로 제한해도 같은 σ-대수가 생성됩니다.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>증명
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(n = 1\)</span>인 경우를 자세히 보이고, 일반적인 <span class="math inline">\(n\)</span>은 마지막에 덧붙이겠습니다. 매번 정리 1.2.8의 4를 씁니다.</p>
+<p><strong>1.</strong> 열린 구간은 열린집합이므로 <span class="math inline">\(\mathcal{E}_1 \subset \mathcal{O} \subset \sigma(\mathcal{O})\)</span>입니다. 반대로 열린집합 <span class="math inline">\(O\)</span>의 각 점 <span class="math inline">\(x\)</span>에 대해 <span class="math inline">\(x \in (p, q) \subset O\)</span>인 유리수 <span class="math inline">\(p &lt; q\)</span>를 고를 수 있습니다. <span class="math inline">\(O\)</span>가 열린집합이므로 <span class="math inline">\((x - \varepsilon, x + \varepsilon) \subset O\)</span>인 <span class="math inline">\(\varepsilon &gt; 0\)</span>이 있고, 그 안에서 <span class="math inline">\(x - \varepsilon &lt; p &lt; x &lt; q &lt; x + \varepsilon\)</span>인 유리수를 고르면 됩니다. 따라서</p>
+<p><span class="math display">\[O = \bigcup \{(p, q) \mid p, q \in \mathbb{Q}, \ (p, q) \subset O\}\]</span></p>
+<p>이고, 유리수 끝점을 갖는 구간은 가산 개뿐이므로 이것은 가산 합집합입니다. 즉 <span class="math inline">\(\mathcal{O} \subset \sigma(\mathcal{E}_1)\)</span>이고, 끝점이 유리수인 경우도 함께 보였습니다.</p>
+<p><strong>2.</strong> 다음 두 식에서 <span class="math inline">\(\mathcal{E}_1 \subset \sigma(\mathcal{E}_2)\)</span>와 <span class="math inline">\(\mathcal{E}_2 \subset \sigma(\mathcal{E}_1)\)</span>이 나옵니다.</p>
+<p><span class="math display">\[(a, b) = \bigcup_{k=1}^\infty \Big(a, b - \tfrac1k\Big], \qquad (a, b] = \bigcap_{k=1}^\infty \Big(a, b + \tfrac1k\Big).\]</span></p>
+<p><strong>3.</strong> 다음 두 식에서 <span class="math inline">\(\mathcal{E}_3 \subset \sigma(\mathcal{E}_2)\)</span>와 <span class="math inline">\(\mathcal{E}_2 \subset \sigma(\mathcal{E}_3)\)</span>이 나옵니다.</p>
+<p><span class="math display">\[(-\infty, b] = \bigcup_{k=1}^\infty (-k, b], \qquad (a, b] = (-\infty, b] \setminus (-\infty, a].\]</span></p>
+<p>끝점을 유리수로 제한하는 경우에는, 실수 <span class="math inline">\(b\)</span>를 유리수 <span class="math inline">\(b_k \downarrow b\)</span>로 근사하여 <span class="math inline">\((-\infty, b] = \bigcap_k (-\infty, b_k]\)</span>로 쓰면 됩니다. 2도 같은 방식으로 고칠 수 있습니다.</p>
+<p><strong>일반적인 <span class="math inline">\(n\)</span>.</strong> 1은 같은 논증이 그대로 통합니다. 2는 <span class="math inline">\(\tfrac1k\)</span> 대신 모든 성분이 <span class="math inline">\(\tfrac1k\)</span>인 벡터를 빼고 더하면 됩니다. 3의 첫 식은 <span class="math inline">\((-k, \ldots, -k)\)</span>를 쓰면 되고, 둘째 식은 다음으로 바뀝니다. 각 <span class="math inline">\(i\)</span>에 대해 <span class="math inline">\(i\)</span>번째 성분만 <span class="math inline">\(a_i\)</span>이고 나머지 성분은 <span class="math inline">\(b\)</span>와 같은 점을 <span class="math inline">\(x^{(i)}\)</span>라 하면</p>
+<p><span class="math display">\[(a, b] = (-\infty, b] \setminus \bigcup_{i=1}^n (-\infty, x^{(i)}]\]</span></p>
+<p>입니다. 오른쪽 집합의 점 <span class="math inline">\(y\)</span>는 모든 <span class="math inline">\(i\)</span>에서 <span class="math inline">\(y_i \le b_i\)</span>이고, 어떤 <span class="math inline">\(i\)</span>에서도 <span class="math inline">\(y_i \le a_i\)</span>가 아니기 때문입니다.</p>
+</div>
+</div>
+</div>
+<p>이 정리에서 특히 눈여겨볼 것은 3입니다. 보렐 σ-대수는 실수 <span class="math inline">\(b\)</span> 하나로 매개된 반직선 <span class="math inline">\((-\infty, b]\)</span>들만으로 생성됩니다. 상상하기 어려울 만큼 많은 보렐 집합이, 사실은 매개변수 하나짜리 집합족에서 모두 만들어진다는 뜻입니다. 1.4에서 이 사실과 유일성 정리를 결합하면, 실수 위의 유한 측도는 반직선 위의 값만으로 완전히 결정된다는 결론을 얻습니다. 그리고 2장에서는 반열린 구간 <span class="math inline">\((a, b]\)</span>에 크기 <span class="math inline">\(G(b) - G(a)\)</span>를 주는 데서 출발해 측도를 만들어 냅니다.</p>
+</section>
+<section id="역상으로-만드는-σ-대수" class="level2">
+<h2 class="anchored" data-anchor-id="역상으로-만드는-σ-대수">역상으로 만드는 σ-대수</h2>
+<p>σ-대수를 만드는 또 하나의 중요한 방법은 함수를 통해 다른 공간의 σ-대수를 끌어오는 것입니다. 함수 <span class="math inline">\(f: \Omega \to \Omega'\)</span>의 역상 <span class="math inline">\(f^{-1}(A') := \{\omega \in \Omega \mid f(\omega) \in A'\}\)</span>은 모든 집합 연산과 순서를 바꿀 수 있습니다.</p>
+<p><span class="math display">\[f^{-1}(\Omega') = \Omega, \qquad f^{-1}(A'^c) = \big(f^{-1}(A')\big)^c, \qquad f^{-1}\Big(\bigcup_{i \in I} A_i'\Big) = \bigcup_{i \in I} f^{-1}(A_i').\]</span></p>
+<p>이것은 <span class="math inline">\(f\)</span>가 어떤 함수이든 성립합니다. 반면 상(image) <span class="math inline">\(f(A)\)</span>는 교집합이나 여집합과 순서를 바꿀 수 없습니다. 그래서 측도론에서는 거의 언제나 역상을 씁니다.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>정리 1.2.12 (역상과 σ-대수)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f: \Omega \to \Omega'\)</span>를 함수라고 합시다.</p>
+<ol type="1">
+<li><span class="math inline">\(\mathcal{A}'\)</span>이 <span class="math inline">\(\Omega'\)</span> 위의 σ-대수이면 <span class="math inline">\(f^{-1}(\mathcal{A}') := \{f^{-1}(A') \mid A' \in \mathcal{A}'\}\)</span>은 <span class="math inline">\(\Omega\)</span> 위의 σ-대수입니다.</li>
+<li><span class="math inline">\(\mathcal{A}\)</span>가 <span class="math inline">\(\Omega\)</span> 위의 σ-대수이면 <span class="math inline">\(\{A' \subset \Omega' \mid f^{-1}(A') \in \mathcal{A}\}\)</span>는 <span class="math inline">\(\Omega'\)</span> 위의 σ-대수입니다.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>증명
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>두 경우 모두 역상이 집합 연산과 순서를 바꾼다는 위의 세 식에서 바로 나옵니다. 예를 들어 1에서 <span class="math inline">\(f^{-1}(A_1'), f^{-1}(A_2'), \ldots \in f^{-1}(\mathcal{A}')\)</span>이면 <span class="math inline">\(\bigcup_i f^{-1}(A_i') = f^{-1}\big(\bigcup_i A_i'\big)\)</span>이고 <span class="math inline">\(\bigcup_i A_i' \in \mathcal{A}'\)</span>이므로 이 합집합도 <span class="math inline">\(f^{-1}(\mathcal{A}')\)</span>에 속합니다. 2에서 <span class="math inline">\(f^{-1}(A_i') \in \mathcal{A}\)</span>이면 <span class="math inline">\(f^{-1}\big(\bigcup_i A_i'\big) = \bigcup_i f^{-1}(A_i') \in \mathcal{A}\)</span>입니다. 나머지 조건도 같습니다.</p>
+</div>
+</div>
+</div>
+<p>1의 σ-대수 <span class="math inline">\(f^{-1}(\mathcal{A}')\)</span>은 “<span class="math inline">\(f\)</span>의 값을 보고 판단할 수 있는 사건들”의 모임이라고 볼 수 있습니다. 앞에서 유한 집합의 예로 본 것처럼, <span class="math inline">\(f\)</span>가 같은 값을 주는 점들은 이 σ-대수로 구별할 수 없습니다. 3장에서는 이 σ-대수를 이용해 가측함수를 정의합니다.</p>
+<p>1의 특별한 경우로, 부분집합 <span class="math inline">\(\Omega_0 \subset \Omega\)</span>와 포함사상 <span class="math inline">\(\iota: \Omega_0 \to \Omega\)</span>를 생각하면</p>
+<p><span class="math display">\[\iota^{-1}(\mathcal{A}) = \{A \cap \Omega_0 \mid A \in \mathcal{A}\} =: \mathcal{A} \cap \Omega_0\]</span></p>
+<p>는 <span class="math inline">\(\Omega_0\)</span> 위의 σ-대수가 됩니다. 이것을 <span class="math inline">\(\Omega_0\)</span>로 <strong>제한한 σ-대수</strong>(trace σ-algebra)라고 합니다. 함수의 정의역을 제한하는 것과 같은 느낌으로, 예를 들어 <span class="math inline">\(\mathcal{B}([0, 1]) := \mathcal{B}(\mathbb{R}) \cap [0, 1]\)</span>로 <span class="math inline">\([0, 1]\)</span> 위의 보렐 σ-대수를 정의합니다. 이때 여집합은 <span class="math inline">\(\mathbb{R}\)</span>이 아니라 <span class="math inline">\([0, 1]\)</span>을 기준으로 취한다는 점에 주의하시기 바랍니다.</p>
+</section>
+<section id="좋은-집합-원리" class="level2">
+<h2 class="anchored" data-anchor-id="좋은-집합-원리">좋은 집합 원리</h2>
+<p>이제 두 번째 질문으로 넘어가겠습니다. 생성자 <span class="math inline">\(\mathcal{E}'\)</span>과 함수 <span class="math inline">\(f\)</span>가 있을 때, <span class="math inline">\(f^{-1}(\mathcal{E}')\)</span>이 생성하는 σ-대수와 <span class="math inline">\(\sigma(\mathcal{E}')\)</span>을 끌어온 σ-대수는 같을까요? 즉 “생성한 다음 끌어오기”와 “끌어온 다음 생성하기”는 같을까요?</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>정리 1.2.13 (역상과 생성의 순서 교환)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>함수 <span class="math inline">\(f: \Omega \to \Omega'\)</span>와 집합족 <span class="math inline">\(\mathcal{E}' \subset \mathcal{P}(\Omega')\)</span>에 대해</p>
+<p><span class="math display">\[\sigma\big(f^{-1}(\mathcal{E}')\big) = f^{-1}\big(\sigma(\mathcal{E}')\big).\]</span></p>
+</div>
+</div>
+<p><span class="math inline">\(\subset\)</span> 방향은 쉽습니다. <span class="math inline">\(\mathcal{E}' \subset \sigma(\mathcal{E}')\)</span>이므로 <span class="math inline">\(f^{-1}(\mathcal{E}') \subset f^{-1}(\sigma(\mathcal{E}'))\)</span>이고, 오른쪽은 정리 1.2.12의 1에 의해 σ-대수이므로 최소성에서 바로 나옵니다.</p>
+<p>어려운 것은 <span class="math inline">\(\supset\)</span> 방향입니다. 보여야 할 것은 “<span class="math inline">\(\sigma(\mathcal{E}')\)</span>의 <strong>모든</strong> 집합 <span class="math inline">\(A'\)</span>에 대해 <span class="math inline">\(f^{-1}(A') \in \sigma(f^{-1}(\mathcal{E}'))\)</span>”인데, 앞에서 보았듯 <span class="math inline">\(\sigma(\mathcal{E}')\)</span>의 원소는 하나하나 나열할 방법이 없습니다. 이럴 때 쓰는 방법이 다음과 같습니다.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>증명
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-19" class="callout-19-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\subset\)</span>는 위에서 보였습니다. <span class="math inline">\(\supset\)</span>를 보이기 위해, 원하는 성질을 가진 집합들을 모아</p>
+<p><span class="math display">\[\mathcal{G} := \{A' \subset \Omega' \mid f^{-1}(A') \in \sigma(f^{-1}(\mathcal{E}'))\}\]</span></p>
+<p>로 둡니다. 이 집합족의 원소를 “좋은 집합”이라고 부르겠습니다.</p>
+<ol type="1">
+<li><strong>생성자는 좋은 집합입니다.</strong> <span class="math inline">\(E' \in \mathcal{E}'\)</span>이면 <span class="math inline">\(f^{-1}(E') \in f^{-1}(\mathcal{E}') \subset \sigma(f^{-1}(\mathcal{E}'))\)</span>이므로 <span class="math inline">\(\mathcal{E}' \subset \mathcal{G}\)</span>입니다.</li>
+<li><strong>좋은 집합들의 모임은 σ-대수입니다.</strong> 정리 1.2.12의 2를 <span class="math inline">\(\mathcal{A} = \sigma(f^{-1}(\mathcal{E}'))\)</span>로 두고 쓰면 됩니다.</li>
+<li><strong>따라서 생성된 σ-대수의 모든 집합이 좋은 집합입니다.</strong> 최소성에 의해 <span class="math inline">\(\sigma(\mathcal{E}') \subset \mathcal{G}\)</span>이고, 이것은 모든 <span class="math inline">\(A' \in \sigma(\mathcal{E}')\)</span>에 대해 <span class="math inline">\(f^{-1}(A') \in \sigma(f^{-1}(\mathcal{E}'))\)</span>, 즉 <span class="math inline">\(f^{-1}(\sigma(\mathcal{E}')) \subset \sigma(f^{-1}(\mathcal{E}'))\)</span>라는 뜻입니다.</li>
+</ol>
+</div>
+</div>
+</div>
+<p>이 증명의 구조를 일반적인 형태로 적어 두겠습니다. 생성된 σ-대수 <span class="math inline">\(\sigma(\mathcal{E})\)</span>의 <strong>모든</strong> 집합이 어떤 성질을 갖는다는 것을 보이고 싶을 때,</p>
+<ol type="1">
+<li>그 성질을 갖는 집합을 모두 모은 집합족 <span class="math inline">\(\mathcal{G}\)</span>를 정의하고,</li>
+<li>생성자의 집합들이 그 성질을 가짐을, 즉 <span class="math inline">\(\mathcal{E} \subset \mathcal{G}\)</span>임을 보이고,</li>
+<li><span class="math inline">\(\mathcal{G}\)</span>가 σ-대수임을 보이면,</li>
+<li>최소성에 의해 <span class="math inline">\(\sigma(\mathcal{E}) \subset \mathcal{G}\)</span>이므로, <span class="math inline">\(\sigma(\mathcal{E})\)</span>의 모든 집합이 그 성질을 갖습니다.</li>
+</ol>
+<p>이것을 <strong>좋은 집합 원리</strong>(good sets principle)라고 부릅니다. 원소를 하나하나 확인할 수 없는 거대한 σ-대수에 대해, 생성자만 확인하고 나머지는 “σ-대수의 구조”에 맡기는 방법입니다. 앞으로 이 과목에서 셀 수 없이 많이 쓰게 됩니다.</p>
+<p>다만 3단계가 항상 쉬운 것은 아닙니다. 어떤 성질은 여집합이나 서로소 합집합에는 잘 보존되지만 일반적인 합집합에는 보존되지 않아서, <span class="math inline">\(\mathcal{G}\)</span>가 σ-대수임을 직접 보이기 어려운 경우가 있습니다. 대표적인 예가 “두 측도의 값이 같다”는 성질입니다. 이 문제를 해결하는 도구가 <a href="../../../stats/measure-prob/01-sigma-algebras-and-measures/04-dynkin-uniqueness.html">1.4</a>의 딘킨 계와 π-λ 정리입니다.</p>
+</section>
+<section id="정리" class="level2">
+<h2 class="anchored" data-anchor-id="정리">정리</h2>
+<ul>
+<li><strong>σ-대수</strong>는 전체 공간을 포함하고 여집합과 가산 합집합에 닫힌 집합족이며, 그 결과 가산 번의 모든 집합 연산에 닫혀 있습니다. 유한 합집합에만 닫힌 <strong>대수</strong>와의 차이는 가산 무한 번의 연산에서 드러납니다.</li>
+<li>집합족 <span class="math inline">\(\mathcal{E}\)</span>가 <strong>생성하는 σ-대수</strong> <span class="math inline">\(\sigma(\mathcal{E})\)</span>는 <span class="math inline">\(\mathcal{E}\)</span>를 포함하는 모든 σ-대수의 교집합이자 그런 σ-대수 중 가장 작은 것입니다. 생성된 σ-대수는 생성자가 구별해 주는 만큼만 구별할 수 있습니다.</li>
+<li><strong>보렐 σ-대수</strong>는 열린집합이 생성하는 σ-대수이며, 열린 구간, 반열린 구간, 반직선 <span class="math inline">\((-\infty, b]\)</span> 중 어느 것으로도 생성됩니다.</li>
+<li>역상은 집합 연산과 순서를 바꿀 수 있어서, 함수를 통해 σ-대수를 끌어올 수 있습니다.</li>
+<li><strong>좋은 집합 원리</strong>: 생성된 σ-대수의 모든 집합이 어떤 성질을 가짐을 보이려면, 그 성질을 가진 집합들이 σ-대수를 이루고 생성자를 포함함을 보이면 됩니다.</li>
+</ul>
+<p>이제 잴 수 있는 집합의 모임이 준비되었습니다. 다음 글에서는 그 위에서 크기를 재는 함수, 측도를 정의합니다.</p>
+<hr>
+<section id="연결되는-개념" class="level3">
+<h3 class="anchored" data-anchor-id="연결되는-개념">연결되는 개념</h3>
+<ul>
+<li><span class="math inline">\(\leftarrow\)</span> <strong>이전 개념:</strong> <a href="../../../stats/measure-prob/01-sigma-algebras-and-measures/01-measure-problem.html">1.1 측도 문제</a></li>
+<li><span class="math inline">\(\rightarrow\)</span> <strong>다음 개념:</strong> <a href="../../../stats/measure-prob/01-sigma-algebras-and-measures/03-measures.html">1.3 측도와 그 성질</a></li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const categoryLinks = {
+    "수학": "/math/index.html",
+    "확률과 통계": "/stats/index.html",
+    "컴퓨터 공학": "/cs/index.html",
+    "데이터 사이언스·AI": "/ds-ai/index.html",
+    "경영/경제": "/biz-econ/index.html",
+    "의학통계·바이오메트리": "/biostat/index.html"
+  };
+  document.querySelectorAll('.navbar-nav .nav-item.dropdown > a.nav-link').forEach(function(el) {
+    const label = el.textContent.trim();
+    if (categoryLinks[label]) {
+      el.setAttribute('href', categoryLinks[label]);
+      el.addEventListener('click', function(e) {
+        if (window.innerWidth >= 992) {
+          window.location.href = categoryLinks[label];
+        }
+      });
+    }
+  });
+
+  /* ---------------------------------------------------------------
+     메가 메뉴: 드롭다운을 그룹(헤더 단위)별 가로 열로 재배치
+     - 첫 헤더 이전 항목(예: "전체 과목 보기")은 상단 한 줄로
+     - 한 그룹의 과목이 MAX_ROWS 개를 넘으면 그 그룹 안에서 열을 나눔
+     --------------------------------------------------------------- */
+  const MAX_ROWS = 7;      // 한 열에 들어갈 최대 과목 수
+  const EDGE = 16;         // 화면 가장자리 여백(px)
+
+  document.querySelectorAll('.navbar .nav-item.dropdown > .dropdown-menu').forEach(function(menu) {
+    const items = Array.from(menu.children);
+    if (items.filter(function(li) { return li.classList.contains('dropdown-header'); }).length < 2) return;
+
+    const top = document.createElement('li');
+    top.className = 'mega-top';
+    const groupsWrap = document.createElement('li');
+    groupsWrap.className = 'mega-groups';
+
+    let current = null;
+    items.forEach(function(li) {
+      if (li.querySelector('.dropdown-divider')) { li.remove(); return; }
+      if (li.classList.contains('dropdown-header')) {
+        const group = document.createElement('div');
+        group.className = 'mega-group';
+        const header = document.createElement('div');
+        header.className = 'dropdown-header';
+        header.textContent = li.textContent.trim();
+        const list = document.createElement('ul');
+        list.className = 'mega-items';
+        group.appendChild(header);
+        group.appendChild(list);
+        groupsWrap.appendChild(group);
+        current = list;
+        li.remove();
+        return;
+      }
+      if (current) {
+        current.appendChild(li);
+      } else {
+        top.appendChild(li.querySelector('a') || li);
+        li.remove();
+      }
+    });
+
+    groupsWrap.querySelectorAll('.mega-items').forEach(function(list) {
+      const n = list.children.length;
+      const cols = Math.max(1, Math.ceil(n / MAX_ROWS));
+      list.style.setProperty('--mega-rows', Math.ceil(n / cols));
+    });
+
+    menu.innerHTML = '';
+    if (top.children.length) menu.appendChild(top);
+    menu.appendChild(groupsWrap);
+    menu.classList.add('mega-menu');
+  });
+
+  /* 펼친 메뉴가 화면 오른쪽 밖으로 나가지 않도록 위치 보정 */
+  function fitToViewport(menu) {
+    if (window.innerWidth < 992) { menu.style.left = ''; return; }
+    menu.style.left = '0px';
+    const rect = menu.getBoundingClientRect();
+    if (rect.width === 0) return;
+    let shift = 0;
+    const overflow = rect.right - (window.innerWidth - EDGE);
+    if (overflow > 0) shift = -overflow;
+    if (rect.left + shift < EDGE) shift = EDGE - rect.left;
+    menu.style.left = shift + 'px';
+  }
+
+  document.querySelectorAll('.navbar .nav-item.dropdown').forEach(function(item) {
+    const menu = item.querySelector(':scope > .dropdown-menu.mega-menu');
+    if (!menu) return;
+    const fit = function() { requestAnimationFrame(function() { fitToViewport(menu); }); };
+    item.addEventListener('mouseenter', fit);
+    item.addEventListener('focusin', fit);
+    item.addEventListener('shown.bs.dropdown', fit);
+  });
+});
+</script>
+<script>
+/* 좌측 사이드바 맨 위 과목명: "한국어(English)" → 한국어 / English 두 줄로 나눠 표시 */
+document.addEventListener("DOMContentLoaded", function () {
+  var el = document.querySelector("#quarto-sidebar .sidebar-menu-container > ul > li > .sidebar-item-container .menu-text, #quarto-sidebar .sidebar-menu-container > ul > li > .sidebar-item-text .menu-text");
+  if (!el) return;
+  var m = el.textContent.trim().match(/^(.+?)\s*\((.+)\)$/);
+  if (!m) return;
+  el.textContent = m[1];
+  var en = document.createElement("span");
+  en.className = "menu-subtitle";
+  en.textContent = m[2];
+  el.appendChild(en);
+});
+</script>
+
+<script>
+/* open-first-part: 과목 소개 글을 보고 있으면 사이드바의 첫 번째 부를 펼쳐 둠 */
+document.addEventListener("DOMContentLoaded", function () {
+  var root = document.querySelector("#quarto-sidebar .sidebar-menu-container > ul > li");
+  if (!root || !root.querySelector(":scope > .sidebar-item-container > a.active")) return;
+  var label = root.querySelector(":scope > .depth1 > li > .sidebar-item-container > a.sidebar-item-text:not([href])");
+  if (!label) return;
+  var part = label.closest("li");
+  part.querySelector(":scope > ul").classList.add("show");
+  part.querySelectorAll(':scope > .sidebar-item-container > [data-bs-toggle="collapse"]').forEach(function (a) {
+    a.classList.remove("collapsed");
+    a.setAttribute("aria-expanded", "true");
+  });
+});
+</script>
+<script data-goatcounter="https://xkwhd1557.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/xkwhd1557\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../../stats/measure-prob/01-sigma-algebras-and-measures/01-measure-problem.html" class="pagination-link" aria-label="1.1 측도 문제">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">1.1 측도 문제</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../../stats/measure-prob/01-sigma-algebras-and-measures/03-measures.html" class="pagination-link" aria-label="1.3 측도와 그 성질">
+        <span class="nav-page-text">1.3 측도와 그 성질</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 xkwhd1557 · 글은 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko">CC BY-NC-ND 4.0</a>에 따라 이용할 수 있습니다.<br> <a href="../../../privacy.html">개인정보 처리방침</a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

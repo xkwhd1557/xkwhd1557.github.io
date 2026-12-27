@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-27">
+<meta name="description" content="직선 하나로 두 범주를 나누는 선형 분류기를 정의하고, 틀릴 때마다 경계를 옮기는 퍼셉트론 알고리즘을 직접 구현합니다. 틀린 개수를 손실로 쓰기 어려운 이유를 살펴보고, 시그모이드 함수와 음의 로그 우도로 같은 문제를 매끄러운 최적화로 바꾸는 로지스틱 회귀를 다룹니다.">
+
+<title>5.4 퍼셉트론과 로지스틱 회귀 – Study Archive</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../ds-ai/ds-intro/05-machine-learning-basics/05-svm.html" rel="next">
+<link href="../../../ds-ai/ds-intro/05-machine-learning-basics/03-knn.html" rel="prev">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-a49f9dcd2cee84608714aac2541b67f9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="5.4 퍼셉트론과 로지스틱 회귀 – Study Archive">
+<meta property="og:description" content="직선 하나로 두 범주를 나누는 선형 분류기를 정의하고, 틀릴 때마다 경계를 옮기는 퍼셉트론 알고리즘을 직접 구현합니다. 틀린 개수를 손실로 쓰기 어려운 이유를 살펴보고, 시그모이드 함수와 음의 로그 우도로 같은 문제를 매끄러운 최적화로 바꾸는 로지스틱 회귀를 다룹니다.">
+<meta property="og:image" content="https://xkwhd1557.github.io/ds-ai/ds-intro/05-machine-learning-basics/figures/perceptron-boundary.png">
+<meta property="og:site_name" content="Study Archive">
+<meta property="og:image:alt" content="가로축은 귀 끝이 뾰족한 정도, 세로축은 주둥이 길이인 산점도. 파란 네모(개) 20개가 왼쪽 위에, 주황색 원(고양이) 20개가 오른쪽 아래에 서로 떨어져 모여 있다. 회색 직선 w·x + b = 0이 왼쪽 아래에서 오른쪽 위로 비스듬히 지나며 두 무리를 나누는데, 개 무리보다 고양이 무리 쪽에 훨씬 가깝게 붙어서 몇몇 고양이 점을 아슬아슬하게 비껴간다.">
+<meta property="og:image:height" content="608">
+<meta property="og:image:width" content="741">
+<meta name="twitter:title" content="5.4 퍼셉트론과 로지스틱 회귀 – Study Archive">
+<meta name="twitter:description" content="직선 하나로 두 범주를 나누는 선형 분류기를 정의하고, 틀릴 때마다 경계를 옮기는 퍼셉트론 알고리즘을 직접 구현합니다. 틀린 개수를 손실로 쓰기 어려운 이유를 살펴보고, 시그모이드 함수와 음의 로그 우도로 같은 문제를 매끄러운 최적화로 바꾸는 로지스틱 회귀를 다룹니다.">
+<meta name="twitter:image" content="https://xkwhd1557.github.io/ds-ai/ds-intro/05-machine-learning-basics/figures/perceptron-boundary.png">
+<meta name="twitter:image:alt" content="가로축은 귀 끝이 뾰족한 정도, 세로축은 주둥이 길이인 산점도. 파란 네모(개) 20개가 왼쪽 위에, 주황색 원(고양이) 20개가 오른쪽 아래에 서로 떨어져 모여 있다. 회색 직선 w·x + b = 0이 왼쪽 아래에서 오른쪽 위로 비스듬히 지나며 두 무리를 나누는데, 개 무리보다 고양이 무리 쪽에 훨씬 가깝게 붙어서 몇몇 고양이 점을 아슬아슬하게 비껴간다.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Study Archive</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../articles/index.html"> 
+<span class="menu-text">일반 아티클</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">수학</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-">    
+        <li>
+    <a class="dropdown-item" href="../../../math/index.html">
+ <span class="dropdown-text">📋 수학 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../math/math-intro/index.html">
+ <span class="dropdown-text">대학 수학 입문</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/analysis/index.html">
+ <span class="dropdown-text">해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/linear-algebra/index.html">
+ <span class="dropdown-text">선형대수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/discrete-math/index.html">
+ <span class="dropdown-text">이산수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/math-programming/index.html">
+ <span class="dropdown-text">수학적 프로그래밍 (Python)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/latex/index.html">
+ <span class="dropdown-text">LaTeX</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/scientific-writing/index.html">
+ <span class="dropdown-text">수학 학술 논문 작성법</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/math-toolkit/index.html">
+ <span class="dropdown-text">수학 계산 툴킷</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 수학 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../math/complex-analysis/index.html">
+ <span class="dropdown-text">복소해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/ode/index.html">
+ <span class="dropdown-text">상미분방정식</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/dynamical-systems/index.html">
+ <span class="dropdown-text">동적 시스템</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/measure-theory/index.html">
+ <span class="dropdown-text">측도론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/pde-intro/index.html">
+ <span class="dropdown-text">기초 편미분방정식</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/general-topology/index.html">
+ <span class="dropdown-text">일반위상수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/algebra/index.html">
+ <span class="dropdown-text">대수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/number-theory/index.html">
+ <span class="dropdown-text">정수론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/geometry/index.html">
+ <span class="dropdown-text">기하학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/mathematical-logic/index.html">
+ <span class="dropdown-text">수리논리학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/set-theory/index.html">
+ <span class="dropdown-text">공리적 집합론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/numerical-methods/index.html">
+ <span class="dropdown-text">수치적 방법론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/optimization/index.html">
+ <span class="dropdown-text">수학적 최적화</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../math/functional-analysis/index.html">
+ <span class="dropdown-text">함수해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/topological-vector-spaces/index.html">
+ <span class="dropdown-text">위상벡터공간론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/pde-advanced/index.html">
+ <span class="dropdown-text">편미분방정식</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/manifold-analysis/index.html">
+ <span class="dropdown-text">다양체 해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/rkhs/index.html">
+ <span class="dropdown-text">RKHS 이론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/differential-geometry/index.html">
+ <span class="dropdown-text">미분기하학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/numerical-ode/index.html">
+ <span class="dropdown-text">수치적 상미분방정식</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/scientific-computing/index.html">
+ <span class="dropdown-text">과학계산</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/inverse-problems/index.html">
+ <span class="dropdown-text">역문제</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--1" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">확률과 통계</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--1">    
+        <li>
+    <a class="dropdown-item" href="../../../stats/index.html">
+ <span class="dropdown-text">📋 확률과 통계 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../stats/prob-theory/index.html">
+ <span class="dropdown-text">기초 확률론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/basic-stats/index.html">
+ <span class="dropdown-text">기초 통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/linear-models/index.html">
+ <span class="dropdown-text">기초 선형 모델</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stat-programming/index.html">
+ <span class="dropdown-text">통계적 프로그래밍</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../stats/measure-prob/index.html">
+ <span class="dropdown-text">측도론적 확률론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stochastic-convergence/index.html">
+ <span class="dropdown-text">확률적 수렴과 오차 분석</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stochastic-processes/index.html">
+ <span class="dropdown-text">확률과정론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/math-stats/index.html">
+ <span class="dropdown-text">수리통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stochastic-simulation/index.html">
+ <span class="dropdown-text">확률적 시뮬레이션</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/actuarial-math/index.html">
+ <span class="dropdown-text">보험수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/prob-toolkit/index.html">
+ <span class="dropdown-text">확률 계산 툴킷</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../stats/stochastic-calculus/index.html">
+ <span class="dropdown-text">확률해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/markov-processes/index.html">
+ <span class="dropdown-text">마르코프 프로세스</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/diffusion-models/index.html">
+ <span class="dropdown-text">디퓨전 모델</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/gaussian-processes/index.html">
+ <span class="dropdown-text">가우시안 프로세스</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/non-euclidean-stats/index.html">
+ <span class="dropdown-text">비유클리드 통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stats-for-stoch-proc/index.html">
+ <span class="dropdown-text">확률과정의 통계추론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/nonparametric-stats/index.html">
+ <span class="dropdown-text">비모수 통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/topological-data-analysis/index.html">
+ <span class="dropdown-text">위상수학적 데이터 분석</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/statistical-learning-theory/index.html">
+ <span class="dropdown-text">통계적 학습 이론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/statistical-inverse-problems/index.html">
+ <span class="dropdown-text">통계적 역문제</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/statistical-modelling/index.html">
+ <span class="dropdown-text">통계적 모델링</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/asymptotic-statistics/index.html">
+ <span class="dropdown-text">점근 통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/time-series-foundations/index.html">
+ <span class="dropdown-text">시계열 분석의 통계적 기초</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--2" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">컴퓨터 공학</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--2">    
+        <li>
+    <a class="dropdown-item" href="../../../cs/index.html">
+ <span class="dropdown-text">📋 컴퓨터 공학 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../cs/cs-intro/index.html">
+ <span class="dropdown-text">컴퓨터 과학 원론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../cs/c-programming/index.html">
+ <span class="dropdown-text">C언어</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../cs/algorithms-data-structures/index.html">
+ <span class="dropdown-text">알고리즘과 자료구조</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../cs/theoretical-cs/index.html">
+ <span class="dropdown-text">이론 컴퓨터과학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../cs/database-systems/index.html">
+ <span class="dropdown-text">데이터베이스 시스템</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../cs/formal-systems/index.html">
+ <span class="dropdown-text">형식 시스템</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../cs/advanced/index.html">
+ <span class="dropdown-text">심화 과정 (준비 중)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-ai" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">데이터 사이언스·AI</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-ai">    
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/index.html">
+ <span class="dropdown-text">📋 데이터 사이언스·AI 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/ds-intro/index.html">
+ <span class="dropdown-text">데이터 사이언스 개론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/ds-society/index.html">
+ <span class="dropdown-text">데이터 사이언스와 사회</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/ai-math-intro/index.html">
+ <span class="dropdown-text">고등학교 인공지능 수학</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/numerical-optimization/index.html">
+ <span class="dropdown-text">수치적 방법론과 최적화</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/machine-learning/index.html">
+ <span class="dropdown-text">머신러닝</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/deep-learning-cv/index.html">
+ <span class="dropdown-text">딥러닝과 컴퓨터 비전</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/ai-intro/index.html">
+ <span class="dropdown-text">인공지능 원론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/data-analysis-inference/index.html">
+ <span class="dropdown-text">수리적 데이터 분석과 통계적 추론</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/statistical-foundations/index.html">
+ <span class="dropdown-text">데이터 사이언스의 통계적 기초</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/mathematical-foundations/index.html">
+ <span class="dropdown-text">머신러닝의 수리적 기초</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/advanced-linear-algebra/index.html">
+ <span class="dropdown-text">데이터 사이언스를 위한 선형대수학</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--3" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">경영/경제</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--3">    
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/index.html">
+ <span class="dropdown-text">📋 경영/경제 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/biz-intro/index.html">
+ <span class="dropdown-text">경영학 원론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/econ-intro/index.html">
+ <span class="dropdown-text">경제학 원론</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/accounting/index.html">
+ <span class="dropdown-text">회계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/production-logistics/index.html">
+ <span class="dropdown-text">생산물류관리</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/decision-theory/index.html">
+ <span class="dropdown-text">의사결정론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/microeconomics/index.html">
+ <span class="dropdown-text">미시경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/macroeconomics/index.html">
+ <span class="dropdown-text">거시경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/finance-investment/index.html">
+ <span class="dropdown-text">재무와 투자론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/monetary-economics/index.html">
+ <span class="dropdown-text">화폐금융론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/labor-economics/index.html">
+ <span class="dropdown-text">노동경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/game-theory/index.html">
+ <span class="dropdown-text">게임이론 개론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/supply-chain/index.html">
+ <span class="dropdown-text">공급망 관리 (SCM)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/market-research/index.html">
+ <span class="dropdown-text">시장조사론의 기초</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/time-series/index.html">
+ <span class="dropdown-text">시계열 분석</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/econometrics/index.html">
+ <span class="dropdown-text">계량경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/insurance-economics/index.html">
+ <span class="dropdown-text">보험경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/quantitative-risk/index.html">
+ <span class="dropdown-text">계량 리스크 관리</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/corporate-finance/index.html">
+ <span class="dropdown-text">기업재무론</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--4" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">의학통계·바이오메트리</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--4">    
+        <li>
+    <a class="dropdown-item" href="../../../biostat/index.html">
+ <span class="dropdown-text">📋 의학통계·바이오메트리 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biostat/biostat-intro/index.html">
+ <span class="dropdown-text">의학통계학 개론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biostat/epidemiology/index.html">
+ <span class="dropdown-text">역학 연구방법론</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biostat/clinical-trials/index.html">
+ <span class="dropdown-text">임상시험 통계방법론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biostat/survival-analysis/index.html">
+ <span class="dropdown-text">생존분석</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biostat/bioinformatics/index.html">
+ <span class="dropdown-text">생물정보통계학</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biostat/causal-inference/index.html">
+ <span class="dropdown-text">인과추론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biostat/longitudinal-data/index.html">
+ <span class="dropdown-text">종단적 데이터 분석</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-language" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">🌐 Language</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-language">    
+        <li>
+    <a class="dropdown-item" href="../../../index.html">
+ <span class="dropdown-text">한국어 (KO)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../lang/en-coming-soon.html">
+ <span class="dropdown-text">English (EN)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../lang/de-coming-soon.html">
+ <span class="dropdown-text">Deutsch (DE)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/xkwhd1557/xkwhd1557.github.io"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../ds-ai/ds-intro/index.html">데이터 사이언스 개론(Introduction to Data Science)</a></li><li class="breadcrumb-item"><a href="../../../ds-ai/ds-intro/05-machine-learning-basics/index.html">3부 머신러닝 첫걸음</a></li><li class="breadcrumb-item"><a href="../../../ds-ai/ds-intro/05-machine-learning-basics/index.html">5 머신러닝 기초</a></li><li class="breadcrumb-item"><a href="../../../ds-ai/ds-intro/05-machine-learning-basics/04-perceptron-logistic.html">5.4 퍼셉트론과 로지스틱 회귀</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../ds-ai/ds-intro/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">데이터 사이언스 개론(Introduction to Data Science)</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="true" aria-label="Toggle section: 데이터 사이언스 개론(Introduction to Data Science)">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">1부 데이터 다루기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../ds-ai/ds-intro/01-foundations/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 데이터 사이언스의 기초</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="false" aria-label="Toggle section: 1 데이터 사이언스의 기초">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/01-foundations/01-big-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.1 빅데이터의 3V와 데이터의 구조</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/01-foundations/02-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.2 데이터 사이언스의 응용 분야</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/01-foundations/03-analysis-process.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.3 데이터 분석의 과정</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/01-foundations/04-sampling-bias.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.4 데이터의 출처와 편향</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../ds-ai/ds-intro/02-data-exploration/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 데이터 탐색: 기술 통계와 시각화</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="false" aria-label="Toggle section: 2 데이터 탐색: 기술 통계와 시각화">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/02-data-exploration/01-scales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.1 데이터의 스케일</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/02-data-exploration/02-summary-statistics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.2 요약 통계량</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/02-data-exploration/03-correlation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.3 다변량 데이터와 상관관계</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/02-data-exploration/04-numpy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.4 NumPy로 데이터 다루기</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/02-data-exploration/05-matplotlib.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.5 Matplotlib으로 그리기</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/02-data-exploration/06-pandas-seaborn.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.6 Pandas와 Seaborn</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../ds-ai/ds-intro/03-reproducible-workflow/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 재현 가능한 작업 환경</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="false" aria-label="Toggle section: 3 재현 가능한 작업 환경">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/03-reproducible-workflow/01-shell-intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.1 셸과 배쉬 시작하기</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/03-reproducible-workflow/02-bash-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.2 배쉬 기본 명령어와 파이프</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/03-reproducible-workflow/03-bash-scripting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.3 배쉬 스크립팅</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/03-reproducible-workflow/04-bash-eda.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.4 배쉬로 하는 탐색적 데이터 분석</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/03-reproducible-workflow/05-good-code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.5 좋은 코드란 무엇일까요?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/03-reproducible-workflow/06-code-style.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.6 파이썬 코드 스타일과 AI 시대의 코드 검토</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/03-reproducible-workflow/07-git-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.7 깃으로 시작하는 버전 관리</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/03-reproducible-workflow/08-git-branching.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.8 브랜치, 병합, 그리고 깃허브</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/03-reproducible-workflow/09-environments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.9 가상 환경과 컨테이너</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/03-reproducible-workflow/10-unit-tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.10 단위 테스트</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">2부 통계적 추론</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../ds-ai/ds-intro/04-statistical-inference/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 추론 통계와 통계적 검정</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="false" aria-label="Toggle section: 4 추론 통계와 통계적 검정">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/04-statistical-inference/01-point-estimation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.1 점 추정과 표집 분포</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/04-statistical-inference/02-bootstrap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.2 부트스트랩</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/04-statistical-inference/03-standard-error-ci.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.3 표준 오차와 신뢰구간</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/04-statistical-inference/04-hypothesis-testing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.4 통계적 검정과 p-값</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/04-statistical-inference/05-power.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.5 검정력과 효과 크기</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/04-statistical-inference/06-choosing-a-test.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.6 어떤 검정을 써야 할까요?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/04-statistical-inference/07-multiple-testing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.7 다중 검정과 본페로니 보정</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">3부 머신러닝 첫걸음</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../ds-ai/ds-intro/05-machine-learning-basics/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 머신러닝 기초</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="true" aria-label="Toggle section: 5 머신러닝 기초">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth3 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/05-machine-learning-basics/01-linear-regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.1 선형 회귀와 최소제곱법</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/05-machine-learning-basics/02-r-squared.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.2 결정계수와 회귀 모델의 평가</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/05-machine-learning-basics/03-knn.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.3 분류와 k-최근접 이웃</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/05-machine-learning-basics/04-perceptron-logistic.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">5.4 퍼셉트론과 로지스틱 회귀</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/05-machine-learning-basics/05-svm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.5 서포트 벡터 머신</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/05-machine-learning-basics/06-overfitting-cross-validation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.6 과적합과 교차 검증</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/05-machine-learning-basics/07-hierarchical-clustering.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.7 계층적 클러스터링</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/05-machine-learning-basics/08-k-means.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.8 k-평균 클러스터링</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/05-machine-learning-basics/09-pca.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.9 주성분 분석</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">4부 데이터를 담고 다듬는 인프라</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../ds-ai/ds-intro/06-storage-and-compute/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 저장과 계산의 기반</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="false" aria-label="Toggle section: 6 저장과 계산의 기반">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/06-storage-and-compute/01-storage-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.1 스토리지: DAS, NAS, SAN과 오브젝트 스토리지</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/06-storage-and-compute/02-cpu-gpu-tpu.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.2 CPU, GPU, TPU</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/06-storage-and-compute/03-hpc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.3 고성능 컴퓨팅(HPC)과 병렬 처리</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/06-storage-and-compute/04-virtual-machines-cloud.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.4 가상 머신과 클라우드 컴퓨팅</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ds-ai/ds-intro/06-storage-and-compute/05-cloud-costs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.5 클라우드 비용 계산하기</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">5부 분석과 운영</span></span>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#들어가며" id="toc-들어가며" class="nav-link active" data-scroll-target="#들어가며">들어가며</a></li>
+  <li><a href="#선형-분류기" id="toc-선형-분류기" class="nav-link" data-scroll-target="#선형-분류기">선형 분류기</a></li>
+  <li><a href="#퍼셉트론" id="toc-퍼셉트론" class="nav-link" data-scroll-target="#퍼셉트론">퍼셉트론</a>
+  <ul class="collapse">
+  <li><a href="#이름에-담긴-뜻" id="toc-이름에-담긴-뜻" class="nav-link" data-scroll-target="#이름에-담긴-뜻">이름에 담긴 뜻</a></li>
+  </ul></li>
+  <li><a href="#틀린-개수를-줄이면-안-될까요" id="toc-틀린-개수를-줄이면-안-될까요" class="nav-link" data-scroll-target="#틀린-개수를-줄이면-안-될까요">틀린 개수를 줄이면 안 될까요?</a></li>
+  <li><a href="#로지스틱-회귀" id="toc-로지스틱-회귀" class="nav-link" data-scroll-target="#로지스틱-회귀">로지스틱 회귀</a>
+  <ul class="collapse">
+  <li><a href="#연결되는-개념" id="toc-연결되는-개념" class="nav-link" data-scroll-target="#연결되는-개념">연결되는 개념</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../ds-ai/ds-intro/index.html">데이터 사이언스 개론(Introduction to Data Science)</a></li><li class="breadcrumb-item"><a href="../../../ds-ai/ds-intro/05-machine-learning-basics/index.html">3부 머신러닝 첫걸음</a></li><li class="breadcrumb-item"><a href="../../../ds-ai/ds-intro/05-machine-learning-basics/index.html">5 머신러닝 기초</a></li><li class="breadcrumb-item"><a href="../../../ds-ai/ds-intro/05-machine-learning-basics/04-perceptron-logistic.html">5.4 퍼셉트론과 로지스틱 회귀</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">5.4 퍼셉트론과 로지스틱 회귀</h1>
+<p class="subtitle lead">5장 머신러닝 기초 · 직선으로 나누는 두 가지 방법</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">데이터 사이언스·AI</div>
+    <div class="quarto-category">데이터 사이언스 개론</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    직선 하나로 두 범주를 나누는 선형 분류기를 정의하고, 틀릴 때마다 경계를 옮기는 퍼셉트론 알고리즘을 직접 구현합니다. 틀린 개수를 손실로 쓰기 어려운 이유를 살펴보고, 시그모이드 함수와 음의 로그 우도로 같은 문제를 매끄러운 최적화로 바꾸는 로지스틱 회귀를 다룹니다.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 27, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="들어가며" class="level2">
+<h2 class="anchored" data-anchor-id="들어가며">들어가며</h2>
+<p><a href="../../../ds-ai/ds-intro/05-machine-learning-basics/03-knn.html">지난 글</a>의 k-최근접 이웃은 결정 경계를 직접 만들지 않았습니다. 데이터의 위치를 그대로 기억했다가, 새 입력이 들어오면 주변 데이터의 다수결로 판단했을 뿐입니다. 이번 글에서는 결정 경계를 <strong>직선</strong> 하나로 정해 두고, 그 직선을 데이터로 학습하는 방법을 다룹니다. 이런 분류기를 <strong>선형 분류기</strong>라고 합니다. 데이터를 보고 경계를 고친다는 의미의 학습은 사실 이쪽이 먼저였습니다. 오늘 다룰 퍼셉트론은 1950년대 후반에 등장해, k-최근접 이웃보다도 오래되었습니다.</p>
+</section>
+<section id="선형-분류기" class="level2">
+<h2 class="anchored" data-anchor-id="선형-분류기">선형 분류기</h2>
+<p>특성이 두 개라면 결정 경계는 좌표평면 위의 직선입니다. 고등학교에서 직선을 <span class="math inline">\(ax + by + c = 0\)</span>으로 썼던 것처럼, 특성 벡터 <span class="math inline">\(x = (x^{(1)}, x^{(2)})\)</span>에 대해 직선은 <span class="math inline">\(w^{(1)} x^{(1)} + w^{(2)} x^{(2)} + b = 0\)</span>으로 쓸 수 있습니다. 특성이 <span class="math inline">\(d\)</span>개일 때도 같은 모양으로 늘려 쓰면 됩니다.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>정의 5.4.1 (선형 분류기)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>벡터 <span class="math inline">\(w \in \mathbb{R}^d\)</span>와 실수 <span class="math inline">\(b\)</span>에 대해</p>
+<p><span class="math display">\[
+f(x) := \operatorname{sign}(w \cdot x + b), \qquad w \cdot x := w^{(1)} x^{(1)} + \cdots + w^{(d)} x^{(d)}
+\]</span></p>
+<p>를 결정 함수로 쓰는 분류기를 <strong>선형 분류기</strong>(linear classifier)라고 합니다. <span class="math inline">\(w\)</span>를 <strong>가중치</strong>(weight), <span class="math inline">\(b\)</span>를 <strong>편향</strong>(bias)이라고 합니다.</p>
+</div>
+</div>
+<p>결정 경계는 <span class="math inline">\(w \cdot x + b = 0\)</span>을 만족하는 점들의 모임입니다. 특성이 두 개이면 직선, 세 개이면 평면이고, 일반적으로는 <strong>초평면</strong>(hyperplane)이라고 부릅니다. 점이 경계의 한쪽에 있으면 <span class="math inline">\(w \cdot x + b\)</span>가 양수라서 <span class="math inline">\(1\)</span>로, 반대쪽에 있으면 음수라서 <span class="math inline">\(-1\)</span>로 분류됩니다. 결국 학습해야 할 것은 <span class="math inline">\(w\)</span>와 <span class="math inline">\(b\)</span>입니다.</p>
+</section>
+<section id="퍼셉트론" class="level2">
+<h2 class="anchored" data-anchor-id="퍼셉트론">퍼셉트론</h2>
+<p><span class="math inline">\(w\)</span>와 <span class="math inline">\(b\)</span>를 정하는 가장 단순한 방법은 이렇습니다. 일단 아무 직선으로 시작해서, 데이터를 하나씩 보며 맞히면 그냥 넘어가고 틀리면 직선을 정답 쪽으로 조금 옮기는 것입니다.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>알고리즘 5.4.2 (퍼셉트론)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>입력:</strong> 데이터셋 <span class="math inline">\((x_1, y_1), \ldots, (x_n, y_n)\)</span>, <span class="math inline">\(y_i \in \{-1, 1\}\)</span><br> <strong>출력:</strong> 가중치 <span class="math inline">\(w\)</span>와 편향 <span class="math inline">\(b\)</span></p>
+<ol type="1">
+<li><span class="math inline">\(w = 0\)</span>, <span class="math inline">\(b = 0\)</span>으로 시작합니다.</li>
+<li><span class="math inline">\(i = 1, \ldots, n\)</span>에 대해 차례로, <span class="math inline">\(\operatorname{sign}(w \cdot x_i + b) \neq y_i\)</span>이면 (즉 틀렸으면) <span class="math display">\[
+w \leftarrow w + y_i x_i, \qquad b \leftarrow b + y_i
+\]</span> 로 고칩니다. 맞혔으면 그대로 둡니다.</li>
+<li>2단계에서 한 번이라도 고쳤다면 2단계를 처음부터 다시 합니다. 한 번도 고치지 않았다면, 즉 모든 데이터를 맞혔다면 끝냅니다.</li>
+</ol>
+</div>
+</div>
+<p><span class="math inline">\(y_i = 1\)</span>인 점을 틀렸다면 <span class="math inline">\(w\)</span>에 <span class="math inline">\(x_i\)</span>를 더하고 <span class="math inline">\(b\)</span>에 1을 더합니다. 그러면 다음에 같은 점을 볼 때 <span class="math inline">\(w \cdot x_i + b\)</span>가 <span class="math inline">\(\lVert x_i \rVert^2 + 1\)</span>만큼 커져서 양수 쪽으로 다가갑니다. <span class="math inline">\(y_i = -1\)</span>인 점을 틀렸다면 반대로 빼서 음수 쪽으로 다가갑니다. 직선을 이리저리 정답 쪽으로 옮기는 것이죠.</p>
+<p>2단계에서 데이터를 처음부터 끝까지 한 번 훑는 것을 <strong>에포크</strong>(epoch)라고 합니다. 퍼셉트론은 한 에포크 동안 하나도 틀리지 않을 때까지 에포크를 반복합니다. 주어진 데이터의 정답은 확실하니, 적어도 그 데이터는 100% 맞히는 직선을 찾자는 우직한 방법입니다.</p>
+<p>실제로 구현할 때는 편향을 가중치에 합치는 트릭을 씁니다. 모든 특성 벡터 끝에 1을 덧붙여 <span class="math inline">\(\tilde{x} = (x, 1)\)</span>로 만들고 <span class="math inline">\(\tilde{w} = (w, b)\)</span>라고 쓰면, <span class="math inline">\(w \cdot x + b = \tilde{w} \cdot \tilde{x}\)</span>이고 2단계의 두 식은 <span class="math inline">\(\tilde{w} \leftarrow \tilde{w} + y_i \tilde{x}_i\)</span> 하나로 합쳐집니다.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> perceptron(X, y, max_epochs<span class="op">=</span><span class="dv">1000</span>):</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""y는 1 또는 -1. 모든 점을 맞힐 때까지 에포크를 반복합니다."""</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    X_aug <span class="op">=</span> np.column_stack([X, np.ones(<span class="bu">len</span>(X))])   <span class="co"># 맨 뒤에 1을 붙여 편향 b를 가중치에 합칩니다</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    w <span class="op">=</span> np.zeros(X_aug.shape[<span class="dv">1</span>])</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> epoch <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, max_epochs <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>        mistakes <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> x_j, y_j <span class="kw">in</span> <span class="bu">zip</span>(X_aug, y):</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> np.sign(w <span class="op">@</span> x_j) <span class="op">!=</span> y_j:      <span class="co"># 틀렸으면 (w @ x_j가 0이어도 틀린 것으로 봅니다)</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>                w <span class="op">=</span> w <span class="op">+</span> y_j <span class="op">*</span> x_j            <span class="co"># 정답 쪽으로 경계를 옮깁니다</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>                mistakes <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> mistakes <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> w, epoch</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> w, <span class="va">None</span>                           <span class="co"># max_epochs 안에 끝나지 않음</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="../../../ds-ai/ds-intro/05-machine-learning-basics/03-knn.html">지난 글</a>과 같은 특성의 고양이·개 데이터인데, 이번에는 두 무리가 겹치지 않도록 만들어 보겠습니다.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">1557</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="dv">20</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>cats <span class="op">=</span> np.column_stack([rng.normal(<span class="fl">7.0</span>, <span class="fl">0.9</span>, n), rng.normal(<span class="fl">2.5</span>, <span class="fl">0.7</span>, n)])</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>dogs <span class="op">=</span> np.column_stack([rng.normal(<span class="fl">4.0</span>, <span class="fl">0.9</span>, n), rng.normal(<span class="fl">5.5</span>, <span class="fl">0.9</span>, n)])</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>X_sep <span class="op">=</span> np.vstack([cats, dogs])</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>y_sep <span class="op">=</span> np.array([<span class="dv">1</span>] <span class="op">*</span> n <span class="op">+</span> [<span class="op">-</span><span class="dv">1</span>] <span class="op">*</span> n)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>w, epochs <span class="op">=</span> perceptron(X_sep, y_sep)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>epochs<span class="sc">}</span><span class="ss">번째 에포크에서 모두 맞힘"</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"w = (</span><span class="sc">{</span>w[<span class="dv">0</span>]<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>w[<span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss">), b = </span><span class="sc">{</span>w[<span class="dv">2</span>]<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>6번째 에포크에서 모두 맞힘
+w = (8.78, -16.38), b = -1.00</code></pre>
+<p><img src="figures/perceptron-boundary.png" class="img-fluid" style="width:75.0%" alt="가로축은 귀 끝이 뾰족한 정도, 세로축은 주둥이 길이인 산점도. 파란 네모(개) 20개가 왼쪽 위에, 주황색 원(고양이) 20개가 오른쪽 아래에 서로 떨어져 모여 있다. 회색 직선 w·x + b = 0이 왼쪽 아래에서 오른쪽 위로 비스듬히 지나며 두 무리를 나누는데, 개 무리보다 고양이 무리 쪽에 훨씬 가깝게 붙어서 몇몇 고양이 점을 아슬아슬하게 비껴간다."></p>
+<p>6번의 에포크 만에 모든 데이터를 맞히는 직선을 찾았습니다. 그런데 모든 데이터를 맞히는 직선이 정말 언제나 있을까요? 두 무리가 직선 하나로 완벽하게 나뉠 수 있는 경우를 <strong>선형 분리 가능</strong>(linearly separable)하다고 하는데, 이 경우에는 다음이 알려져 있습니다.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>정리 5.4.3 (퍼셉트론 수렴 정리)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>데이터가 선형 분리 가능하면, 퍼셉트론은 유한 번만 고친 뒤 모든 데이터를 맞히는 <span class="math inline">\(w\)</span>, <span class="math inline">\(b\)</span>에 도달해 끝납니다.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>증명
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>이 과목에서는 증명을 생략합니다. 고치는 횟수의 상한까지 구하는 증명은 <a href="../../../ds-ai/machine-learning/index.html">머신러닝</a>에서 다룹니다.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+</div>
+</div>
+</div>
+<p>반대로 선형 분리가 불가능하면 퍼셉트론은 끝나지 않습니다. 어떤 직선을 골라도 틀리는 점이 있으니 영원히 직선을 옮기게 됩니다. <a href="../../../ds-ai/ds-intro/05-machine-learning-basics/03-knn.html">지난 글</a>의 겹치는 데이터에 써 보면 확인할 수 있습니다.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 5.3의 겹치는 데이터</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">1557</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="dv">40</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>cats <span class="op">=</span> np.column_stack([rng.normal(<span class="fl">6.5</span>, <span class="fl">1.4</span>, n), rng.normal(<span class="fl">3.0</span>, <span class="fl">1.0</span>, n)])</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>dogs <span class="op">=</span> np.column_stack([rng.normal(<span class="fl">4.8</span>, <span class="fl">1.6</span>, n), rng.normal(<span class="fl">4.6</span>, <span class="fl">1.4</span>, n)])</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.vstack([cats, dogs])</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.array([<span class="dv">1</span>] <span class="op">*</span> n <span class="op">+</span> [<span class="op">-</span><span class="dv">1</span>] <span class="op">*</span> n)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>w, epochs <span class="op">=</span> perceptron(X, y, max_epochs<span class="op">=</span><span class="dv">1000</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"끝난 에포크:"</span>, epochs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>끝난 에포크: None</code></pre>
+<p>1,000번의 에포크를 돌아도 끝나지 않았습니다. 현실의 데이터는 대부분 이렇게 어느 정도 겹쳐 있습니다.</p>
+<section id="이름에-담긴-뜻" class="level3">
+<h3 class="anchored" data-anchor-id="이름에-담긴-뜻">이름에 담긴 뜻</h3>
+<p>퍼셉트론(perceptron)은 1958년 심리학자 프랭크 로젠블랫(Frank Rosenblatt)이 제안한 모델로,<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> 인지를 뜻하는 perception에 당시 전자 장치에 흔히 붙이던 접미사 -tron을 합친 이름입니다. 데이터를 받아 스스로 인지하고 판단하는 기계라는 야심 찬 이름이죠. 이런 이름이 붙은 것은 퍼셉트론이 뇌의 신경세포가 작동하는 방식을 단순한 수학으로 흉내 냈기 때문입니다.</p>
+<p>신경세포에서는 가지돌기가 신호를 받고, 시냅스가 신호마다 중요도에 따라 세기를 조절하고, 세포체가 들어온 신호를 모아, 그 합이 어느 정도를 넘으면 축삭돌기가 신호를 내보냅니다. 퍼셉트론도 특성 <span class="math inline">\(x\)</span>를 입력받고(가지돌기), 특성마다 가중치 <span class="math inline">\(w\)</span>를 곱하고(시냅스), 그것을 모두 더한 <span class="math inline">\(w \cdot x + b\)</span>를 계산해서(세포체), 그 부호에 따라 <span class="math inline">\(1\)</span> 또는 <span class="math inline">\(-1\)</span>을 내놓습니다(축삭돌기). 오늘날의 신경망과 딥러닝은 이런 단위를 수없이 이어 붙인 것입니다.</p>
+</section>
+</section>
+<section id="틀린-개수를-줄이면-안-될까요" class="level2">
+<h2 class="anchored" data-anchor-id="틀린-개수를-줄이면-안-될까요">틀린 개수를 줄이면 안 될까요?</h2>
+<p>여기서 이런 생각이 들 수 있습니다. <a href="../../../ds-ai/ds-intro/05-machine-learning-basics/01-linear-regression.html">5.1</a>의 선형 회귀에서는 오차를 나타내는 손실 함수를 정하고, 그것을 최소화하는 직선을 골랐습니다. 분류에서도 <strong>틀린 개수</strong>를 손실 함수로 정하고, 그것이 가장 작은 직선을 고르면 되지 않을까요?</p>
+<p>아주 날카로운 질문이고, 방법 자체로는 타당합니다. 문제는 이 손실 함수의 모양에 있습니다. 회귀의 손실 함수는 매끄러워서 미분으로 최솟값을 찾기 쉬웠습니다. 그런데 분류에서는 맞으면 맞고 틀리면 틀린 것이지, 0.5개만큼 틀리는 일은 없습니다. 그래서 틀린 개수는 <strong>계단 모양</strong>의 함수가 됩니다.</p>
+<p><img src="figures/loss-step-vs-smooth.png" class="img-fluid" style="width:95.0%" alt="두 개의 그래프가 나란히 있다. 둘 다 가로축은 편향 b이고 가중치 w는 고정되어 있다. 왼쪽 '틀린 개수' 그래프는 주황색 계단 모양으로, 평평한 구간과 갑자기 한 칸씩 뛰는 지점이 반복되며 b가 4 근처일 때 가장 낮아 9에서 10 정도가 된다. 오른쪽 '음의 로그 우도' 그래프는 파란 매끄러운 아래로 볼록한 곡선으로, b가 약 4일 때 가장 낮다."></p>
+<p>왼쪽 그림은 겹치는 고양이·개 데이터에서 가중치를 고정하고 편향만 바꿔 가며 틀린 개수를 센 것입니다. 거의 모든 곳에서 평평하다가, 어떤 점을 지나는 순간 갑자기 한 칸씩 뜁니다. 평평한 곳에서는 미분값이 0이고 뛰는 곳에서는 미분이 되지 않으니, 미분으로 최솟값을 찾을 수 없습니다. 컴퓨터로 조금씩 움직여 가며 찾으려 해도, 직선을 살짝 움직여서는 틀린 개수가 대개 그대로라서 어느 방향으로 가야 줄어드는지 알 수 없습니다.</p>
+<p>그래서 퍼셉트론은 이런 최적화 대신, 틀린 점을 하나씩 확인하며 직선을 옮기는 방법을 쓴 것입니다. 그렇다면 오른쪽 그림처럼 <strong>매끄러운</strong> 손실 함수를 쓸 수는 없을까요?</p>
+</section>
+<section id="로지스틱-회귀" class="level2">
+<h2 class="anchored" data-anchor-id="로지스틱-회귀">로지스틱 회귀</h2>
+<p>퍼셉트론에서 손실 함수가 계단 모양이 된 근본적인 원인은, 결과를 정답 아니면 오답 두 가지로만 보았기 때문입니다. <strong>로지스틱 회귀</strong>(logistic regression)는 결과를 이분법적으로 보는 대신 <strong>확률</strong>로 봅니다. “이 사진은 고양이다”가 아니라 “이 사진이 고양이일 확률은 0.9다”라고 말하는 것입니다.</p>
+<p>생각해 보면 데이터 <span class="math inline">\((x_i, y_i)\)</span>도 언제나 딱 떨어지는 특성과 정답의 짝은 아닙니다. 귀가 뾰족하고 주둥이가 짧아도 개일 수 있으니까요. 그러니 특성 <span class="math inline">\(x\)</span>가 주어졌을 때 정답이 고양이일 <strong>확률</strong>을 생각하자는 것이 로지스틱 회귀의 아이디어입니다. 이를 위해서는 선형 분류기의 <span class="math inline">\(w \cdot x + b\)</span>, 즉 <span class="math inline">\(-\infty\)</span>부터 <span class="math inline">\(\infty\)</span>까지 아무 값이나 될 수 있는 수를 0과 1 사이의 확률로 바꿔 주는 함수가 필요합니다.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>정의 5.4.4 (시그모이드 함수)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math display">\[
+\sigma(t) := \frac{1}{1 + e^{-t}}, \qquad t \in \mathbb{R}
+\]</span></p>
+<p>을 <strong>시그모이드 함수</strong>(sigmoid function) 또는 로지스틱 함수라고 합니다.</p>
+</div>
+</div>
+<p><img src="figures/sigmoid.png" class="img-fluid" style="width:65.0%" alt="가로축 t는 −7부터 7까지, 세로축 σ(t)는 0부터 1까지인 그래프. 파란 S자 곡선이 왼쪽에서는 0에 가깝게 붙어 있다가 t = 0 근처에서 가파르게 올라가 오른쪽에서는 1에 가까워진다. t = 0에서 정확히 0.5를 지나며, 회색 점선으로 σ = 0.5와 t = 0이 표시되어 있다."></p>
+<p>시그모이드 함수는 아주 작은 수는 0에 가깝게, 아주 큰 수는 1에 가깝게 보내고, <span class="math inline">\(t = 0\)</span>일 때 정확히 <span class="math inline">\(0.5\)</span>입니다. 이렇게 <span class="math inline">\(w \cdot x + b\)</span> 꼴의 값을 받아 원하는 형태로 바꿔 주는 함수를 <strong>활성화 함수</strong>(activation function)라고도 합니다. 퍼셉트론의 <span class="math inline">\(\operatorname{sign}\)</span>도 활성화 함수의 일종이고, 시그모이드는 그것을 매끄럽게 만든 셈입니다.</p>
+<p>로지스틱 회귀에서는 정답을 <span class="math inline">\(\{-1, 1\}\)</span> 대신 <span class="math inline">\(\{0, 1\}\)</span>로 씁니다(고양이 <span class="math inline">\(1\)</span>, 개 <span class="math inline">\(0\)</span>). 확률로 다루기에 그편이 편하기 때문입니다.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>정의 5.4.5 (로지스틱 회귀)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>특성 <span class="math inline">\(x\)</span>를 가진 데이터의 정답 <span class="math inline">\(Y \in \{0, 1\}\)</span>이 <span class="math inline">\(1\)</span>일 확률을</p>
+<p><span class="math display">\[
+q(x) := \mathbb{P}(Y = 1 \mid x) = \sigma(w \cdot x + b)
+\]</span></p>
+<p>로 놓는 모델을 <strong>로지스틱 회귀</strong>(logistic regression)라고 합니다. 데이터셋 <span class="math inline">\((x_1, y_1), \ldots, (x_n, y_n)\)</span>이 서로 독립으로 얻어졌다고 할 때, <span class="math inline">\(q_i := q(x_i)\)</span>에 대해</p>
+<p><span class="math display">\[
+L(w, b) := -\sum_{i=1}^{n} \Bigl( y_i \log q_i + (1 - y_i) \log (1 - q_i) \Bigr)
+\]</span></p>
+<p>를 <strong>음의 로그 우도</strong>(negative log-likelihood)라고 하고, 이것을 최소화하는 <span class="math inline">\(w\)</span>, <span class="math inline">\(b\)</span>를 로지스틱 회귀의 해로 씁니다.</p>
+</div>
+</div>
+<p>식이 복잡해 보이지만 아이디어는 이렇습니다. 지금의 <span class="math inline">\(w\)</span>, <span class="math inline">\(b\)</span>가 맞다면, 우리가 가진 데이터의 정답들이 정확히 <span class="math inline">\(y_1, \ldots, y_n\)</span>으로 나올 확률은 얼마일까요? <span class="math inline">\(y_i = 1\)</span>인 데이터에서는 그 확률이 <span class="math inline">\(q_i\)</span>이고, <span class="math inline">\(y_i = 0\)</span>인 데이터에서는 <span class="math inline">\(1 - q_i\)</span>입니다. 이 둘은 <span class="math inline">\(q_i^{y_i}(1 - q_i)^{1 - y_i}\)</span> 하나로 쓸 수 있고, 데이터가 서로 독립이라면 전체 확률은 이것들을 모두 곱한</p>
+<p><span class="math display">\[
+\prod_{i=1}^{n} q_i^{y_i} (1 - q_i)^{1 - y_i}
+\]</span></p>
+<p>입니다. 이것을 <span class="math inline">\(w\)</span>, <span class="math inline">\(b\)</span>의 함수로 본 것을 <strong>우도 함수</strong>(likelihood function)라고 합니다. 우도가 크다는 것은 그 <span class="math inline">\(w\)</span>, <span class="math inline">\(b\)</span> 아래에서 지금의 데이터가 나올 가능성이 높다, 즉 그 <span class="math inline">\(w\)</span>, <span class="math inline">\(b\)</span>가 데이터를 그럴듯하게 설명한다는 뜻입니다. 그래서 우도를 가장 크게 만드는 <span class="math inline">\(w\)</span>, <span class="math inline">\(b\)</span>를 고릅니다. 이 방법을 <strong>최대우도 추정</strong>(maximum likelihood estimation)이라고 하는데, 자세한 이야기는 <a href="../../../stats/basic-stats/index.html">기초 통계학</a>과 <a href="../../../ds-ai/data-analysis-inference/index.html">수리적 데이터 분석과 통계적 추론</a>에서 다룹니다.</p>
+<p>곱은 다루기 불편하므로 로그를 씌워 합으로 바꾸고, 다시 마이너스를 붙입니다. 로그는 증가함수라서 최댓값의 위치를 바꾸지 않고, 마이너스를 붙이면 최댓값을 찾는 문제가 최솟값을 찾는 문제로 바뀝니다. 그렇게 얻은 것이 정의 5.4.5의 <span class="math inline">\(L(w, b)\)</span>입니다. 이 손실 함수는 앞의 그림 오른쪽처럼 매끄럽고 아래로 볼록해서, 미분을 이용해 최솟값을 찾을 수 있습니다. 다만 선형 회귀와 달리 해를 정확한 공식으로 쓸 수는 없어서, 컴퓨터가 수치적으로 조금씩 다가가며 찾습니다. 이런 방법은 <a href="../../../ds-ai/numerical-optimization/index.html">수치적 방법론과 최적화</a>에서 다룹니다.</p>
+<p>이렇게 퍼셉트론에서는 쓸 수 없었던 “손실 함수를 정하고 최소화한다”는 우아한 학습을 되찾았습니다. scikit-learn으로 겹치는 고양이·개 데이터에 써 보겠습니다.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LogisticRegression</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>y01 <span class="op">=</span> (y <span class="op">==</span> <span class="dv">1</span>).astype(<span class="bu">int</span>)            <span class="co"># 고양이 = 1, 개 = 0</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>clf <span class="op">=</span> LogisticRegression().fit(X, y01)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>w, b <span class="op">=</span> clf.coef_[<span class="dv">0</span>], clf.intercept_[<span class="dv">0</span>]</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"w = (</span><span class="sc">{</span>w[<span class="dv">0</span>]<span class="sc">:.3f}</span><span class="ss">, </span><span class="sc">{</span>w[<span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">), b = </span><span class="sc">{</span>b<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"정확도: </span><span class="sc">{</span>clf<span class="sc">.</span>score(X, y01)<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>new_photos <span class="op">=</span> np.array([[<span class="fl">8.0</span>, <span class="fl">2.0</span>], [<span class="fl">5.5</span>, <span class="fl">4.0</span>], [<span class="fl">3.0</span>, <span class="fl">6.0</span>]])</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x_new, p <span class="kw">in</span> <span class="bu">zip</span>(new_photos, clf.predict_proba(new_photos)[:, <span class="dv">1</span>]):</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>x_new<span class="sc">}</span><span class="ss">: 고양이일 확률 </span><span class="sc">{</span>p<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>w = (0.633, -2.048), b = 4.119
+정확도: 0.875
+[8. 2.]: 고양이일 확률 0.994
+[5.5 4. ]: 고양이일 확률 0.356
+[3. 6.]: 고양이일 확률 0.002</code></pre>
+<p>퍼셉트론은 끝나지도 못했던 데이터에서 로지스틱 회귀는 87.5%의 정확도를 냈습니다.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> 게다가 귀가 아주 뾰족하고 주둥이가 짧은 사진은 고양이일 확률이 99.4%, 애매한 사진은 35.6%처럼 <strong>얼마나 확신하는지</strong>까지 알려 줍니다.</p>
+<p><img src="figures/logistic-probability.png" class="img-fluid" style="width:80.0%" alt="겹치는 고양이(주황색 원)와 개(파란 네모) 산점도 위에, 고양이일 확률이 색으로 칠해져 있다. 오른쪽 아래로 갈수록 붉은색으로 확률이 1에 가깝고, 왼쪽 위로 갈수록 푸른색으로 0에 가깝다. 색은 비스듬한 띠 모양으로 바뀌고, 확률이 정확히 0.5인 곳에 회색 직선이 그어져 있다. 이 직선은 두 무리 사이를 지나며, 직선 근처의 띠에서는 두 무리의 점이 섞여 있다."></p>
+<p>확률이 0.5 이상이면 고양이, 미만이면 개로 분류하면 됩니다. 그런데 시그모이드 함수는 <span class="math inline">\(t = 0\)</span>일 때 정확히 <span class="math inline">\(0.5\)</span>이므로</p>
+<p><span class="math display">\[
+q(x) \ge 0.5 \iff w \cdot x + b \ge 0
+\]</span></p>
+<p>입니다. 즉 그림의 회색 선처럼, 로지스틱 회귀의 결정 경계도 <span class="math inline">\(w \cdot x + b = 0\)</span>이라는 <strong>직선</strong>입니다. 시그모이드라는 곡선 함수가 등장해서 비선형 분류기처럼 보이지만, 로지스틱 회귀도 선형 분류기입니다. 퍼셉트론과 로지스틱 회귀는 같은 모양의 경계를 쓰고, 그 경계를 <strong>고르는 방법</strong>만 다른 것입니다.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">퍼셉트론</th>
+<th style="text-align: left;">로지스틱 회귀</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">결정 경계</td>
+<td style="text-align: left;">직선 <span class="math inline">\(w \cdot x + b = 0\)</span></td>
+<td style="text-align: left;">직선 <span class="math inline">\(w \cdot x + b = 0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">학습 방법</td>
+<td style="text-align: left;">틀린 점마다 경계를 옮김</td>
+<td style="text-align: left;">음의 로그 우도를 최소화</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">결과</td>
+<td style="text-align: left;">범주만</td>
+<td style="text-align: left;">범주와 그 확률</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">선형 분리가 안 되는 데이터</td>
+<td style="text-align: left;">끝나지 않음</td>
+<td style="text-align: left;">문제없이 학습</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">장점</td>
+<td style="text-align: left;">계산이 아주 단순하고 빠름, 신경망의 기본 단위</td>
+<td style="text-align: left;">확률을 주므로 신뢰구간, 가설 검정 같은 통계적 추론이 가능</td>
+</tr>
+</tbody>
+</table>
+<p>그런데 퍼셉트론의 결과 그림을 다시 보면 마음에 걸리는 점이 있습니다. 직선이 고양이 무리에 바짝 붙어 있어서, 고양이 사진이 조금만 다르게 생겨도 개로 분류될 것 같습니다. 모든 데이터를 맞히는 직선은 여러 개인데, 그중 어떤 것이 가장 좋은 직선일까요? <a href="../../../ds-ai/ds-intro/05-machine-learning-basics/05-svm.html">다음 글</a>에서는 이 질문에 답하는 서포트 벡터 머신을 다룹니다.</p>
+<hr>
+<section id="연결되는-개념" class="level3">
+<h3 class="anchored" data-anchor-id="연결되는-개념">연결되는 개념</h3>
+<ul>
+<li><span class="math inline">\(\leftarrow\)</span> <strong>이전 개념:</strong> <a href="../../../ds-ai/ds-intro/05-machine-learning-basics/03-knn.html">5.3 분류와 k-최근접 이웃</a></li>
+<li><span class="math inline">\(\rightarrow\)</span> <strong>다음 개념:</strong> <a href="../../../ds-ai/ds-intro/05-machine-learning-basics/05-svm.html">5.5 서포트 벡터 머신</a></li>
+</ul>
+
+
+</section>
+</section>
+
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>처음 증명은 A. B. J. Novikoff, “On convergence proofs on perceptrons”, <em>Proceedings of the Symposium on the Mathematical Theory of Automata</em> 12, 1962, pp.&nbsp;615–622.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>F. Rosenblatt, “The perceptron: A probabilistic model for information storage and organization in the brain”, <em>Psychological Review</em> 65(6), 1958, pp.&nbsp;386–408.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>scikit-learn의 <code>LogisticRegression</code>은 기본 설정에서 음의 로그 우도에 <a href="../../../ds-ai/ds-intro/05-machine-learning-basics/06-overfitting-cross-validation.html">5.6</a>에서 다룰 정규화 항을 조금 더한 함수를 최소화합니다. 데이터가 선형 분리 가능하면 순수한 음의 로그 우도는 <span class="math inline">\(w\)</span>를 끝없이 키울수록 계속 작아져서 최솟값이 없는데, 정규화 항이 이를 막아 줍니다.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const categoryLinks = {
+    "수학": "/math/index.html",
+    "확률과 통계": "/stats/index.html",
+    "컴퓨터 공학": "/cs/index.html",
+    "데이터 사이언스·AI": "/ds-ai/index.html",
+    "경영/경제": "/biz-econ/index.html",
+    "의학통계·바이오메트리": "/biostat/index.html"
+  };
+  document.querySelectorAll('.navbar-nav .nav-item.dropdown > a.nav-link').forEach(function(el) {
+    const label = el.textContent.trim();
+    if (categoryLinks[label]) {
+      el.setAttribute('href', categoryLinks[label]);
+      el.addEventListener('click', function(e) {
+        if (window.innerWidth >= 992) {
+          window.location.href = categoryLinks[label];
+        }
+      });
+    }
+  });
+
+  /* ---------------------------------------------------------------
+     메가 메뉴: 드롭다운을 그룹(헤더 단위)별 가로 열로 재배치
+     - 첫 헤더 이전 항목(예: "전체 과목 보기")은 상단 한 줄로
+     - 한 그룹의 과목이 MAX_ROWS 개를 넘으면 그 그룹 안에서 열을 나눔
+     --------------------------------------------------------------- */
+  const MAX_ROWS = 7;      // 한 열에 들어갈 최대 과목 수
+  const EDGE = 16;         // 화면 가장자리 여백(px)
+
+  document.querySelectorAll('.navbar .nav-item.dropdown > .dropdown-menu').forEach(function(menu) {
+    const items = Array.from(menu.children);
+    if (items.filter(function(li) { return li.classList.contains('dropdown-header'); }).length < 2) return;
+
+    const top = document.createElement('li');
+    top.className = 'mega-top';
+    const groupsWrap = document.createElement('li');
+    groupsWrap.className = 'mega-groups';
+
+    let current = null;
+    items.forEach(function(li) {
+      if (li.querySelector('.dropdown-divider')) { li.remove(); return; }
+      if (li.classList.contains('dropdown-header')) {
+        const group = document.createElement('div');
+        group.className = 'mega-group';
+        const header = document.createElement('div');
+        header.className = 'dropdown-header';
+        header.textContent = li.textContent.trim();
+        const list = document.createElement('ul');
+        list.className = 'mega-items';
+        group.appendChild(header);
+        group.appendChild(list);
+        groupsWrap.appendChild(group);
+        current = list;
+        li.remove();
+        return;
+      }
+      if (current) {
+        current.appendChild(li);
+      } else {
+        top.appendChild(li.querySelector('a') || li);
+        li.remove();
+      }
+    });
+
+    groupsWrap.querySelectorAll('.mega-items').forEach(function(list) {
+      const n = list.children.length;
+      const cols = Math.max(1, Math.ceil(n / MAX_ROWS));
+      list.style.setProperty('--mega-rows', Math.ceil(n / cols));
+    });
+
+    menu.innerHTML = '';
+    if (top.children.length) menu.appendChild(top);
+    menu.appendChild(groupsWrap);
+    menu.classList.add('mega-menu');
+  });
+
+  /* 펼친 메뉴가 화면 오른쪽 밖으로 나가지 않도록 위치 보정 */
+  function fitToViewport(menu) {
+    if (window.innerWidth < 992) { menu.style.left = ''; return; }
+    menu.style.left = '0px';
+    const rect = menu.getBoundingClientRect();
+    if (rect.width === 0) return;
+    let shift = 0;
+    const overflow = rect.right - (window.innerWidth - EDGE);
+    if (overflow > 0) shift = -overflow;
+    if (rect.left + shift < EDGE) shift = EDGE - rect.left;
+    menu.style.left = shift + 'px';
+  }
+
+  document.querySelectorAll('.navbar .nav-item.dropdown').forEach(function(item) {
+    const menu = item.querySelector(':scope > .dropdown-menu.mega-menu');
+    if (!menu) return;
+    const fit = function() { requestAnimationFrame(function() { fitToViewport(menu); }); };
+    item.addEventListener('mouseenter', fit);
+    item.addEventListener('focusin', fit);
+    item.addEventListener('shown.bs.dropdown', fit);
+  });
+});
+</script>
+<script>
+/* 좌측 사이드바 맨 위 과목명: "한국어(English)" → 한국어 / English 두 줄로 나눠 표시 */
+document.addEventListener("DOMContentLoaded", function () {
+  var el = document.querySelector("#quarto-sidebar .sidebar-menu-container > ul > li > .sidebar-item-container .menu-text, #quarto-sidebar .sidebar-menu-container > ul > li > .sidebar-item-text .menu-text");
+  if (!el) return;
+  var m = el.textContent.trim().match(/^(.+?)\s*\((.+)\)$/);
+  if (!m) return;
+  el.textContent = m[1];
+  var en = document.createElement("span");
+  en.className = "menu-subtitle";
+  en.textContent = m[2];
+  el.appendChild(en);
+});
+</script>
+
+<script>
+/* open-first-part: 과목 소개 글을 보고 있으면 사이드바의 첫 번째 부를 펼쳐 둠 */
+document.addEventListener("DOMContentLoaded", function () {
+  var root = document.querySelector("#quarto-sidebar .sidebar-menu-container > ul > li");
+  if (!root || !root.querySelector(":scope > .sidebar-item-container > a.active")) return;
+  var label = root.querySelector(":scope > .depth1 > li > .sidebar-item-container > a.sidebar-item-text:not([href])");
+  if (!label) return;
+  var part = label.closest("li");
+  part.querySelector(":scope > ul").classList.add("show");
+  part.querySelectorAll(':scope > .sidebar-item-container > [data-bs-toggle="collapse"]').forEach(function (a) {
+    a.classList.remove("collapsed");
+    a.setAttribute("aria-expanded", "true");
+  });
+});
+</script>
+<script data-goatcounter="https://xkwhd1557.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/xkwhd1557\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../../ds-ai/ds-intro/05-machine-learning-basics/03-knn.html" class="pagination-link" aria-label="5.3 분류와 k-최근접 이웃">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">5.3 분류와 k-최근접 이웃</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../../ds-ai/ds-intro/05-machine-learning-basics/05-svm.html" class="pagination-link" aria-label="5.5 서포트 벡터 머신">
+        <span class="nav-page-text">5.5 서포트 벡터 머신</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 xkwhd1557 · 글은 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko">CC BY-NC-ND 4.0</a>에 따라 이용할 수 있습니다.<br> <a href="../../../privacy.html">개인정보 처리방침</a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

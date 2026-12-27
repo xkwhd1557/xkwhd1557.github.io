@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-23">
+<meta name="description" content="시계열에 선형, 지수, 로지스틱 추세를 맞추는 방법을 다룹니다. 미국 GDP로 고차 다항식 외삽의 위험을 확인하고, 1920년 펄과 리드의 미국 인구 예측을 재현해 포화 수준 추정이 왜 어려운지 살펴봅니다.">
+
+<title>2.1 추세선 맞추기: 선형, 지수, 로지스틱 추세 – Study Archive</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../biz-econ/time-series/02-trend-and-seasonality/02-moving-average-and-hp-filter.html" rel="next">
+<link href="../../../biz-econ/time-series/02-trend-and-seasonality/index.html" rel="prev">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-a49f9dcd2cee84608714aac2541b67f9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="2.1 추세선 맞추기: 선형, 지수, 로지스틱 추세 – Study Archive">
+<meta property="og:description" content="시계열에 선형, 지수, 로지스틱 추세를 맞추는 방법을 다룹니다. 미국 GDP로 고차 다항식 외삽의 위험을 확인하고, 1920년 펄과 리드의 미국 인구 예측을 재현해 포화 수준 추정이 왜 어려운지 살펴봅니다.">
+<meta property="og:image" content="https://xkwhd1557.github.io/biz-econ/time-series/02-trend-and-seasonality/figures/trend-shapes.png">
+<meta property="og:site_name" content="Study Archive">
+<meta property="og:image:alt" content="네 가지 추세 함수의 모양을 그린 그림. 선형 추세는 일정한 기울기로 올라가고, 지수 추세는 점점 가팔라진다. 수렴형 추세는 처음에 빠르게 오르다가 점선으로 표시한 수준에 가까워지며 평평해지고, 로지스틱 추세는 천천히 시작해 빠르게 오른 뒤 점선 수준에서 멈추는 S자 모양이다.">
+<meta property="og:image:height" content="840">
+<meta property="og:image:width" content="1350">
+<meta name="twitter:title" content="2.1 추세선 맞추기: 선형, 지수, 로지스틱 추세 – Study Archive">
+<meta name="twitter:description" content="시계열에 선형, 지수, 로지스틱 추세를 맞추는 방법을 다룹니다. 미국 GDP로 고차 다항식 외삽의 위험을 확인하고, 1920년 펄과 리드의 미국 인구 예측을 재현해 포화 수준 추정이 왜 어려운지 살펴봅니다.">
+<meta name="twitter:image" content="https://xkwhd1557.github.io/biz-econ/time-series/02-trend-and-seasonality/figures/trend-shapes.png">
+<meta name="twitter:image:alt" content="네 가지 추세 함수의 모양을 그린 그림. 선형 추세는 일정한 기울기로 올라가고, 지수 추세는 점점 가팔라진다. 수렴형 추세는 처음에 빠르게 오르다가 점선으로 표시한 수준에 가까워지며 평평해지고, 로지스틱 추세는 천천히 시작해 빠르게 오른 뒤 점선 수준에서 멈추는 S자 모양이다.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Study Archive</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../articles/index.html"> 
+<span class="menu-text">일반 아티클</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">수학</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-">    
+        <li>
+    <a class="dropdown-item" href="../../../math/index.html">
+ <span class="dropdown-text">📋 수학 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../math/math-intro/index.html">
+ <span class="dropdown-text">대학 수학 입문</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/analysis/index.html">
+ <span class="dropdown-text">해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/linear-algebra/index.html">
+ <span class="dropdown-text">선형대수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/discrete-math/index.html">
+ <span class="dropdown-text">이산수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/math-programming/index.html">
+ <span class="dropdown-text">수학적 프로그래밍 (Python)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/latex/index.html">
+ <span class="dropdown-text">LaTeX</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/scientific-writing/index.html">
+ <span class="dropdown-text">수학 학술 논문 작성법</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/math-toolkit/index.html">
+ <span class="dropdown-text">수학 계산 툴킷</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 수학 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../math/complex-analysis/index.html">
+ <span class="dropdown-text">복소해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/ode/index.html">
+ <span class="dropdown-text">상미분방정식</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/dynamical-systems/index.html">
+ <span class="dropdown-text">동적 시스템</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/measure-theory/index.html">
+ <span class="dropdown-text">측도론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/pde-intro/index.html">
+ <span class="dropdown-text">기초 편미분방정식</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/general-topology/index.html">
+ <span class="dropdown-text">일반위상수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/algebra/index.html">
+ <span class="dropdown-text">대수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/number-theory/index.html">
+ <span class="dropdown-text">정수론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/geometry/index.html">
+ <span class="dropdown-text">기하학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/mathematical-logic/index.html">
+ <span class="dropdown-text">수리논리학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/set-theory/index.html">
+ <span class="dropdown-text">공리적 집합론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/numerical-methods/index.html">
+ <span class="dropdown-text">수치적 방법론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/optimization/index.html">
+ <span class="dropdown-text">수학적 최적화</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../math/functional-analysis/index.html">
+ <span class="dropdown-text">함수해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/topological-vector-spaces/index.html">
+ <span class="dropdown-text">위상벡터공간론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/pde-advanced/index.html">
+ <span class="dropdown-text">편미분방정식</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/manifold-analysis/index.html">
+ <span class="dropdown-text">다양체 해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/rkhs/index.html">
+ <span class="dropdown-text">RKHS 이론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/differential-geometry/index.html">
+ <span class="dropdown-text">미분기하학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/numerical-ode/index.html">
+ <span class="dropdown-text">수치적 상미분방정식</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/scientific-computing/index.html">
+ <span class="dropdown-text">과학계산</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/inverse-problems/index.html">
+ <span class="dropdown-text">역문제</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--1" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">확률과 통계</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--1">    
+        <li>
+    <a class="dropdown-item" href="../../../stats/index.html">
+ <span class="dropdown-text">📋 확률과 통계 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../stats/prob-theory/index.html">
+ <span class="dropdown-text">기초 확률론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/basic-stats/index.html">
+ <span class="dropdown-text">기초 통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/linear-models/index.html">
+ <span class="dropdown-text">기초 선형 모델</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stat-programming/index.html">
+ <span class="dropdown-text">통계적 프로그래밍</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../stats/measure-prob/index.html">
+ <span class="dropdown-text">측도론적 확률론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stochastic-convergence/index.html">
+ <span class="dropdown-text">확률적 수렴과 오차 분석</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stochastic-processes/index.html">
+ <span class="dropdown-text">확률과정론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/math-stats/index.html">
+ <span class="dropdown-text">수리통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stochastic-simulation/index.html">
+ <span class="dropdown-text">확률적 시뮬레이션</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/actuarial-math/index.html">
+ <span class="dropdown-text">보험수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/prob-toolkit/index.html">
+ <span class="dropdown-text">확률 계산 툴킷</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../stats/stochastic-calculus/index.html">
+ <span class="dropdown-text">확률해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/markov-processes/index.html">
+ <span class="dropdown-text">마르코프 프로세스</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/diffusion-models/index.html">
+ <span class="dropdown-text">디퓨전 모델</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/gaussian-processes/index.html">
+ <span class="dropdown-text">가우시안 프로세스</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/non-euclidean-stats/index.html">
+ <span class="dropdown-text">비유클리드 통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stats-for-stoch-proc/index.html">
+ <span class="dropdown-text">확률과정의 통계추론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/nonparametric-stats/index.html">
+ <span class="dropdown-text">비모수 통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/topological-data-analysis/index.html">
+ <span class="dropdown-text">위상수학적 데이터 분석</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/statistical-learning-theory/index.html">
+ <span class="dropdown-text">통계적 학습 이론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/statistical-inverse-problems/index.html">
+ <span class="dropdown-text">통계적 역문제</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/statistical-modelling/index.html">
+ <span class="dropdown-text">통계적 모델링</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/asymptotic-statistics/index.html">
+ <span class="dropdown-text">점근 통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/time-series-foundations/index.html">
+ <span class="dropdown-text">시계열 분석의 통계적 기초</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--2" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">컴퓨터 공학</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--2">    
+        <li>
+    <a class="dropdown-item" href="../../../cs/index.html">
+ <span class="dropdown-text">📋 컴퓨터 공학 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../cs/cs-intro/index.html">
+ <span class="dropdown-text">컴퓨터 과학 원론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../cs/c-programming/index.html">
+ <span class="dropdown-text">C언어</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../cs/algorithms-data-structures/index.html">
+ <span class="dropdown-text">알고리즘과 자료구조</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../cs/theoretical-cs/index.html">
+ <span class="dropdown-text">이론 컴퓨터과학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../cs/database-systems/index.html">
+ <span class="dropdown-text">데이터베이스 시스템</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../cs/formal-systems/index.html">
+ <span class="dropdown-text">형식 시스템</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../cs/advanced/index.html">
+ <span class="dropdown-text">심화 과정 (준비 중)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-ai" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">데이터 사이언스·AI</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-ai">    
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/index.html">
+ <span class="dropdown-text">📋 데이터 사이언스·AI 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/ds-intro/index.html">
+ <span class="dropdown-text">데이터 사이언스 개론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/ds-society/index.html">
+ <span class="dropdown-text">데이터 사이언스와 사회</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/ai-math-intro/index.html">
+ <span class="dropdown-text">고등학교 인공지능 수학</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/numerical-optimization/index.html">
+ <span class="dropdown-text">수치적 방법론과 최적화</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/machine-learning/index.html">
+ <span class="dropdown-text">머신러닝</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/deep-learning-cv/index.html">
+ <span class="dropdown-text">딥러닝과 컴퓨터 비전</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/ai-intro/index.html">
+ <span class="dropdown-text">인공지능 원론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/data-analysis-inference/index.html">
+ <span class="dropdown-text">수리적 데이터 분석과 통계적 추론</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/statistical-foundations/index.html">
+ <span class="dropdown-text">데이터 사이언스의 통계적 기초</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/mathematical-foundations/index.html">
+ <span class="dropdown-text">머신러닝의 수리적 기초</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/advanced-linear-algebra/index.html">
+ <span class="dropdown-text">데이터 사이언스를 위한 선형대수학</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--3" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">경영/경제</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--3">    
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/index.html">
+ <span class="dropdown-text">📋 경영/경제 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/biz-intro/index.html">
+ <span class="dropdown-text">경영학 원론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/econ-intro/index.html">
+ <span class="dropdown-text">경제학 원론</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/accounting/index.html">
+ <span class="dropdown-text">회계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/production-logistics/index.html">
+ <span class="dropdown-text">생산물류관리</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/decision-theory/index.html">
+ <span class="dropdown-text">의사결정론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/microeconomics/index.html">
+ <span class="dropdown-text">미시경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/macroeconomics/index.html">
+ <span class="dropdown-text">거시경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/finance-investment/index.html">
+ <span class="dropdown-text">재무와 투자론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/monetary-economics/index.html">
+ <span class="dropdown-text">화폐금융론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/labor-economics/index.html">
+ <span class="dropdown-text">노동경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/game-theory/index.html">
+ <span class="dropdown-text">게임이론 개론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/supply-chain/index.html">
+ <span class="dropdown-text">공급망 관리 (SCM)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/market-research/index.html">
+ <span class="dropdown-text">시장조사론의 기초</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/time-series/index.html">
+ <span class="dropdown-text">시계열 분석</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/econometrics/index.html">
+ <span class="dropdown-text">계량경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/insurance-economics/index.html">
+ <span class="dropdown-text">보험경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/quantitative-risk/index.html">
+ <span class="dropdown-text">계량 리스크 관리</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/corporate-finance/index.html">
+ <span class="dropdown-text">기업재무론</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--4" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">의학통계·바이오메트리</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--4">    
+        <li>
+    <a class="dropdown-item" href="../../../biostat/index.html">
+ <span class="dropdown-text">📋 의학통계·바이오메트리 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biostat/biostat-intro/index.html">
+ <span class="dropdown-text">의학통계학 개론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biostat/epidemiology/index.html">
+ <span class="dropdown-text">역학 연구방법론</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biostat/clinical-trials/index.html">
+ <span class="dropdown-text">임상시험 통계방법론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biostat/survival-analysis/index.html">
+ <span class="dropdown-text">생존분석</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biostat/bioinformatics/index.html">
+ <span class="dropdown-text">생물정보통계학</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biostat/causal-inference/index.html">
+ <span class="dropdown-text">인과추론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biostat/longitudinal-data/index.html">
+ <span class="dropdown-text">종단적 데이터 분석</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-language" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">🌐 Language</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-language">    
+        <li>
+    <a class="dropdown-item" href="../../../index.html">
+ <span class="dropdown-text">한국어 (KO)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../lang/en-coming-soon.html">
+ <span class="dropdown-text">English (EN)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../lang/de-coming-soon.html">
+ <span class="dropdown-text">Deutsch (DE)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/xkwhd1557/xkwhd1557.github.io"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../biz-econ/time-series/index.html">시계열 분석(Time Series Analysis)</a></li><li class="breadcrumb-item"><a href="../../../biz-econ/time-series/01-time-series-data/index.html">1부 시계열 읽기</a></li><li class="breadcrumb-item"><a href="../../../biz-econ/time-series/02-trend-and-seasonality/index.html">2 추세와 계절성</a></li><li class="breadcrumb-item"><a href="../../../biz-econ/time-series/02-trend-and-seasonality/01-trend-curves.html">2.1 추세선 맞추기: 선형, 지수, 로지스틱 추세</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../biz-econ/time-series/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">시계열 분석(Time Series Analysis)</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="true" aria-label="Toggle section: 시계열 분석(Time Series Analysis)">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">1부 시계열 읽기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../biz-econ/time-series/01-time-series-data/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 시계열 데이터 첫걸음</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="false" aria-label="Toggle section: 1 시계열 데이터 첫걸음">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../biz-econ/time-series/01-time-series-data/01-what-is-a-time-series.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.1 시계열 데이터란 무엇인가</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../biz-econ/time-series/01-time-series-data/02-log-and-growth-rates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.2 로그 변환과 증가율</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../biz-econ/time-series/01-time-series-data/03-components.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.3 추세, 순환, 계절성으로 나누어 보기</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../biz-econ/time-series/02-trend-and-seasonality/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 추세와 계절성</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="true" aria-label="Toggle section: 2 추세와 계절성">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth3 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../biz-econ/time-series/02-trend-and-seasonality/01-trend-curves.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">2.1 추세선 맞추기: 선형, 지수, 로지스틱 추세</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../biz-econ/time-series/02-trend-and-seasonality/02-moving-average-and-hp-filter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.2 이동평균과 호드릭-프레스콧 필터</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../biz-econ/time-series/02-trend-and-seasonality/03-seasonal-dummies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.3 계절 더미와 계절조정</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">2부 ARIMA로 예측하기</span></span>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">3부 변동성과 위험</span></span>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#들어가며" id="toc-들어가며" class="nav-link active" data-scroll-target="#들어가며">들어가며</a></li>
+  <li><a href="#추세를-함수로-쓰기" id="toc-추세를-함수로-쓰기" class="nav-link" data-scroll-target="#추세를-함수로-쓰기">추세를 함수로 쓰기</a></li>
+  <li><a href="#회귀분석으로-맞추기" id="toc-회귀분석으로-맞추기" class="nav-link" data-scroll-target="#회귀분석으로-맞추기">회귀분석으로 맞추기</a>
+  <ul class="collapse">
+  <li><a href="#계수의-표준오차를-믿지-마세요" id="toc-계수의-표준오차를-믿지-마세요" class="nav-link" data-scroll-target="#계수의-표준오차를-믿지-마세요">계수의 표준오차를 믿지 마세요</a></li>
+  </ul></li>
+  <li><a href="#언젠가는-멈추는-성장" id="toc-언젠가는-멈추는-성장" class="nav-link" data-scroll-target="#언젠가는-멈추는-성장">언젠가는 멈추는 성장</a>
+  <ul class="collapse">
+  <li><a href="#공식이-없으면-조금씩-다가갑니다" id="toc-공식이-없으면-조금씩-다가갑니다" class="nav-link" data-scroll-target="#공식이-없으면-조금씩-다가갑니다">공식이 없으면 조금씩 다가갑니다</a></li>
+  </ul></li>
+  <li><a href="#년의-예측을-재현해-보기" id="toc-년의-예측을-재현해-보기" class="nav-link" data-scroll-target="#년의-예측을-재현해-보기">1920년의 예측을 재현해 보기</a></li>
+  <li><a href="#추세선을-쓸-때-기억할-것" id="toc-추세선을-쓸-때-기억할-것" class="nav-link" data-scroll-target="#추세선을-쓸-때-기억할-것">추세선을 쓸 때 기억할 것</a></li>
+  <li><a href="#정리" id="toc-정리" class="nav-link" data-scroll-target="#정리">정리</a>
+  <ul class="collapse">
+  <li><a href="#연결되는-개념" id="toc-연결되는-개념" class="nav-link" data-scroll-target="#연결되는-개념">연결되는 개념</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../biz-econ/time-series/index.html">시계열 분석(Time Series Analysis)</a></li><li class="breadcrumb-item"><a href="../../../biz-econ/time-series/01-time-series-data/index.html">1부 시계열 읽기</a></li><li class="breadcrumb-item"><a href="../../../biz-econ/time-series/02-trend-and-seasonality/index.html">2 추세와 계절성</a></li><li class="breadcrumb-item"><a href="../../../biz-econ/time-series/02-trend-and-seasonality/01-trend-curves.html">2.1 추세선 맞추기: 선형, 지수, 로지스틱 추세</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">2.1 추세선 맞추기: 선형, 지수, 로지스틱 추세</h1>
+<p class="subtitle lead">2장 추세와 계절성 · 잘 맞는 곡선이 잘 맞히는 곡선은 아닙니다</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">경영/경제</div>
+    <div class="quarto-category">시계열 분석</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    시계열에 선형, 지수, 로지스틱 추세를 맞추는 방법을 다룹니다. 미국 GDP로 고차 다항식 외삽의 위험을 확인하고, 1920년 펄과 리드의 미국 인구 예측을 재현해 포화 수준 추정이 왜 어려운지 살펴봅니다.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 23, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="들어가며" class="level2">
+<h2 class="anchored" data-anchor-id="들어가며">들어가며</h2>
+<p>1920년, 두 명의 과학자가 미국의 인구를 하나의 곡선으로 그려 냈습니다. 1790년부터 1910년까지 열세 번의 인구 조사 결과가 곡선 위에 거의 완벽하게 놓였습니다. 그리고 그 곡선은 미국의 인구가 약 <strong>1억 9,700만 명</strong>을 넘지 못한다고 말하고 있었습니다.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>2020년 미국의 인구는 3억 3,100만 명입니다. 이렇게 잘 맞는 곡선이 어쩌다 이렇게 크게 빗나갔을까요?</p>
+<p>이번 글에서는 시계열의 추세를 <strong>시간의 함수 하나</strong>로 쓰는 방법을 다룹니다. 어떤 모양의 함수를 쓸 수 있는지, 어떻게 맞추는지, 그리고 그 선을 미래로 늘일 때 무엇을 조심해야 하는지를 살펴보겠습니다.</p>
+</section>
+<section id="추세를-함수로-쓰기" class="level2">
+<h2 class="anchored" data-anchor-id="추세를-함수로-쓰기">추세를 함수로 쓰기</h2>
+<p><a href="../../../biz-econ/time-series/01-time-series-data/03-components.html">1.3절</a>의 가법 모형에서 계절성이 없거나 이미 덜어 냈다면, 남는 것은 추세와 그 주변의 출렁임입니다.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>정의 2.1.1 (추세 모형)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>시계열을 <span class="math display">\[Y_t = m_t + U_t, \qquad \mathbb{E}(U_t) = 0\]</span> 으로 쓰고, <span class="math inline">\(m_t\)</span>를 몇 개의 매개변수를 가진 시점 <span class="math inline">\(t\)</span>의 함수로 두는 모형을 <strong>추세 모형</strong>(trend model)이라고 합니다.</p>
+</div>
+</div>
+<p><span class="math inline">\(m_t\)</span>의 모양으로는 다음 네 가지가 대표적입니다.</p>
+<p><img src="figures/trend-shapes.png" class="img-fluid" style="width:85.0%" alt="네 가지 추세 함수의 모양을 그린 그림. 선형 추세는 일정한 기울기로 올라가고, 지수 추세는 점점 가팔라진다. 수렴형 추세는 처음에 빠르게 오르다가 점선으로 표시한 수준에 가까워지며 평평해지고, 로지스틱 추세는 천천히 시작해 빠르게 오른 뒤 점선 수준에서 멈추는 S자 모양이다."></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">추세</th>
+<th style="text-align: left;">식</th>
+<th style="text-align: left;">이럴 때 떠올립니다</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">선형</td>
+<td style="text-align: left;"><span class="math inline">\(m_t = \alpha_0 + \alpha_1 t\)</span></td>
+<td style="text-align: left;">매 기간 비슷한 <strong>양</strong>만큼 늘어난다</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">지수</td>
+<td style="text-align: left;"><span class="math inline">\(m_t = \exp(\alpha_0 + \alpha_1 t)\)</span></td>
+<td style="text-align: left;">매 기간 비슷한 <strong>비율</strong>로 늘어난다</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">수렴형</td>
+<td style="text-align: left;"><span class="math inline">\(m_t = \alpha_0 + \alpha_1 \rho^t\)</span>, <span class="math inline">\(0 &lt; \rho &lt; 1\)</span></td>
+<td style="text-align: left;">어떤 수준에 점점 가까워진다</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">로지스틱</td>
+<td style="text-align: left;"><span class="math inline">\(m_t = \dfrac{\gamma}{1 + \alpha_1 \rho^t}\)</span>, <span class="math inline">\(0 &lt; \rho &lt; 1\)</span></td>
+<td style="text-align: left;">퍼져 나가다가 시장이 가득 차면 멈춘다</td>
+</tr>
+</tbody>
+</table>
+<p>지수 추세는 새로 배울 것이 없습니다. 로그를 취하면 <span class="math inline">\(\ln m_t = \alpha_0 + \alpha_1 t\)</span>로 선형 추세가 되기 때문입니다. <a href="../../../biz-econ/time-series/01-time-series-data/02-log-and-growth-rates.html">1.2절</a>에서 본 것처럼 이때 기울기 <span class="math inline">\(\alpha_1\)</span>은 한 기간의 성장률로 읽습니다. 미국의 로그 실질 GDP에 직선을 맞추면 분기 기울기가 0.00517이 나오고, 연간으로 바꾸면 <span class="math inline">\(e^{4 \times 0.00517} - 1 \approx 3.2\%\)</span>입니다.</p>
+</section>
+<section id="회귀분석으로-맞추기" class="level2">
+<h2 class="anchored" data-anchor-id="회귀분석으로-맞추기">회귀분석으로 맞추기</h2>
+<p>선형 추세는 설명변수가 시점 <span class="math inline">\(t\)</span>인 회귀분석입니다. <a href="../../../stats/linear-models/index.html">기초 선형 모델</a>에서 배운 최소제곱법을 그대로 쓰면 됩니다. 조금 휘어진 추세가 필요하면 <span class="math inline">\(t^2, t^3\)</span>을 설명변수로 더 넣어 <strong>다항식 추세</strong> <span class="math inline">\(m_t = \alpha_0 + \alpha_1 t + \alpha_2 t^2 + \cdots\)</span>를 맞출 수도 있습니다.</p>
+<p>여기서 유혹이 생깁니다. 항을 많이 넣을수록 과거에는 더 잘 맞습니다. 그렇다면 차수를 넉넉하게 잡는 것이 좋지 않을까요? 1959년부터 1989년까지의 GDP만 보고 1차부터 4차까지의 추세를 맞춘 다음, 약 20년 뒤인 2009년 3분기를 예측해 보겠습니다.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.api <span class="im">as</span> sm</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>gdp <span class="op">=</span> sm.datasets.macrodata.load_pandas().data[<span class="st">"realgdp"</span>].to_numpy()</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.log(gdp)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="bu">len</span>(y) <span class="op">+</span> <span class="dv">1</span>) <span class="op">/</span> <span class="dv">100</span>      <span class="co"># 계산이 안정되도록 시점을 100으로 나눔</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="dv">124</span>                                 <span class="co"># 1959년 1분기 ~ 1989년 4분기</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> degree <span class="kw">in</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>]:</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    coef <span class="op">=</span> np.polyfit(x[:n], y[:n], degree)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    fit <span class="op">=</span> np.polyval(coef, x)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    r2 <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> np.var(y[:n] <span class="op">-</span> fit[:n]) <span class="op">/</span> np.var(y[:n])</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    error <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> (np.exp(fit[<span class="op">-</span><span class="dv">1</span>] <span class="op">-</span> y[<span class="op">-</span><span class="dv">1</span>]) <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>degree<span class="sc">}</span><span class="ss">차: 결정계수 </span><span class="sc">{</span>r2<span class="sc">:.4f}</span><span class="ss">, 2009년 3분기 예측 오차 </span><span class="sc">{</span>error<span class="sc">:+.0f}</span><span class="ss">%"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>1차: 결정계수 0.9853, 2009년 3분기 예측 오차 +20%
+2차: 결정계수 0.9907, 2009년 3분기 예측 오차 -16%
+3차: 결정계수 0.9942, 2009년 3분기 예측 오차 +186%
+4차: 결정계수 0.9947, 2009년 3분기 예측 오차 +1696%</code></pre>
+<p><img src="figures/gdp-polynomial-extrapolation.png" class="img-fluid" style="width:85.0%" alt="1989년까지의 미국 실질 GDP에 1차부터 4차까지의 로그 다항식 추세를 맞추고 2009년까지 연장한 그림. 1989년 이전에는 네 곡선이 실제 GDP와 거의 겹친다. 회색으로 칠한 1990년 이후에는 1차 추세는 실제보다 조금 높게, 2차 추세는 조금 낮게 지나가지만, 3차와 4차 추세는 위로 폭발하듯 치솟아 그림 밖으로 나간다."></p>
+<p>결정계수만 보면 4차 추세가 가장 훌륭합니다. 하지만 2009년의 예측은 실제의 <strong>약 18배</strong>입니다. 1989년 이전 구간에서는 네 곡선을 눈으로 구별하기도 어려운데, 데이터가 없는 곳으로 나가자마자 전혀 다른 길을 갑니다.</p>
+<p>이유는 간단합니다. <span class="math inline">\(t\)</span>가 데이터의 범위 안에 있을 때는 <span class="math inline">\(t^3\)</span>과 <span class="math inline">\(t^4\)</span>이 서로 균형을 잡아 주지만, 범위를 벗어나면 가장 높은 차수의 항이 모든 것을 끌고 갑니다. 계수가 아주 조금만 달라도 먼 미래의 값은 엄청나게 달라집니다. 데이터의 범위 밖으로 곡선을 늘이는 것을 <strong>외삽</strong>(extrapolation)이라고 하는데, 고차 다항식은 외삽에 쓰면 안 되는 대표적인 도구입니다.</p>
+<p>가장 단순한 1차 추세도 20% 빗나갔습니다. 30년 동안의 평균 성장률이 그 뒤 20년에도 이어질 것이라고 가정했는데, 실제 성장률은 그보다 조금 낮았기 때문입니다. 1년에 1퍼센트포인트가 채 안 되는 차이도 20년이 쌓이면 이만큼이 됩니다.</p>
+<section id="계수의-표준오차를-믿지-마세요" class="level3">
+<h3 class="anchored" data-anchor-id="계수의-표준오차를-믿지-마세요">계수의 표준오차를 믿지 마세요</h3>
+<p>회귀분석 프로그램은 추세의 기울기와 함께 표준오차, t값, 신뢰구간도 출력합니다. 로그 GDP의 1차 추세에서는 t값이 100을 넘습니다. 성장률을 소수점 아래까지 정확하게 안다는 뜻일까요?</p>
+<p>그렇지 않습니다. 이 회귀의 잔차는 바로 앞 분기의 잔차와 <strong>상관계수가 0.97</strong>입니다. 추세보다 한번 위로 올라가면 몇 년씩 위에 머뭅니다. <a href="../../../biz-econ/time-series/01-time-series-data/01-what-is-a-time-series.html">1.1절</a>에서 어제와의 상관이 0.9일 때 95% 신뢰구간이 실제로는 34%밖에 맞지 않았던 것을 떠올려 보세요. 최소제곱법으로 구한 <strong>선 자체</strong>는 과거의 요약으로 쓸 만하지만, 함께 출력되는 표준오차는 오차가 서로 무관하다는 가정 위에서 계산된 것이라 여기서는 지나치게 낙관적입니다.</p>
+</section>
+</section>
+<section id="언젠가는-멈추는-성장" class="level2">
+<h2 class="anchored" data-anchor-id="언젠가는-멈추는-성장">언젠가는 멈추는 성장</h2>
+<p>지수 추세에는 이상한 점이 있습니다. 영원히 같은 비율로 커진다는 것입니다. 스마트폰 보급률이 매년 30%씩 늘어난다고 해도 100%를 넘을 수는 없고, 어항 속 물고기도 먹이가 떨어지면 더 늘지 않습니다. 처음에는 빠르게 퍼지다가 한계에 가까워지면 느려지는 성장에는 로지스틱 추세가 어울립니다.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>정리 2.1.2 (로지스틱 추세의 성질)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\gamma &gt; 0\)</span>, <span class="math inline">\(\alpha_1 &gt; 0\)</span>, <span class="math inline">\(0 &lt; \rho &lt; 1\)</span>이고 <span class="math inline">\(m_t = \dfrac{\gamma}{1 + \alpha_1 \rho^t}\)</span>라고 합시다.</p>
+<ol type="1">
+<li><span class="math inline">\(t \to \infty\)</span>이면 <span class="math inline">\(m_t \to \gamma\)</span>입니다. <span class="math inline">\(\gamma\)</span>를 <strong>포화 수준</strong>(saturation level)이라고 합니다.</li>
+<li><span class="math inline">\(c := -\ln \rho &gt; 0\)</span>라고 하면 순간적인 성장률은 <span class="math display">\[\frac{m_t'}{m_t} = c\left(1 - \frac{m_t}{\gamma}\right)\]</span> 입니다.</li>
+<li>늘어나는 양 <span class="math inline">\(m_t'\)</span>은 포화 수준의 절반, 즉 <span class="math inline">\(m_t = \gamma/2\)</span>일 때 가장 큽니다.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>증명
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><p><span class="math inline">\(0 &lt; \rho &lt; 1\)</span>이므로 <span class="math inline">\(\rho^t \to 0\)</span>입니다.</p></li>
+<li><p><span class="math inline">\(\frac{d}{dt}\rho^t = \rho^t \ln \rho = -c\,\rho^t\)</span>이므로 <span class="math display">\[m_t' = \frac{\gamma\, c\, \alpha_1 \rho^t}{(1 + \alpha_1\rho^t)^2} = c\, m_t \cdot \frac{\alpha_1 \rho^t}{1 + \alpha_1 \rho^t} = c\, m_t \left(1 - \frac{m_t}{\gamma}\right).\]</span></p></li>
+<li><p><span class="math inline">\(m_t' = c\,m_t(1 - m_t/\gamma)\)</span>는 <span class="math inline">\(m_t\)</span>에 대한 이차식이고 <span class="math inline">\(m_t = \gamma/2\)</span>에서 최대입니다. <span class="math inline">\(\square\)</span></p></li>
+</ol>
+</div>
+</div>
+</div>
+<p>두 번째 성질이 로지스틱 추세의 핵심입니다. 괄호 안의 <span class="math inline">\(1 - m_t/\gamma\)</span>는 <strong>아직 남은 자리의 비율</strong>입니다. 시장이 텅 비어 있을 때는 성장률이 <span class="math inline">\(c\)</span>에 가까워 지수적으로 늘고, 절반이 차면 성장률도 절반이 되고, 거의 다 차면 성장이 멈춥니다. 신제품의 보급, 새로운 기술의 확산, 소문이 퍼지는 과정에서 이런 S자 곡선이 자주 나타납니다.</p>
+<section id="공식이-없으면-조금씩-다가갑니다" class="level3">
+<h3 class="anchored" data-anchor-id="공식이-없으면-조금씩-다가갑니다">공식이 없으면 조금씩 다가갑니다</h3>
+<p>로지스틱 추세는 로그를 취해도 직선이 되지 않습니다. <span class="math inline">\(\gamma\)</span>, <span class="math inline">\(\alpha_1\)</span>, <span class="math inline">\(\rho\)</span>가 식 안에 얽혀 있어서 최소제곱 추정량을 한 번에 계산하는 공식이 없습니다. 그래서 잔차 제곱합</p>
+<p><span class="math display">\[Q(\gamma, \alpha_1, \rho) = \sum_{t} \left(y_t - \frac{\gamma}{1 + \alpha_1\rho^t}\right)^2\]</span></p>
+<p>이 작아지는 방향으로 값을 조금씩 고쳐 나가는 방법을 씁니다. 이것을 <strong>비선형 최소제곱법</strong>(nonlinear least squares)이라고 합니다. 가장 널리 알려진 <strong>가우스-뉴턴 방법</strong>(Gauss–Newton method)은 이렇게 움직입니다. 지금 가진 값 근처에서 곡선을 직선으로 근사하면 평범한 회귀분석이 되므로 그것을 풀어 값을 고치고, 새 값 근처에서 다시 직선으로 근사해 또 고칩니다. 값이 더 이상 변하지 않으면 멈춥니다.</p>
+<p>직접 구현할 일은 거의 없지만 한 가지는 기억해 두어야 합니다. <strong>출발점을 우리가 정해 주어야 합니다.</strong> 출발점이 엉뚱하면 엉뚱한 답에 멈추거나 아예 멈추지 못합니다. 그래프를 보고 “대략 이쯤에서 멈출 것 같다”는 값을 포화 수준의 출발점으로 넣는 것이 보통입니다.</p>
+</section>
+</section>
+<section id="년의-예측을-재현해-보기" class="level2">
+<h2 class="anchored" data-anchor-id="년의-예측을-재현해-보기">1920년의 예측을 재현해 보기</h2>
+<p>이제 처음의 이야기로 돌아가겠습니다. 펄(Raymond Pearl)과 리드(Lowell Reed)가 썼던 것과 같은 기간의 인구 조사 자료에 로지스틱 추세를 맞추어 보겠습니다.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> curve_fit</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>year <span class="op">=</span> np.arange(<span class="dv">1790</span>, <span class="dv">1911</span>, <span class="dv">10</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>pop <span class="op">=</span> np.array([<span class="fl">3.929</span>, <span class="fl">5.308</span>, <span class="fl">7.240</span>, <span class="fl">9.638</span>, <span class="fl">12.866</span>, <span class="fl">17.069</span>, <span class="fl">23.192</span>, <span class="fl">31.443</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>                <span class="fl">38.558</span>, <span class="fl">50.156</span>, <span class="fl">62.948</span>, <span class="fl">75.995</span>, <span class="fl">91.972</span>])   <span class="co"># 백만 명</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> logistic(t, gamma, alpha, rho):</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> gamma <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> alpha <span class="op">*</span> rho<span class="op">**</span>t)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> (year <span class="op">-</span> <span class="dv">1790</span>) <span class="op">/</span> <span class="dv">10</span>                  <span class="co"># 10년을 한 단위로</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>params, _ <span class="op">=</span> curve_fit(logistic, t, pop, p0<span class="op">=</span>[<span class="dv">200</span>, <span class="dv">50</span>, <span class="fl">0.7</span>])</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"포화 수준, alpha, rho :"</span>, params.<span class="bu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> target <span class="kw">in</span> [<span class="dv">1930</span>, <span class="dv">2020</span>]:</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(target, <span class="st">"년 예측 (백만 명):"</span>, logistic((target <span class="op">-</span> <span class="dv">1790</span>) <span class="op">/</span> <span class="dv">10</span>, <span class="op">*</span>params).<span class="bu">round</span>(<span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>포화 수준, alpha, rho : [196.25  49.09   0.73]
+1930 년 예측 (백만 명): 122.0
+2020 년 예측 (백만 명): 189.4</code></pre>
+<p>백 년 전 두 사람이 얻은 포화 수준은 약 1억 9,700만 명이었고, 우리가 얻은 값은 1억 9,600만 명입니다. 방법이 조금 달랐는데도 거의 같은 답이 나왔습니다.</p>
+<p><img src="figures/us-population-logistic.png" class="img-fluid" style="width:85.0%" alt="1790년부터 2020년까지 미국 인구 조사 결과와 두 개의 로지스틱 곡선. 1910년까지의 자료로 맞춘 주황색 곡선은 1940년 무렵까지는 실제 인구와 잘 맞지만 그 뒤로는 2억 명 아래에서 평평해져, 3억 명을 넘어선 실제 인구와 크게 벌어진다. 2020년까지의 자료로 맞춘 초록색 곡선은 전체 자료와 대체로 맞고 2040년에도 계속 올라간다."></p>
+<p>그림의 주황색 곡선이 1910년까지의 자료로 맞춘 것입니다. 이 곡선의 예측은 한동안 놀라울 만큼 잘 맞았습니다. 1930년의 예측이 1억 2,200만 명이었는데 실제는 1억 2,280만 명이었습니다. 20년 뒤를 1% 이내로 맞힌 것입니다. 당시 사람들이 이 곡선을 믿었던 것도 무리가 아닙니다.</p>
+<p>문제는 그 뒤였습니다. 1950년 이후 실제 인구는 곡선을 뚫고 올라갔고, 2020년에는 예측한 1억 8,900만 명보다 1억 4천만 명이나 많았습니다. 전쟁 뒤의 베이비붐이나 이민 제도의 변화 같은 일은 1910년까지의 숫자 열세 개에 들어 있지 않았습니다.</p>
+<p>그럼 지금의 자료를 모두 써서 다시 맞추면 해결될까요? 초록색 곡선이 그렇게 맞춘 것인데, 이번에는 포화 수준이 약 <strong>5억 명</strong>으로 나옵니다. 데이터를 더 모았더니 “절대 넘을 수 없는 한계”가 두 배 반이 된 것입니다. 이 5억 명은 1억 9,600만 명보다 더 믿을 만한 숫자일까요?</p>
+<p>포화 수준은 데이터가 아직 가 보지 않은 곳의 값입니다. 곡선이 이미 충분히 꺾여 평평해진 다음이라면 정확하게 알 수 있지만, 그때는 예측할 필요도 별로 없습니다. 아직 올라가는 중에 “어디서 멈출까”를 물으면 데이터는 거의 대답해 주지 않습니다. 새로운 서비스의 가입자 수로 “최종 시장 규모”를 추정하는 보고서를 볼 때도 같은 질문을 던져 보아야 합니다.</p>
+</section>
+<section id="추세선을-쓸-때-기억할-것" class="level2">
+<h2 class="anchored" data-anchor-id="추세선을-쓸-때-기억할-것">추세선을 쓸 때 기억할 것</h2>
+<p>추세선은 쓸모없는 도구가 아닙니다. 긴 기간의 성장률을 숫자 하나로 요약하고, 추세를 걷어 내 나머지를 들여다보고, 가까운 미래를 대강 짐작하는 데에는 충분히 유용합니다. 다만 다음을 기억해 두는 것이 좋습니다.</p>
+<ul>
+<li><strong>과거에 잘 맞는 것과 미래를 잘 맞히는 것은 다릅니다.</strong> 결정계수를 높이려고 차수를 올리지 마세요. 얼마나 잘 맞히는지는 추정에 쓰지 않은 기간으로 확인해야 합니다. 이 방법은 6.4절에서 본격적으로 다룹니다.</li>
+<li><strong>함수의 모양은 데이터가 아니라 우리가 정한 것입니다.</strong> 로지스틱 곡선을 맞추면 포화 수준은 반드시 나옵니다. 실제로 한계가 있어서가 아니라, 한계가 있는 함수를 골랐기 때문입니다. 왜 그 모양이어야 하는지 설명할 수 있어야 합니다.</li>
+<li><strong>멀리 갈수록 급격히 나빠집니다.</strong> 데이터 길이의 10%쯤 앞을 보는 것과 두 배 앞을 보는 것은 전혀 다른 일입니다.</li>
+<li><strong>추세는 도중에 바뀔 수 있습니다.</strong> 제도가 바뀌거나 위기를 겪으면 기울기 자체가 달라집니다. 하나의 식으로 50년을 설명하려는 것은 욕심일 때가 많습니다.</li>
+</ul>
+</section>
+<section id="정리" class="level2">
+<h2 class="anchored" data-anchor-id="정리">정리</h2>
+<ul>
+<li><strong>추세 모형</strong>은 추세를 시간의 함수로 쓰는 모형입니다. 양이 일정하게 늘면 선형, 비율이 일정하면 지수, 한계가 있으면 로지스틱 추세를 떠올립니다.</li>
+<li>선형 추세와 지수 추세는 회귀분석으로 맞춥니다. 다만 잔차가 서로 이어져 있어 표준오차는 믿기 어렵습니다.</li>
+<li><strong>로지스틱 추세</strong>의 성장률은 남은 자리의 비율에 비례합니다. 공식이 없어 비선형 최소제곱법으로 맞추고, 출발점을 정해 주어야 합니다.</li>
+<li><strong>외삽은 위험합니다.</strong> 4차 추세는 20년 뒤의 GDP를 약 18배로 예측했고, 1910년까지의 인구에 맞춘 로지스틱 곡선은 2020년 인구를 1억 4천만 명이나 적게 예측했습니다.</li>
+</ul>
+<p>이번 글의 어려움은 대부분 “추세가 하나의 식을 따른다”는 가정에서 왔습니다. 그 가정을 버리고, 그저 데이터를 <strong>부드럽게 다듬기만</strong> 하면 어떨까요? 다음 글에서는 식 없이 추세를 구하는 방법을 살펴봅니다.</p>
+<hr>
+<section id="연결되는-개념" class="level3">
+<h3 class="anchored" data-anchor-id="연결되는-개념">연결되는 개념</h3>
+<ul>
+<li><span class="math inline">\(\leftarrow\)</span> <strong>이전 개념:</strong> <a href="../../../biz-econ/time-series/02-trend-and-seasonality/index.html">2 추세와 계절성</a></li>
+<li><span class="math inline">\(\rightarrow\)</span> <strong>다음 개념:</strong> <a href="../../../biz-econ/time-series/02-trend-and-seasonality/02-moving-average-and-hp-filter.html">2.2 이동평균과 호드릭-프레스콧 필터</a></li>
+</ul>
+
+
+</section>
+</section>
+
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>R. Pearl, L. J. Reed, “On the Rate of Growth of the Population of the United States since 1790 and Its Mathematical Representation”, <em>Proceedings of the National Academy of Sciences</em> 6(6), 1920, 275–288쪽. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1084522/">논문 원문</a>을 온라인에서 볼 수 있습니다.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>미국 인구 조사국(U.S. Census Bureau)의 10년 단위 인구 조사 결과입니다. 1870년의 값은 나중에 수정된 값이 아니라 당시에 쓰이던 값이고, 1950년까지는 알래스카와 하와이를 뺀 인구입니다.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const categoryLinks = {
+    "수학": "/math/index.html",
+    "확률과 통계": "/stats/index.html",
+    "컴퓨터 공학": "/cs/index.html",
+    "데이터 사이언스·AI": "/ds-ai/index.html",
+    "경영/경제": "/biz-econ/index.html",
+    "의학통계·바이오메트리": "/biostat/index.html"
+  };
+  document.querySelectorAll('.navbar-nav .nav-item.dropdown > a.nav-link').forEach(function(el) {
+    const label = el.textContent.trim();
+    if (categoryLinks[label]) {
+      el.setAttribute('href', categoryLinks[label]);
+      el.addEventListener('click', function(e) {
+        if (window.innerWidth >= 992) {
+          window.location.href = categoryLinks[label];
+        }
+      });
+    }
+  });
+
+  /* ---------------------------------------------------------------
+     메가 메뉴: 드롭다운을 그룹(헤더 단위)별 가로 열로 재배치
+     - 첫 헤더 이전 항목(예: "전체 과목 보기")은 상단 한 줄로
+     - 한 그룹의 과목이 MAX_ROWS 개를 넘으면 그 그룹 안에서 열을 나눔
+     --------------------------------------------------------------- */
+  const MAX_ROWS = 7;      // 한 열에 들어갈 최대 과목 수
+  const EDGE = 16;         // 화면 가장자리 여백(px)
+
+  document.querySelectorAll('.navbar .nav-item.dropdown > .dropdown-menu').forEach(function(menu) {
+    const items = Array.from(menu.children);
+    if (items.filter(function(li) { return li.classList.contains('dropdown-header'); }).length < 2) return;
+
+    const top = document.createElement('li');
+    top.className = 'mega-top';
+    const groupsWrap = document.createElement('li');
+    groupsWrap.className = 'mega-groups';
+
+    let current = null;
+    items.forEach(function(li) {
+      if (li.querySelector('.dropdown-divider')) { li.remove(); return; }
+      if (li.classList.contains('dropdown-header')) {
+        const group = document.createElement('div');
+        group.className = 'mega-group';
+        const header = document.createElement('div');
+        header.className = 'dropdown-header';
+        header.textContent = li.textContent.trim();
+        const list = document.createElement('ul');
+        list.className = 'mega-items';
+        group.appendChild(header);
+        group.appendChild(list);
+        groupsWrap.appendChild(group);
+        current = list;
+        li.remove();
+        return;
+      }
+      if (current) {
+        current.appendChild(li);
+      } else {
+        top.appendChild(li.querySelector('a') || li);
+        li.remove();
+      }
+    });
+
+    groupsWrap.querySelectorAll('.mega-items').forEach(function(list) {
+      const n = list.children.length;
+      const cols = Math.max(1, Math.ceil(n / MAX_ROWS));
+      list.style.setProperty('--mega-rows', Math.ceil(n / cols));
+    });
+
+    menu.innerHTML = '';
+    if (top.children.length) menu.appendChild(top);
+    menu.appendChild(groupsWrap);
+    menu.classList.add('mega-menu');
+  });
+
+  /* 펼친 메뉴가 화면 오른쪽 밖으로 나가지 않도록 위치 보정 */
+  function fitToViewport(menu) {
+    if (window.innerWidth < 992) { menu.style.left = ''; return; }
+    menu.style.left = '0px';
+    const rect = menu.getBoundingClientRect();
+    if (rect.width === 0) return;
+    let shift = 0;
+    const overflow = rect.right - (window.innerWidth - EDGE);
+    if (overflow > 0) shift = -overflow;
+    if (rect.left + shift < EDGE) shift = EDGE - rect.left;
+    menu.style.left = shift + 'px';
+  }
+
+  document.querySelectorAll('.navbar .nav-item.dropdown').forEach(function(item) {
+    const menu = item.querySelector(':scope > .dropdown-menu.mega-menu');
+    if (!menu) return;
+    const fit = function() { requestAnimationFrame(function() { fitToViewport(menu); }); };
+    item.addEventListener('mouseenter', fit);
+    item.addEventListener('focusin', fit);
+    item.addEventListener('shown.bs.dropdown', fit);
+  });
+});
+</script>
+<script>
+/* 좌측 사이드바 맨 위 과목명: "한국어(English)" → 한국어 / English 두 줄로 나눠 표시 */
+document.addEventListener("DOMContentLoaded", function () {
+  var el = document.querySelector("#quarto-sidebar .sidebar-menu-container > ul > li > .sidebar-item-container .menu-text, #quarto-sidebar .sidebar-menu-container > ul > li > .sidebar-item-text .menu-text");
+  if (!el) return;
+  var m = el.textContent.trim().match(/^(.+?)\s*\((.+)\)$/);
+  if (!m) return;
+  el.textContent = m[1];
+  var en = document.createElement("span");
+  en.className = "menu-subtitle";
+  en.textContent = m[2];
+  el.appendChild(en);
+});
+</script>
+
+<script>
+/* open-first-part: 과목 소개 글을 보고 있으면 사이드바의 첫 번째 부를 펼쳐 둠 */
+document.addEventListener("DOMContentLoaded", function () {
+  var root = document.querySelector("#quarto-sidebar .sidebar-menu-container > ul > li");
+  if (!root || !root.querySelector(":scope > .sidebar-item-container > a.active")) return;
+  var label = root.querySelector(":scope > .depth1 > li > .sidebar-item-container > a.sidebar-item-text:not([href])");
+  if (!label) return;
+  var part = label.closest("li");
+  part.querySelector(":scope > ul").classList.add("show");
+  part.querySelectorAll(':scope > .sidebar-item-container > [data-bs-toggle="collapse"]').forEach(function (a) {
+    a.classList.remove("collapsed");
+    a.setAttribute("aria-expanded", "true");
+  });
+});
+</script>
+<script data-goatcounter="https://xkwhd1557.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/xkwhd1557\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../../biz-econ/time-series/02-trend-and-seasonality/index.html" class="pagination-link" aria-label="2 추세와 계절성">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">2 추세와 계절성</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../../biz-econ/time-series/02-trend-and-seasonality/02-moving-average-and-hp-filter.html" class="pagination-link" aria-label="2.2 이동평균과 호드릭-프레스콧 필터">
+        <span class="nav-page-text">2.2 이동평균과 호드릭-프레스콧 필터</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 xkwhd1557 · 글은 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko">CC BY-NC-ND 4.0</a>에 따라 이용할 수 있습니다.<br> <a href="../../../privacy.html">개인정보 처리방침</a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-24">
+<meta name="description" content="균등난수를 분포함수의 역함수에 넣어 지수분포를 만들고, Box–Muller 방법으로 정규분포를 만듭니다. 점프가 있는 분포에도 쓸 수 있는 일반화 역함수와, 같은 균등난수로 두 분포를 함께 만드는 커플링도 살펴봅니다.">
+
+<title>2.1 역변환법과 일반화 역함수 – Study Archive</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../stats/stochastic-simulation/02-transformation-methods/02-quantile-estimation.html" rel="next">
+<link href="../../../stats/stochastic-simulation/02-transformation-methods/index.html" rel="prev">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-a49f9dcd2cee84608714aac2541b67f9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="2.1 역변환법과 일반화 역함수 – Study Archive">
+<meta property="og:description" content="균등난수를 분포함수의 역함수에 넣어 지수분포를 만들고, Box–Muller 방법으로 정규분포를 만듭니다. 점프가 있는 분포에도 쓸 수 있는 일반화 역함수와, 같은 균등난수로 두 분포를 함께 만드는 커플링도 살펴봅니다.">
+<meta property="og:image" content="https://xkwhd1557.github.io/stats/stochastic-simulation/02-transformation-methods/figures/exp-inversion.png">
+<meta property="og:site_name" content="Study Archive">
+<meta property="og:image:alt" content="역변환법으로 만든 표본 10만 개를 확인하는 두 그림. (가) 히스토그램이 Exp(2)의 밀도 곡선과 거의 겹친다. (나) Q-Q 그림의 점들이 직선 y = x 위에 놓이고, 가장 큰 표본 몇 개만 직선에서 조금 벗어난다. 표본이 목표한 지수분포를 잘 따른다는 뜻이다.">
+<meta property="og:image:height" content="660">
+<meta property="og:image:width" content="1500">
+<meta name="twitter:title" content="2.1 역변환법과 일반화 역함수 – Study Archive">
+<meta name="twitter:description" content="균등난수를 분포함수의 역함수에 넣어 지수분포를 만들고, Box–Muller 방법으로 정규분포를 만듭니다. 점프가 있는 분포에도 쓸 수 있는 일반화 역함수와, 같은 균등난수로 두 분포를 함께 만드는 커플링도 살펴봅니다.">
+<meta name="twitter:image" content="https://xkwhd1557.github.io/stats/stochastic-simulation/02-transformation-methods/figures/exp-inversion.png">
+<meta name="twitter:image:alt" content="역변환법으로 만든 표본 10만 개를 확인하는 두 그림. (가) 히스토그램이 Exp(2)의 밀도 곡선과 거의 겹친다. (나) Q-Q 그림의 점들이 직선 y = x 위에 놓이고, 가장 큰 표본 몇 개만 직선에서 조금 벗어난다. 표본이 목표한 지수분포를 잘 따른다는 뜻이다.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Study Archive</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../articles/index.html"> 
+<span class="menu-text">일반 아티클</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">수학</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-">    
+        <li>
+    <a class="dropdown-item" href="../../../math/index.html">
+ <span class="dropdown-text">📋 수학 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../math/math-intro/index.html">
+ <span class="dropdown-text">대학 수학 입문</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/analysis/index.html">
+ <span class="dropdown-text">해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/linear-algebra/index.html">
+ <span class="dropdown-text">선형대수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/discrete-math/index.html">
+ <span class="dropdown-text">이산수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/math-programming/index.html">
+ <span class="dropdown-text">수학적 프로그래밍 (Python)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/latex/index.html">
+ <span class="dropdown-text">LaTeX</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/scientific-writing/index.html">
+ <span class="dropdown-text">수학 학술 논문 작성법</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/math-toolkit/index.html">
+ <span class="dropdown-text">수학 계산 툴킷</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 수학 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../math/complex-analysis/index.html">
+ <span class="dropdown-text">복소해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/ode/index.html">
+ <span class="dropdown-text">상미분방정식</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/dynamical-systems/index.html">
+ <span class="dropdown-text">동적 시스템</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/measure-theory/index.html">
+ <span class="dropdown-text">측도론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/pde-intro/index.html">
+ <span class="dropdown-text">기초 편미분방정식</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/general-topology/index.html">
+ <span class="dropdown-text">일반위상수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/algebra/index.html">
+ <span class="dropdown-text">대수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/number-theory/index.html">
+ <span class="dropdown-text">정수론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/geometry/index.html">
+ <span class="dropdown-text">기하학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/mathematical-logic/index.html">
+ <span class="dropdown-text">수리논리학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/set-theory/index.html">
+ <span class="dropdown-text">공리적 집합론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/numerical-methods/index.html">
+ <span class="dropdown-text">수치적 방법론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/optimization/index.html">
+ <span class="dropdown-text">수학적 최적화</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../math/functional-analysis/index.html">
+ <span class="dropdown-text">함수해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/topological-vector-spaces/index.html">
+ <span class="dropdown-text">위상벡터공간론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/pde-advanced/index.html">
+ <span class="dropdown-text">편미분방정식</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/manifold-analysis/index.html">
+ <span class="dropdown-text">다양체 해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/rkhs/index.html">
+ <span class="dropdown-text">RKHS 이론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/differential-geometry/index.html">
+ <span class="dropdown-text">미분기하학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/numerical-ode/index.html">
+ <span class="dropdown-text">수치적 상미분방정식</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/scientific-computing/index.html">
+ <span class="dropdown-text">과학계산</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../math/inverse-problems/index.html">
+ <span class="dropdown-text">역문제</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--1" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">확률과 통계</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--1">    
+        <li>
+    <a class="dropdown-item" href="../../../stats/index.html">
+ <span class="dropdown-text">📋 확률과 통계 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../stats/prob-theory/index.html">
+ <span class="dropdown-text">기초 확률론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/basic-stats/index.html">
+ <span class="dropdown-text">기초 통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/linear-models/index.html">
+ <span class="dropdown-text">기초 선형 모델</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stat-programming/index.html">
+ <span class="dropdown-text">통계적 프로그래밍</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../stats/measure-prob/index.html">
+ <span class="dropdown-text">측도론적 확률론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stochastic-convergence/index.html">
+ <span class="dropdown-text">확률적 수렴과 오차 분석</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stochastic-processes/index.html">
+ <span class="dropdown-text">확률과정론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/math-stats/index.html">
+ <span class="dropdown-text">수리통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stochastic-simulation/index.html">
+ <span class="dropdown-text">확률적 시뮬레이션</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/actuarial-math/index.html">
+ <span class="dropdown-text">보험수학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/prob-toolkit/index.html">
+ <span class="dropdown-text">확률 계산 툴킷</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../stats/stochastic-calculus/index.html">
+ <span class="dropdown-text">확률해석학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/markov-processes/index.html">
+ <span class="dropdown-text">마르코프 프로세스</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/diffusion-models/index.html">
+ <span class="dropdown-text">디퓨전 모델</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/gaussian-processes/index.html">
+ <span class="dropdown-text">가우시안 프로세스</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/non-euclidean-stats/index.html">
+ <span class="dropdown-text">비유클리드 통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/stats-for-stoch-proc/index.html">
+ <span class="dropdown-text">확률과정의 통계추론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/nonparametric-stats/index.html">
+ <span class="dropdown-text">비모수 통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/topological-data-analysis/index.html">
+ <span class="dropdown-text">위상수학적 데이터 분석</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/statistical-learning-theory/index.html">
+ <span class="dropdown-text">통계적 학습 이론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/statistical-inverse-problems/index.html">
+ <span class="dropdown-text">통계적 역문제</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/statistical-modelling/index.html">
+ <span class="dropdown-text">통계적 모델링</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/asymptotic-statistics/index.html">
+ <span class="dropdown-text">점근 통계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../stats/time-series-foundations/index.html">
+ <span class="dropdown-text">시계열 분석의 통계적 기초</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--2" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">컴퓨터 공학</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--2">    
+        <li>
+    <a class="dropdown-item" href="../../../cs/index.html">
+ <span class="dropdown-text">📋 컴퓨터 공학 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../cs/cs-intro/index.html">
+ <span class="dropdown-text">컴퓨터 과학 원론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../cs/c-programming/index.html">
+ <span class="dropdown-text">C언어</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../cs/algorithms-data-structures/index.html">
+ <span class="dropdown-text">알고리즘과 자료구조</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../cs/theoretical-cs/index.html">
+ <span class="dropdown-text">이론 컴퓨터과학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../cs/database-systems/index.html">
+ <span class="dropdown-text">데이터베이스 시스템</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../cs/formal-systems/index.html">
+ <span class="dropdown-text">형식 시스템</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../cs/advanced/index.html">
+ <span class="dropdown-text">심화 과정 (준비 중)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-ai" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">데이터 사이언스·AI</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-ai">    
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/index.html">
+ <span class="dropdown-text">📋 데이터 사이언스·AI 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/ds-intro/index.html">
+ <span class="dropdown-text">데이터 사이언스 개론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/ds-society/index.html">
+ <span class="dropdown-text">데이터 사이언스와 사회</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/ai-math-intro/index.html">
+ <span class="dropdown-text">고등학교 인공지능 수학</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/numerical-optimization/index.html">
+ <span class="dropdown-text">수치적 방법론과 최적화</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/machine-learning/index.html">
+ <span class="dropdown-text">머신러닝</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/deep-learning-cv/index.html">
+ <span class="dropdown-text">딥러닝과 컴퓨터 비전</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/ai-intro/index.html">
+ <span class="dropdown-text">인공지능 원론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/data-analysis-inference/index.html">
+ <span class="dropdown-text">수리적 데이터 분석과 통계적 추론</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/statistical-foundations/index.html">
+ <span class="dropdown-text">데이터 사이언스의 통계적 기초</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/mathematical-foundations/index.html">
+ <span class="dropdown-text">머신러닝의 수리적 기초</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ds-ai/advanced-linear-algebra/index.html">
+ <span class="dropdown-text">데이터 사이언스를 위한 선형대수학</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--3" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">경영/경제</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--3">    
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/index.html">
+ <span class="dropdown-text">📋 경영/경제 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/biz-intro/index.html">
+ <span class="dropdown-text">경영학 원론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/econ-intro/index.html">
+ <span class="dropdown-text">경제학 원론</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/accounting/index.html">
+ <span class="dropdown-text">회계학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/production-logistics/index.html">
+ <span class="dropdown-text">생산물류관리</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/decision-theory/index.html">
+ <span class="dropdown-text">의사결정론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/microeconomics/index.html">
+ <span class="dropdown-text">미시경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/macroeconomics/index.html">
+ <span class="dropdown-text">거시경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/finance-investment/index.html">
+ <span class="dropdown-text">재무와 투자론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/monetary-economics/index.html">
+ <span class="dropdown-text">화폐금융론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/labor-economics/index.html">
+ <span class="dropdown-text">노동경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/game-theory/index.html">
+ <span class="dropdown-text">게임이론 개론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/supply-chain/index.html">
+ <span class="dropdown-text">공급망 관리 (SCM)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/market-research/index.html">
+ <span class="dropdown-text">시장조사론의 기초</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/time-series/index.html">
+ <span class="dropdown-text">시계열 분석</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/econometrics/index.html">
+ <span class="dropdown-text">계량경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/insurance-economics/index.html">
+ <span class="dropdown-text">보험경제학</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/quantitative-risk/index.html">
+ <span class="dropdown-text">계량 리스크 관리</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biz-econ/corporate-finance/index.html">
+ <span class="dropdown-text">기업재무론</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--4" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">의학통계·바이오메트리</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--4">    
+        <li>
+    <a class="dropdown-item" href="../../../biostat/index.html">
+ <span class="dropdown-text">📋 의학통계·바이오메트리 전체 과목 보기</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">기초 (Foundations)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biostat/biostat-intro/index.html">
+ <span class="dropdown-text">의학통계학 개론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biostat/epidemiology/index.html">
+ <span class="dropdown-text">역학 연구방법론</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">핵심 (Core)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biostat/clinical-trials/index.html">
+ <span class="dropdown-text">임상시험 통계방법론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biostat/survival-analysis/index.html">
+ <span class="dropdown-text">생존분석</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biostat/bioinformatics/index.html">
+ <span class="dropdown-text">생물정보통계학</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">심화 (Advanced)</li>
+        <li>
+    <a class="dropdown-item" href="../../../biostat/causal-inference/index.html">
+ <span class="dropdown-text">인과추론</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../biostat/longitudinal-data/index.html">
+ <span class="dropdown-text">종단적 데이터 분석</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-language" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">🌐 Language</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-language">    
+        <li>
+    <a class="dropdown-item" href="../../../index.html">
+ <span class="dropdown-text">한국어 (KO)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../lang/en-coming-soon.html">
+ <span class="dropdown-text">English (EN)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../lang/de-coming-soon.html">
+ <span class="dropdown-text">Deutsch (DE)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/xkwhd1557/xkwhd1557.github.io"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../stats/stochastic-simulation/index.html">확률적 시뮬레이션(Stochastic Simulation)</a></li><li class="breadcrumb-item"><a href="../../../stats/stochastic-simulation/01-monte-carlo/index.html">1부 난수와 몬테카를로의 기초</a></li><li class="breadcrumb-item"><a href="../../../stats/stochastic-simulation/02-transformation-methods/index.html">2 역변환 샘플링</a></li><li class="breadcrumb-item"><a href="../../../stats/stochastic-simulation/02-transformation-methods/01-inverse-transform.html">2.1 역변환법과 일반화 역함수</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../stats/stochastic-simulation/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">확률적 시뮬레이션(Stochastic Simulation)</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="true" aria-label="Toggle section: 확률적 시뮬레이션(Stochastic Simulation)">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">1부 난수와 몬테카를로의 기초</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../stats/stochastic-simulation/01-monte-carlo/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 몬테카를로 시뮬레이션</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="false" aria-label="Toggle section: 1 몬테카를로 시뮬레이션">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../stats/stochastic-simulation/01-monte-carlo/01-lcg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.1 선형 합동 생성기</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../stats/stochastic-simulation/01-monte-carlo/02-statistical-tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.2 난수 생성기의 통계적 검정</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../stats/stochastic-simulation/01-monte-carlo/03-output-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.3 몇 번 돌려야 충분한가: 신뢰구간과 2단계 절차</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../stats/stochastic-simulation/01-monte-carlo/04-monte-carlo-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.4 적중법에서 몬테카를로 적분으로</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../stats/stochastic-simulation/01-monte-carlo/05-quasi-random.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.5 고르게 찍으면 더 빠를까: 준난수와 불일치도</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../stats/stochastic-simulation/01-monte-carlo/06-randomized-qmc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.6 무작위로 밀어서 오차 재기: 무작위화 준몬테카를로</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../stats/stochastic-simulation/02-transformation-methods/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 역변환 샘플링</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="true" aria-label="Toggle section: 2 역변환 샘플링">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth3 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../stats/stochastic-simulation/02-transformation-methods/01-inverse-transform.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">2.1 역변환법과 일반화 역함수</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../stats/stochastic-simulation/02-transformation-methods/02-quantile-estimation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.2 경험 분위수와 분위수 추정</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../stats/stochastic-simulation/02-transformation-methods/03-discrete-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.3 이산분포의 시뮬레이션</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../stats/stochastic-simulation/02-transformation-methods/04-location-scale-truncation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.4 위치-척도족과 절단분포</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">2부 분산 감소와 중요도 샘플링</span></span>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">3부 민감도/최적값의 시뮬레이션</span></span>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">4부 마르코프 연쇄 몬테카를로(MCMC)</span></span>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">5부 공간과 시간 위의 확률 모형</span></span>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#들어가며" id="toc-들어가며" class="nav-link active" data-scroll-target="#들어가며">들어가며</a></li>
+  <li><a href="#역함수가-있는-경우" id="toc-역함수가-있는-경우" class="nav-link" data-scroll-target="#역함수가-있는-경우">역함수가 있는 경우</a></li>
+  <li><a href="#정규분포-boxmuller-방법" id="toc-정규분포-boxmuller-방법" class="nav-link" data-scroll-target="#정규분포-boxmuller-방법">정규분포: Box–Muller 방법</a></li>
+  <li><a href="#역함수가-없을-때-일반화-역함수" id="toc-역함수가-없을-때-일반화-역함수" class="nav-link" data-scroll-target="#역함수가-없을-때-일반화-역함수">역함수가 없을 때: 일반화 역함수</a></li>
+  <li><a href="#같은-균등난수로-두-분포-만들기" id="toc-같은-균등난수로-두-분포-만들기" class="nav-link" data-scroll-target="#같은-균등난수로-두-분포-만들기">같은 균등난수로 두 분포 만들기</a></li>
+  <li><a href="#준난수를-변환하면" id="toc-준난수를-변환하면" class="nav-link" data-scroll-target="#준난수를-변환하면">준난수를 변환하면</a></li>
+  <li><a href="#정리" id="toc-정리" class="nav-link" data-scroll-target="#정리">정리</a>
+  <ul class="collapse">
+  <li><a href="#연결되는-개념" id="toc-연결되는-개념" class="nav-link" data-scroll-target="#연결되는-개념">연결되는 개념</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../stats/stochastic-simulation/index.html">확률적 시뮬레이션(Stochastic Simulation)</a></li><li class="breadcrumb-item"><a href="../../../stats/stochastic-simulation/01-monte-carlo/index.html">1부 난수와 몬테카를로의 기초</a></li><li class="breadcrumb-item"><a href="../../../stats/stochastic-simulation/02-transformation-methods/index.html">2 역변환 샘플링</a></li><li class="breadcrumb-item"><a href="../../../stats/stochastic-simulation/02-transformation-methods/01-inverse-transform.html">2.1 역변환법과 일반화 역함수</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">2.1 역변환법과 일반화 역함수</h1>
+<p class="subtitle lead">2장 역변환 샘플링 · 분포함수를 거꾸로 따라가기</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">확률과 통계</div>
+    <div class="quarto-category">확률적 시뮬레이션</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    균등난수를 분포함수의 역함수에 넣어 지수분포를 만들고, Box–Muller 방법으로 정규분포를 만듭니다. 점프가 있는 분포에도 쓸 수 있는 일반화 역함수와, 같은 균등난수로 두 분포를 함께 만드는 커플링도 살펴봅니다.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 24, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="들어가며" class="level2">
+<h2 class="anchored" data-anchor-id="들어가며">들어가며</h2>
+<p><a href="../../../stats/stochastic-simulation/02-transformation-methods/index.html">장 소개 글</a>에서 균등난수를 분포함수의 역함수에 넣으면 그 분포를 따르는 난수가 나온다는 아이디어를 보았습니다. 이번 글에서는 이것을 정리로 세우고, 지수분포와 정규분포를 실제로 만들어 봅니다.</p>
+<p>그다음에는 이런 질문에 답합니다. 분포함수에 점프나 평평한 구간이 있어서 역함수가 없으면 어떻게 할까요? 같은 균등난수로 두 분포를 동시에 만들면 무슨 일이 생길까요? <a href="../../../stats/stochastic-simulation/01-monte-carlo/05-quasi-random.html">1.5</a>의 준난수를 변환하면 고른 성질이 그대로 유지될까요?</p>
+</section>
+<section id="역함수가-있는-경우" class="level2">
+<h2 class="anchored" data-anchor-id="역함수가-있는-경우">역함수가 있는 경우</h2>
+<p>확률변수의 값이 구간 <span class="math inline">\((a, b)\)</span>에 있고(<span class="math inline">\(a = -\infty\)</span>나 <span class="math inline">\(b = \infty\)</span>도 됩니다), 분포함수 <span class="math inline">\(F\)</span>가 이 구간에서 연속이고 순증가하며 양 끝에서 <span class="math inline">\(0\)</span>과 <span class="math inline">\(1\)</span>로 간다고 합시다. 그러면 <span class="math inline">\(F\)</span>는 <span class="math inline">\((a,b)\)</span>에서 <span class="math inline">\((0,1)\)</span>로 가는 일대일대응이고, 역함수 <span class="math inline">\(F^{-1}: (0,1) \to (a,b)\)</span>가 있습니다.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>명제 2.1.1 (역변환법)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>위의 가정 아래에서 <span class="math inline">\(U \sim U(0,1)\)</span>이면, <span class="math inline">\(X := F^{-1}(U)\)</span>의 분포함수는 <span class="math inline">\(F\)</span>입니다.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>증명
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(a &lt; x &lt; b\)</span>이면 <span class="math inline">\(F\)</span>가 순증가하므로 <span class="math inline">\(\{F^{-1}(U) \le x\} = \{U \le F(x)\}\)</span>이고 <span class="math display">\[\mathbb{P}(X \le x) = \mathbb{P}(U \le F(x)) = F(x)\]</span> 입니다. <span class="math inline">\(X\)</span>의 값은 항상 <span class="math inline">\((a,b)\)</span> 안에 있으므로, <span class="math inline">\(x \le a\)</span>이면 양변이 모두 <span class="math inline">\(0\)</span>이고 <span class="math inline">\(x \ge b\)</span>이면 모두 <span class="math inline">\(1\)</span>입니다.</p>
+</div>
+</div>
+</div>
+<p>함수 <span class="math inline">\(F^{-1}\)</span>은 <strong>분위수 함수</strong>(quantile function)라고도 부릅니다. <span class="math inline">\(F^{-1}(0.5)\)</span>는 중앙값, <span class="math inline">\(F^{-1}(0.99)\)</span>는 99% 분위수입니다. 이 함수를 식으로 쓸 수 있으면 난수 만들기는 한 줄로 끝납니다.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>예제 2.1.2 (지수분포)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\mathrm{Exp}(\lambda)\)</span>의 분포함수는 <span class="math inline">\(x &gt; 0\)</span>에서 <span class="math inline">\(F(x) = 1 - e^{-\lambda x}\)</span>입니다. <span class="math inline">\(u = 1 - e^{-\lambda x}\)</span>를 <span class="math inline">\(x\)</span>에 대해 풀면 <span class="math display">\[F^{-1}(u) = -\frac{1}{\lambda}\log(1 - u)\]</span> 이므로 <span class="math inline">\(-\frac{1}{\lambda}\log(1 - U) \sim \mathrm{Exp}(\lambda)\)</span>입니다. <span class="math inline">\(1 - U\)</span>도 <span class="math inline">\(U(0,1)\)</span>을 따르므로 <span class="math inline">\(-\frac{1}{\lambda}\log U\)</span>를 써도 됩니다.</p>
+</div>
+</div>
+<p>이론으로는 <span class="math inline">\(\log U\)</span>와 <span class="math inline">\(\log(1 - U)\)</span>가 같은 분포를 주지만, 코드에서는 <span class="math inline">\(\log(1-U)\)</span>가 안전합니다. NumPy의 <code>np.random.rand</code>는 <span class="math inline">\([0, 1)\)</span>에서 값을 뽑으므로 아주 드물게 정확히 <span class="math inline">\(0\)</span>이 나올 수 있고, 그러면 <span class="math inline">\(\log 0 = -\infty\)</span>가 되기 때문입니다. <span class="math inline">\(1 - U\)</span>는 <span class="math inline">\((0, 1]\)</span>에 있으니 이런 일이 없습니다.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>np.random.seed(<span class="dv">1557</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>lam, N <span class="op">=</span> <span class="fl">2.0</span>, <span class="dv">100_000</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>U <span class="op">=</span> np.random.rand(N)                  <span class="co"># U(0,1) 난수, 값은 [0, 1)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> <span class="op">-</span>np.log(<span class="dv">1</span> <span class="op">-</span> U) <span class="op">/</span> lam               <span class="co"># F^{-1}(U)</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"표본평균 </span><span class="sc">{</span>X<span class="sc">.</span>mean()<span class="sc">:.4f}</span><span class="ss"> (이론 </span><span class="sc">{</span><span class="dv">1</span> <span class="op">/</span> lam<span class="sc">:.4f}</span><span class="ss">),  표본분산 </span><span class="sc">{</span>X<span class="sc">.</span>var(ddof<span class="op">=</span><span class="dv">1</span>)<span class="sc">:.4f}</span><span class="ss"> (이론 </span><span class="sc">{</span><span class="dv">1</span> <span class="op">/</span> lam<span class="op">**</span><span class="dv">2</span><span class="sc">:.4f}</span><span class="ss">)"</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X &gt; 1) 추정 </span><span class="sc">{</span>np<span class="sc">.</span>mean(X <span class="op">&gt;</span> <span class="dv">1</span>)<span class="sc">:.4f}</span><span class="ss"> (이론 </span><span class="sc">{</span>np<span class="sc">.</span>exp(<span class="op">-</span>lam)<span class="sc">:.4f}</span><span class="ss">)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>표본평균 0.4994 (이론 0.5000),  표본분산 0.2515 (이론 0.2500)
+P(X &gt; 1) 추정 0.1349 (이론 0.1353)</code></pre>
+<p>평균, 분산, 꼬리확률이 모두 이론값과 잘 맞습니다. 분포 전체가 맞는지는 그림으로 확인하겠습니다.</p>
+<p><img src="figures/exp-inversion.png" class="img-fluid" style="width:95.0%" alt="역변환법으로 만든 표본 10만 개를 확인하는 두 그림. (가) 히스토그램이 Exp(2)의 밀도 곡선과 거의 겹친다. (나) Q-Q 그림의 점들이 직선 y = x 위에 놓이고, 가장 큰 표본 몇 개만 직선에서 조금 벗어난다. 표본이 목표한 지수분포를 잘 따른다는 뜻이다."></p>
+<p>(나)는 <strong>Q-Q 그림</strong>(quantile-quantile plot)입니다. 크기순으로 정렬한 표본을 같은 순위의 이론 분위수 <span class="math inline">\(F^{-1}((i - 1/2)/N)\)</span>에 대해 찍은 것으로, 표본이 그 분포를 따르면 점들이 직선 <span class="math inline">\(y = x\)</span> 근처에 놓입니다. 오른쪽 끝에서 점이 조금 벗어나는 것은 이상한 일이 아닙니다. 표본의 가장 큰 값 몇 개는 원래 많이 흔들립니다. 꼬리 쪽 분위수가 왜 불안정한지는 <a href="../../../stats/stochastic-simulation/02-transformation-methods/02-quantile-estimation.html">2.2</a>에서 정확히 보겠습니다.</p>
+</section>
+<section id="정규분포-boxmuller-방법" class="level2">
+<h2 class="anchored" data-anchor-id="정규분포-boxmuller-방법">정규분포: Box–Muller 방법</h2>
+<p>정규분포에는 이 방법을 바로 쓰기 어렵습니다. 표준정규분포의 분포함수 <span class="math inline">\(\Phi\)</span>도, 그 역함수도 초등함수로 쓸 수 없기 때문입니다. 그런데 정규난수를 하나가 아니라 <strong>두 개씩</strong> 만들면 이 문제를 피할 수 있습니다.</p>
+<p>독립인 표준정규 확률변수 두 개를 평면 위의 점 <span class="math inline">\((X, Y)\)</span>로 봅시다. 결합밀도는 <span class="math inline">\(\frac{1}{2\pi}e^{-(x^2+y^2)/2}\)</span>이고, 원점에서의 거리에만 의존합니다. 어느 방향도 특별하지 않으니 각도는 균등분포를 따를 것이고, 남은 일은 거리를 만드는 것뿐입니다. 놀랍게도 거리의 제곱은 지수분포를 따릅니다.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>명제 2.1.3 (Box–Muller 방법)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(U, V\)</span>가 독립이고 <span class="math inline">\(U(0,1)\)</span>을 따르면 <span class="math display">\[X := \sqrt{-2\log V}\,\cos(2\pi U), \qquad Y := \sqrt{-2\log V}\,\sin(2\pi U)\]</span> 는 서로 독립이고 각각 <span class="math inline">\(N(0,1)\)</span>을 따릅니다.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>증명
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(R := \sqrt{-2\log V}\)</span>로 둡니다. <span class="math inline">\(r &gt; 0\)</span>에 대해 <span class="math display">\[\mathbb{P}(R &gt; r) = \mathbb{P}(V &lt; e^{-r^2/2}) = e^{-r^2/2}\]</span> 이므로 <span class="math inline">\(R\)</span>의 밀도는 <span class="math inline">\(r e^{-r^2/2}\)</span>이고, 이것은 <span class="math inline">\(R^2 \sim \mathrm{Exp}(1/2)\)</span>이라는 뜻입니다. <span class="math inline">\(R\)</span>과 <span class="math inline">\(U\)</span>는 독립이므로 <span class="math inline">\((R, U)\)</span>의 결합밀도는 <span class="math inline">\(r &gt; 0\)</span>, <span class="math inline">\(0 &lt; w &lt; 1\)</span>에서 <span class="math inline">\(f_{R,U}(r, w) = r e^{-r^2/2}\)</span>입니다.</p>
+<p>이제 <span class="math inline">\((x, y) = (r\cos(2\pi w),\, r\sin(2\pi w))\)</span>로 좌표를 바꿉니다. 이 변환은 측도가 <span class="math inline">\(0\)</span>인 반직선 하나를 뺀 평면 위로의 미분동형사상이고, 야코비 행렬식은 <span class="math display">\[\det\begin{pmatrix} \cos(2\pi w) &amp; -2\pi r\sin(2\pi w) \\ \sin(2\pi w) &amp; 2\pi r\cos(2\pi w)\end{pmatrix} = 2\pi r\]</span> 입니다. <span class="math inline">\(r^2 = x^2 + y^2\)</span>이므로 변수변환 공식에 의해 <span class="math inline">\((X, Y)\)</span>의 결합밀도는 <span class="math display">\[\frac{r e^{-r^2/2}}{2\pi r} = \frac{1}{2\pi}e^{-(x^2+y^2)/2} = \varphi(x)\,\varphi(y)\]</span> 입니다. 결합밀도가 표준정규 밀도 두 개의 곱이므로 <span class="math inline">\(X\)</span>와 <span class="math inline">\(Y\)</span>는 독립이고 각각 <span class="math inline">\(N(0,1)\)</span>을 따릅니다. 밀도의 변수변환과 독립성에 관한 사실은 <a href="../../../stats/measure-prob/index.html">측도론적 확률론</a>을 참고하시기 바랍니다.</p>
+</div>
+</div>
+</div>
+<p>1차원에서는 다룰 수 없던 <span class="math inline">\(\Phi^{-1}\)</span>을 차원을 하나 늘려서 피한 셈입니다.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> box_muller(n):</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    U, V <span class="op">=</span> np.random.rand(n), np.random.rand(n)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    R <span class="op">=</span> np.sqrt(<span class="op">-</span><span class="dv">2</span> <span class="op">*</span> np.log(<span class="dv">1</span> <span class="op">-</span> V))    <span class="co"># R² ~ Exp(1/2)</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> R <span class="op">*</span> np.cos(<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> U), R <span class="op">*</span> np.sin(<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> U)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>X, Y <span class="op">=</span> box_muller(<span class="dv">100_000</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"평균 (</span><span class="sc">{</span>X<span class="sc">.</span>mean()<span class="sc">:.4f}</span><span class="ss">, </span><span class="sc">{</span>Y<span class="sc">.</span>mean()<span class="sc">:.4f}</span><span class="ss">),  분산 (</span><span class="sc">{</span>X<span class="sc">.</span>var(ddof<span class="op">=</span><span class="dv">1</span>)<span class="sc">:.4f}</span><span class="ss">, </span><span class="sc">{</span>Y<span class="sc">.</span>var(ddof<span class="op">=</span><span class="dv">1</span>)<span class="sc">:.4f}</span><span class="ss">),  "</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"상관계수 </span><span class="sc">{</span>np<span class="sc">.</span>corrcoef(X, Y)[<span class="dv">0</span>, <span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(|X| ≤ 1.96) 추정 </span><span class="sc">{</span>np<span class="sc">.</span>mean(np.<span class="bu">abs</span>(X) <span class="op">&lt;=</span> <span class="fl">1.96</span>)<span class="sc">:.4f}</span><span class="ss"> (이론 0.9500)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>평균 (0.0048, -0.0026),  분산 (1.0012, 0.9989),  상관계수 0.0036
+P(|X| ≤ 1.96) 추정 0.9501 (이론 0.9500)</code></pre>
+<p>평균은 <span class="math inline">\(0\)</span>, 분산은 <span class="math inline">\(1\)</span>에 가깝고 두 좌표의 상관도 거의 없습니다. 일반적인 <span class="math inline">\(N(\mu, \sigma^2)\)</span>는 이 난수를 옮기고 늘려서 얻는데, 그 방법은 <a href="../../../stats/stochastic-simulation/02-transformation-methods/04-location-scale-truncation.html">2.4</a>에서 다룹니다.</p>
+</section>
+<section id="역함수가-없을-때-일반화-역함수" class="level2">
+<h2 class="anchored" data-anchor-id="역함수가-없을-때-일반화-역함수">역함수가 없을 때: 일반화 역함수</h2>
+<p>지금까지는 분포함수가 연속이고 순증가한다고 가정했습니다. 일반적인 분포함수는 두 가지 방식으로 이 가정을 어깁니다.</p>
+<ul>
+<li><strong>점프:</strong> 한 점 <span class="math inline">\(x\)</span>에 양의 확률이 몰려 있으면 분포함수가 거기서 뛰어오릅니다. 뛰어넘은 높이 <span class="math inline">\(u\)</span>에 대해서는 <span class="math inline">\(F(x) = u\)</span>인 <span class="math inline">\(x\)</span>가 없습니다.</li>
+<li><strong>평평한 구간:</strong> 확률이 없는 구간에서는 분포함수가 일정합니다. 그 높이 <span class="math inline">\(u\)</span>에 대해서는 <span class="math inline">\(F(x) = u\)</span>인 <span class="math inline">\(x\)</span>가 무수히 많습니다.</li>
+</ul>
+<p>두 경우 모두 “<span class="math inline">\(F(x)\)</span>가 처음으로 <span class="math inline">\(u\)</span> 이상이 되는 지점”을 고르면 해결됩니다.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>정의 2.1.4 (일반화 역함수)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>분포함수 <span class="math inline">\(F\)</span>와 <span class="math inline">\(0 &lt; u &lt; 1\)</span>에 대해 <span class="math display">\[F^{-1}(u) := \inf\{x \in \mathbb{R} : F(x) \ge u\}\]</span> 를 <span class="math inline">\(F\)</span>의 <strong>일반화 역함수</strong>(generalized inverse)라고 합니다.</p>
+</div>
+</div>
+<p><span class="math inline">\(F\)</span>가 <span class="math inline">\(\infty\)</span> 쪽에서 <span class="math inline">\(1\)</span>로, <span class="math inline">\(-\infty\)</span> 쪽에서 <span class="math inline">\(0\)</span>으로 가므로 이 집합은 공집합이 아니고 아래로 유계입니다. 따라서 <span class="math inline">\(F^{-1}(u)\)</span>는 항상 유한한 값입니다. <span class="math inline">\(F\)</span>가 연속이고 순증가하면 보통의 역함수와 일치합니다.</p>
+<p><img src="figures/generalized-inverse.png" class="img-fluid" style="width:80.0%" alt="점프와 평평한 구간이 있는 분포함수의 그래프. u = 0.2는 보통의 역함수처럼 x = 2/3으로, 점프 사이의 높이 u = 0.45는 점프가 일어나는 x = 1로, 평평한 높이 u = 0.8은 평평한 구간의 왼쪽 끝 x = 2로 옮겨진다."></p>
+<p>그림에서 점프의 높이 사이에 있는 <span class="math inline">\(u\)</span>는 모두 점프가 일어나는 점 <span class="math inline">\(x = 1\)</span>로 옮겨집니다. 점프의 높이가 <span class="math inline">\(0.3\)</span>이니, 균등난수를 넣으면 <span class="math inline">\(x = 1\)</span>에 정확히 확률 <span class="math inline">\(0.3\)</span>이 실립니다. 반대로 평평한 구간의 안쪽으로 옮겨지는 <span class="math inline">\(u\)</span>는 없습니다. 확률이 없는 곳에는 표본도 떨어지지 않는 것입니다.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>정리 2.1.5 (일반화된 역변환법)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>모든 <span class="math inline">\(x \in \mathbb{R}\)</span>과 <span class="math inline">\(u \in (0,1)\)</span>에 대해 <span class="math display">\[F^{-1}(u) \le x \iff u \le F(x)\]</span> 입니다. 따라서 <span class="math inline">\(U \sim U(0,1)\)</span>이면 <span class="math inline">\(X := F^{-1}(U)\)</span>의 분포함수는 <span class="math inline">\(F\)</span>입니다.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>증명
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(A_u := \{x : F(x) \ge u\}\)</span>, <span class="math inline">\(q := F^{-1}(u) = \inf A_u\)</span>로 둡니다.</p>
+<p><strong>하한이 집합에 속합니다.</strong> 하한의 정의에 의해 <span class="math inline">\(q \le y_n &lt; q + 1/n\)</span>인 <span class="math inline">\(y_n \in A_u\)</span>를 고를 수 있습니다. <span class="math inline">\(y_n\)</span>은 <span class="math inline">\(q\)</span> 이상이면서 <span class="math inline">\(q\)</span>로 수렴하므로, <span class="math inline">\(F\)</span>의 오른쪽 연속성에 의해 <span class="math inline">\(F(q) = \lim_n F(y_n) \ge u\)</span>입니다.</p>
+<p><strong>동치.</strong> <span class="math inline">\(u \le F(x)\)</span>이면 <span class="math inline">\(x \in A_u\)</span>이므로 <span class="math inline">\(q \le x\)</span>입니다. 거꾸로 <span class="math inline">\(q \le x\)</span>이면 <span class="math inline">\(F\)</span>가 단조증가하므로 <span class="math inline">\(F(x) \ge F(q) \ge u\)</span>입니다.</p>
+<p><strong>분포.</strong> <span class="math inline">\(F^{-1}\)</span>은 단조증가하므로 가측이고, <span class="math inline">\(X\)</span>는 확률변수입니다. 동치에 <span class="math inline">\(u = U\)</span>를 넣으면 <span class="math display">\[\mathbb{P}(X \le x) = \mathbb{P}(U \le F(x)) = F(x)\]</span> 입니다. <span class="math inline">\(U \in (0,1)\)</span>은 확률 <span class="math inline">\(1\)</span>로 성립하므로 끝점은 무시해도 됩니다.</p>
+</div>
+</div>
+</div>
+<p>이 정리 하나로 연속분포, 이산분포, 둘이 섞인 분포를 모두 다룰 수 있습니다. 섞인 분포의 예를 하나 보겠습니다.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>예제 2.1.6 (자기부담금이 있는 보험)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>손해액이 <span class="math inline">\(L \sim \mathrm{Exp}(1)\)</span>이고 자기부담금이 <span class="math inline">\(d &gt; 0\)</span>이면, 보험사가 내는 금액은 <span class="math inline">\(X := \max(L - d, 0)\)</span>입니다. 손해가 자기부담금 이하이면 한 푼도 내지 않으므로 <span class="math display">\[\mathbb{P}(X = 0) = 1 - e^{-d}, \qquad F_X(x) = 1 - e^{-(x+d)} \quad (x \ge 0)\]</span> 이고 <span class="math inline">\(x &lt; 0\)</span>에서는 <span class="math inline">\(F_X(x) = 0\)</span>입니다. <span class="math inline">\(0\)</span>에서 점프가 있는 분포입니다. 일반화 역함수를 구하면 <span class="math display">\[F_X^{-1}(u) = \begin{cases} 0, &amp; 0 &lt; u \le 1 - e^{-d}, \\ -\log(1 - u) - d, &amp; 1 - e^{-d} &lt; u &lt; 1 \end{cases}\]</span> 입니다.</p>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> <span class="fl">0.5</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>U <span class="op">=</span> np.random.rand(<span class="dv">100_000</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.where(U <span class="op">&lt;=</span> <span class="dv">1</span> <span class="op">-</span> np.exp(<span class="op">-</span>d), <span class="fl">0.0</span>, <span class="op">-</span>np.log(<span class="dv">1</span> <span class="op">-</span> U) <span class="op">-</span> d)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X = 0) 추정 </span><span class="sc">{</span>np<span class="sc">.</span>mean(X <span class="op">==</span> <span class="dv">0</span>)<span class="sc">:.4f}</span><span class="ss"> (이론 </span><span class="sc">{</span><span class="dv">1</span> <span class="op">-</span> np<span class="sc">.</span>exp(<span class="op">-</span>d)<span class="sc">:.4f}</span><span class="ss">)"</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"평균 지급액 </span><span class="sc">{</span>X<span class="sc">.</span>mean()<span class="sc">:.4f}</span><span class="ss"> (이론 </span><span class="sc">{</span>np<span class="sc">.</span>exp(<span class="op">-</span>d)<span class="sc">:.4f}</span><span class="ss">)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>P(X = 0) 추정 0.3907 (이론 0.3935)
+평균 지급액 0.6090 (이론 0.6065)</code></pre>
+<p>반대 방향은 어떨까요? <span class="math inline">\(X\)</span>의 분포함수가 <span class="math inline">\(F\)</span>일 때 <span class="math inline">\(F(X)\)</span>가 균등분포를 따르는 것은 <span class="math inline">\(F\)</span>가 <strong>연속일 때</strong>입니다. 이것을 확률적분변환(probability integral transform)이라고 합니다. 위의 예처럼 점프가 있으면 <span class="math inline">\(F(X)\)</span>가 한 값에 양의 확률을 가지므로 균등분포가 될 수 없습니다.</p>
+</section>
+<section id="같은-균등난수로-두-분포-만들기" class="level2">
+<h2 class="anchored" data-anchor-id="같은-균등난수로-두-분포-만들기">같은 균등난수로 두 분포 만들기</h2>
+<p>분포함수가 <span class="math inline">\(F\)</span>와 <span class="math inline">\(G\)</span>인 두 확률변수를 같은 균등난수로 만들어 봅시다. <span class="math display">\[X := F^{-1}(U), \qquad Y := G^{-1}(U)\]</span> 각각의 분포는 원하는 대로이지만 <span class="math inline">\(X\)</span>와 <span class="math inline">\(Y\)</span>는 독립이 아닙니다. 이렇게 각자의 분포를 유지하면서 두 확률변수를 한 확률공간 위에 함께 만드는 것을 <strong>커플링</strong>(coupling)이라고 합니다.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>명제 2.1.7 (단조 분위수 커플링)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>모든 <span class="math inline">\(x\)</span>에서 <span class="math inline">\(F(x) \le G(x)\)</span>이면 위의 <span class="math inline">\(X, Y\)</span>에 대해 거의 확실하게 <span class="math inline">\(X \ge Y\)</span>입니다. 거꾸로 분포함수가 <span class="math inline">\(F\)</span>, <span class="math inline">\(G\)</span>인 확률변수 <span class="math inline">\(X, Y\)</span>가 한 확률공간 위에 있고 거의 확실하게 <span class="math inline">\(X \ge Y\)</span>이면, 모든 <span class="math inline">\(x\)</span>에서 <span class="math inline">\(F(x) \le G(x)\)</span>입니다.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>증명
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(F \le G\)</span>이면 <span class="math inline">\(\{x : F(x) \ge u\} \subseteq \{x : G(x) \ge u\}\)</span>입니다. 작은 집합의 하한은 큰 집합의 하한보다 작을 수 없으므로 모든 <span class="math inline">\(u \in (0,1)\)</span>에서 <span class="math inline">\(F^{-1}(u) \ge G^{-1}(u)\)</span>입니다. 거꾸로 거의 확실하게 <span class="math inline">\(X \ge Y\)</span>이면 <span class="math inline">\(\{X \le x\}\)</span>는 확률 <span class="math inline">\(0\)</span>인 집합을 빼고 <span class="math inline">\(\{Y \le x\}\)</span>에 포함되므로 <span class="math inline">\(F(x) \le G(x)\)</span>입니다.</p>
+</div>
+</div>
+</div>
+<p><span class="math inline">\(F \le G\)</span>는 <span class="math inline">\(X\)</span>가 <span class="math inline">\(x\)</span> 이하일 확률이 <span class="math inline">\(Y\)</span>보다 항상 작거나 같다는 뜻입니다. 이때 <span class="math inline">\(X\)</span>가 <span class="math inline">\(Y\)</span>를 확률적으로 지배한다(stochastically dominates)고 합니다. 같은 균등난수를 쓰면 분포 사이의 이 대소 관계가 <strong>표본 하나하나에서</strong> 실현됩니다. <span class="math inline">\(\mathrm{Exp}(1)\)</span>과 <span class="math inline">\(\mathrm{Exp}(2)\)</span>로 확인해 보겠습니다.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="dv">100_000</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>U <span class="op">=</span> np.random.rand(n)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> <span class="op">-</span>np.log(<span class="dv">1</span> <span class="op">-</span> U) <span class="op">/</span> <span class="fl">1.0</span>                       <span class="co"># Exp(1)</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>Y <span class="op">=</span> <span class="op">-</span>np.log(<span class="dv">1</span> <span class="op">-</span> U) <span class="op">/</span> <span class="fl">2.0</span>                       <span class="co"># Exp(2), 같은 U</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>Y_ind <span class="op">=</span> <span class="op">-</span>np.log(<span class="dv">1</span> <span class="op">-</span> np.random.rand(n)) <span class="op">/</span> <span class="fl">2.0</span>   <span class="co"># Exp(2), 독립인 U</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"같은 U:    P(X &lt; Y) = </span><span class="sc">{</span>np<span class="sc">.</span>mean(X <span class="op">&lt;</span> Y)<span class="sc">:.4f}</span><span class="ss">,   Var(X - Y) 추정 </span><span class="sc">{</span>np<span class="sc">.</span>var(X <span class="op">-</span> Y, ddof<span class="op">=</span><span class="dv">1</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"독립인 U:  P(X &lt; Y) = </span><span class="sc">{</span>np<span class="sc">.</span>mean(X <span class="op">&lt;</span> Y_ind)<span class="sc">:.4f}</span><span class="ss">,   Var(X - Y) 추정 </span><span class="sc">{</span>np<span class="sc">.</span>var(X <span class="op">-</span> Y_ind, ddof<span class="op">=</span><span class="dv">1</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>같은 U:    P(X &lt; Y) = 0.0000,   Var(X - Y) 추정 0.2478
+독립인 U:  P(X &lt; Y) = 0.3337,   Var(X - Y) 추정 1.2430</code></pre>
+<p>같은 <span class="math inline">\(U\)</span>를 쓰면 순서가 한 번도 뒤집히지 않고, 독립으로 만들면 약 <span class="math inline">\(1/3\)</span>의 확률로 뒤집힙니다. 두 경우 <span class="math inline">\(X\)</span>와 <span class="math inline">\(Y\)</span> 각각의 분포는 똑같고, 달라진 것은 둘을 묶는 방식뿐입니다.</p>
+<p>분산도 크게 다릅니다. 같은 <span class="math inline">\(U\)</span>이면 <span class="math inline">\(X - Y = X/2\)</span>이므로 <span class="math inline">\(\operatorname{Var}(X - Y) = 1/4\)</span>이고, 독립이면 <span class="math inline">\(\operatorname{Var}(X) + \operatorname{Var}(Y) = 5/4\)</span>입니다. 그래서 두 시스템의 평균 <strong>차이</strong>를 추정할 때 같은 난수를 넣으면 추정값이 훨씬 안정될 수 있습니다. 공통 난수(common random numbers)라고 부르는 이 아이디어는 8장에서 미분을 추정할 때 다시 등장합니다.</p>
+</section>
+<section id="준난수를-변환하면" class="level2">
+<h2 class="anchored" data-anchor-id="준난수를-변환하면">준난수를 변환하면</h2>
+<p>균등난수 대신 <a href="../../../stats/stochastic-simulation/01-monte-carlo/05-quasi-random.html">1.5</a>의 준난수 <span class="math inline">\(u_1, \ldots, u_N \in (0,1)\)</span>을 넣고 <span class="math inline">\(x_i := F^{-1}(u_i)\)</span>로 두면 어떨까요? 정리 2.1.5의 동치에 의해 <span class="math display">\[\frac{1}{N}\sum_{i \le N}\mathbf{1}_{\{x_i \le x\}} = \frac{1}{N}\sum_{i \le N}\mathbf{1}_{\{u_i \le F(x)\}}\]</span> 이고, 오른쪽은 입력 점 중 <span class="math inline">\(F(x)\)</span> 이하인 것의 비율입니다. 입력이 고르면 이 비율은 <span class="math inline">\(F(x)\)</span>에 가깝고, 그 차이는 어느 <span class="math inline">\(x\)</span>에서도 스타 불일치도 <span class="math inline">\(D_N^*(u_1, \ldots, u_N)\)</span>을 넘지 않습니다. 변환한 점들의 분포도 그만큼 목표 분포에 가깝다는 뜻입니다.</p>
+<p>다만 이것이 변환한 점으로 계산한 <strong>적분</strong>까지 정확하다는 보장은 아닙니다. <span class="math inline">\(\mathbb{E}(h(X))\)</span>를 계산하는 것은 <span class="math inline">\([0,1]\)</span>에서 <span class="math inline">\(h \circ F^{-1}\)</span>을 적분하는 것과 같고, 콕스마 부등식의 상한에는 이 합성함수의 변동이 들어갑니다. 지수분포의 <span class="math inline">\(F^{-1}(u) = -\log(1 - u)\)</span>처럼 끝에서 발산하는 함수가 들어가면 변동이 무한대가 될 수 있습니다.</p>
+</section>
+<section id="정리" class="level2">
+<h2 class="anchored" data-anchor-id="정리">정리</h2>
+<ul>
+<li>분포함수 <span class="math inline">\(F\)</span>의 역함수에 균등난수를 넣으면 <span class="math inline">\(F\)</span>를 따르는 난수가 나옵니다. 지수분포는 <span class="math inline">\(-\log(1-U)/\lambda\)</span>입니다.</li>
+<li>정규분포는 2차원의 회전 대칭을 이용하는 Box–Muller 방법으로 두 개씩 만듭니다.</li>
+<li>일반화 역함수를 쓰면 점프나 평평한 구간이 있어도 역변환법이 성립합니다. 핵심은 <span class="math inline">\(F^{-1}(u) \le x \iff u \le F(x)\)</span>입니다.</li>
+<li>같은 균등난수로 두 분포를 만들면 분포 사이의 대소 관계가 표본마다 실현되고, 차이의 분산이 줄어들 수 있습니다.</li>
+</ul>
+<p>지금까지는 <strong>알고 있는</strong> 분포함수를 거꾸로 따라갔습니다. 분포를 모르고 표본만 있을 때, 표본으로 만든 분포함수를 거꾸로 따라가면 무엇을 얻을까요? 다음 글에서 살펴봅니다.</p>
+<hr>
+<section id="연결되는-개념" class="level3">
+<h3 class="anchored" data-anchor-id="연결되는-개념">연결되는 개념</h3>
+<ul>
+<li><span class="math inline">\(\leftarrow\)</span> <strong>이전 개념:</strong> <a href="../../../stats/stochastic-simulation/02-transformation-methods/index.html">2장 소개: 역변환 샘플링</a></li>
+<li><span class="math inline">\(\rightarrow\)</span> <strong>다음 개념:</strong> <a href="../../../stats/stochastic-simulation/02-transformation-methods/02-quantile-estimation.html">2.2 경험 분위수와 분위수 추정</a></li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const categoryLinks = {
+    "수학": "/math/index.html",
+    "확률과 통계": "/stats/index.html",
+    "컴퓨터 공학": "/cs/index.html",
+    "데이터 사이언스·AI": "/ds-ai/index.html",
+    "경영/경제": "/biz-econ/index.html",
+    "의학통계·바이오메트리": "/biostat/index.html"
+  };
+  document.querySelectorAll('.navbar-nav .nav-item.dropdown > a.nav-link').forEach(function(el) {
+    const label = el.textContent.trim();
+    if (categoryLinks[label]) {
+      el.setAttribute('href', categoryLinks[label]);
+      el.addEventListener('click', function(e) {
+        if (window.innerWidth >= 992) {
+          window.location.href = categoryLinks[label];
+        }
+      });
+    }
+  });
+
+  /* ---------------------------------------------------------------
+     메가 메뉴: 드롭다운을 그룹(헤더 단위)별 가로 열로 재배치
+     - 첫 헤더 이전 항목(예: "전체 과목 보기")은 상단 한 줄로
+     - 한 그룹의 과목이 MAX_ROWS 개를 넘으면 그 그룹 안에서 열을 나눔
+     --------------------------------------------------------------- */
+  const MAX_ROWS = 7;      // 한 열에 들어갈 최대 과목 수
+  const EDGE = 16;         // 화면 가장자리 여백(px)
+
+  document.querySelectorAll('.navbar .nav-item.dropdown > .dropdown-menu').forEach(function(menu) {
+    const items = Array.from(menu.children);
+    if (items.filter(function(li) { return li.classList.contains('dropdown-header'); }).length < 2) return;
+
+    const top = document.createElement('li');
+    top.className = 'mega-top';
+    const groupsWrap = document.createElement('li');
+    groupsWrap.className = 'mega-groups';
+
+    let current = null;
+    items.forEach(function(li) {
+      if (li.querySelector('.dropdown-divider')) { li.remove(); return; }
+      if (li.classList.contains('dropdown-header')) {
+        const group = document.createElement('div');
+        group.className = 'mega-group';
+        const header = document.createElement('div');
+        header.className = 'dropdown-header';
+        header.textContent = li.textContent.trim();
+        const list = document.createElement('ul');
+        list.className = 'mega-items';
+        group.appendChild(header);
+        group.appendChild(list);
+        groupsWrap.appendChild(group);
+        current = list;
+        li.remove();
+        return;
+      }
+      if (current) {
+        current.appendChild(li);
+      } else {
+        top.appendChild(li.querySelector('a') || li);
+        li.remove();
+      }
+    });
+
+    groupsWrap.querySelectorAll('.mega-items').forEach(function(list) {
+      const n = list.children.length;
+      const cols = Math.max(1, Math.ceil(n / MAX_ROWS));
+      list.style.setProperty('--mega-rows', Math.ceil(n / cols));
+    });
+
+    menu.innerHTML = '';
+    if (top.children.length) menu.appendChild(top);
+    menu.appendChild(groupsWrap);
+    menu.classList.add('mega-menu');
+  });
+
+  /* 펼친 메뉴가 화면 오른쪽 밖으로 나가지 않도록 위치 보정 */
+  function fitToViewport(menu) {
+    if (window.innerWidth < 992) { menu.style.left = ''; return; }
+    menu.style.left = '0px';
+    const rect = menu.getBoundingClientRect();
+    if (rect.width === 0) return;
+    let shift = 0;
+    const overflow = rect.right - (window.innerWidth - EDGE);
+    if (overflow > 0) shift = -overflow;
+    if (rect.left + shift < EDGE) shift = EDGE - rect.left;
+    menu.style.left = shift + 'px';
+  }
+
+  document.querySelectorAll('.navbar .nav-item.dropdown').forEach(function(item) {
+    const menu = item.querySelector(':scope > .dropdown-menu.mega-menu');
+    if (!menu) return;
+    const fit = function() { requestAnimationFrame(function() { fitToViewport(menu); }); };
+    item.addEventListener('mouseenter', fit);
+    item.addEventListener('focusin', fit);
+    item.addEventListener('shown.bs.dropdown', fit);
+  });
+});
+</script>
+<script>
+/* 좌측 사이드바 맨 위 과목명: "한국어(English)" → 한국어 / English 두 줄로 나눠 표시 */
+document.addEventListener("DOMContentLoaded", function () {
+  var el = document.querySelector("#quarto-sidebar .sidebar-menu-container > ul > li > .sidebar-item-container .menu-text, #quarto-sidebar .sidebar-menu-container > ul > li > .sidebar-item-text .menu-text");
+  if (!el) return;
+  var m = el.textContent.trim().match(/^(.+?)\s*\((.+)\)$/);
+  if (!m) return;
+  el.textContent = m[1];
+  var en = document.createElement("span");
+  en.className = "menu-subtitle";
+  en.textContent = m[2];
+  el.appendChild(en);
+});
+</script>
+
+<script>
+/* open-first-part: 과목 소개 글을 보고 있으면 사이드바의 첫 번째 부를 펼쳐 둠 */
+document.addEventListener("DOMContentLoaded", function () {
+  var root = document.querySelector("#quarto-sidebar .sidebar-menu-container > ul > li");
+  if (!root || !root.querySelector(":scope > .sidebar-item-container > a.active")) return;
+  var label = root.querySelector(":scope > .depth1 > li > .sidebar-item-container > a.sidebar-item-text:not([href])");
+  if (!label) return;
+  var part = label.closest("li");
+  part.querySelector(":scope > ul").classList.add("show");
+  part.querySelectorAll(':scope > .sidebar-item-container > [data-bs-toggle="collapse"]').forEach(function (a) {
+    a.classList.remove("collapsed");
+    a.setAttribute("aria-expanded", "true");
+  });
+});
+</script>
+<script data-goatcounter="https://xkwhd1557.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/xkwhd1557\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../../stats/stochastic-simulation/02-transformation-methods/index.html" class="pagination-link" aria-label="2 역변환 샘플링">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">2 역변환 샘플링</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../../stats/stochastic-simulation/02-transformation-methods/02-quantile-estimation.html" class="pagination-link" aria-label="2.2 경험 분위수와 분위수 추정">
+        <span class="nav-page-text">2.2 경험 분위수와 분위수 추정</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 xkwhd1557 · 글은 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko">CC BY-NC-ND 4.0</a>에 따라 이용할 수 있습니다.<br> <a href="../../../privacy.html">개인정보 처리방침</a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

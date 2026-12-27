@@ -73,6 +73,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
+<link href="../../stats/measure-prob/01-sigma-algebras-and-measures/index.html" rel="next">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -83,7 +84,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-80faba0d91968c4d729cc309e4edd5f8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-a49f9dcd2cee84608714aac2541b67f9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -728,8 +729,47 @@ window.Quarto = {
       </div>
       <ul id="" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item sidebar-item-section">
-      <span class="sidebar-item-text sidebar-link text-start">
- <span class="menu-text">1부 측도와 적분</span></span>
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">1부 측도와 적분</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../stats/measure-prob/01-sigma-algebras-and-measures/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 σ-대수와 측도</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="false" aria-label="Toggle section: 1 σ-대수와 측도">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../stats/measure-prob/01-sigma-algebras-and-measures/01-measure-problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.1 측도 문제</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../stats/measure-prob/01-sigma-algebras-and-measures/02-sigma-algebras.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.2 σ-대수와 생성된 σ-대수</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../stats/measure-prob/01-sigma-algebras-and-measures/03-measures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.3 측도와 그 성질</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../stats/measure-prob/01-sigma-algebras-and-measures/04-dynkin-uniqueness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.4 π-λ 정리와 측도의 유일성</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
   </li>
           <li class="sidebar-item sidebar-item-section">
       <span class="sidebar-item-text sidebar-link text-start">
@@ -761,7 +801,7 @@ window.Quarto = {
   <ul>
   <li><a href="#값이-정해진-수열과-까-보기-전에는-모르는-수열" id="toc-값이-정해진-수열과-까-보기-전에는-모르는-수열" class="nav-link active" data-scroll-target="#값이-정해진-수열과-까-보기-전에는-모르는-수열">값이 정해진 수열과 까 보기 전에는 모르는 수열</a></li>
   <li><a href="#확률을-넓이로-정의하려다-생긴-문제" id="toc-확률을-넓이로-정의하려다-생긴-문제" class="nav-link" data-scroll-target="#확률을-넓이로-정의하려다-생긴-문제">확률을 넓이로 정의하려다 생긴 문제</a></li>
-  <li><a href="#운전하는-데-엔진의-원리까지-알아야-할까" id="toc-운전하는-데-엔진의-원리까지-알아야-할까" class="nav-link" data-scroll-target="#운전하는-데-엔진의-원리까지-알아야-할까">운전하는 데 엔진의 원리까지 알아야 할까</a></li>
+  <li><a href="#확률을-위해서는-측도론은-필수인가" id="toc-확률을-위해서는-측도론은-필수인가" class="nav-link" data-scroll-target="#확률을-위해서는-측도론은-필수인가">확률을 위해서는 측도론은 필수인가?</a></li>
   <li><a href="#이-과목의-구성" id="toc-이-과목의-구성" class="nav-link" data-scroll-target="#이-과목의-구성">이 과목의 구성</a>
   <ul class="collapse">
   <li><a href="#부-측도와-적분" id="toc-부-측도와-적분" class="nav-link" data-scroll-target="#부-측도와-적분">1부 측도와 적분</a></li>
@@ -851,10 +891,10 @@ window.Quarto = {
 <p>같은 문제는 해석학 쪽에서도 따로 불거지고 있었습니다. 리만 적분은 구간을 잘게 나누어 “밑변의 길이 × 높이”인 직사각형들을 더하는 방식이라, 밑변이 구간일 때만 제대로 작동합니다. 구멍이 숭숭 뚫린 집합 위에서 적분하려고 하면 밑변의 길이를 무엇으로 정해야 할지부터 막힙니다. 그래서 수학자들은 한 걸음 물러나 근본적인 질문을 던졌습니다. 실수의 <strong>모든</strong> 부분집합에 “길이”를 줄 수 있을까? 다만 그 길이는 우리가 직관적으로 기대하는 성질을 갖춰야 합니다. 구간 <span class="math inline">\([a, b]\)</span>의 길이는 <span class="math inline">\(b - a\)</span>여야 하고, 겹치지 않는 조각들의 길이는 더해져야 하며, 집합을 평행이동해도 길이가 변하지 않아야 합니다. 이 질문을 <strong>측도 문제</strong>(measure problem)라고 합니다.</p>
 <p>결론부터 말하면, 그런 길이는 존재하지 않습니다. 1905년 비탈리(Giuseppe Vitali)는 이 성질들을 모두 만족하는 길이를 줄 수 없는 실수의 부분집합을 직접 만들어 보였습니다.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> 이 사실은 확률론에 곧바로 문제를 일으킵니다. 넓이로 확률을 정의한다면, 넓이를 잴 수 없는 사건에는 확률을 줄 수 없기 때문입니다.</p>
 <p>해결책은 “모든 집합”이라는 욕심을 내려놓는 데서 나왔습니다. 모든 집합의 길이를 잴 수는 없지만, 우리가 실제로 다루고 싶은 집합들, 즉 구간과 그것들을 셀 수 있을 만큼 합치고 빼서 만들 수 있는 집합들의 길이는 문제없이 잴 수 있습니다. 그렇다면 <strong>어떤 집합들을 잴 것인지</strong>를 먼저 정하고, 그 집합들 위에서만 길이를 정의하면 됩니다. 르베그(Henri Lebesgue)는 이런 생각으로 길이와 적분의 이론을 새로 세웠고,<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> 이것이 오늘날의 측도론이 되었습니다.</p>
-<p>확률론에서도 다른 길이 시도되었습니다. 실험을 한없이 반복했을 때 사건이 일어나는 비율의 극한을 확률로 정의하자는 생각이었습니다. 직관적으로는 그럴듯하지만, 그 극한이 왜, 언제 존재하는지에 답하기가 어려웠고, 반복할 수 없는 일의 확률에는 쓸 수도 없었습니다. 결국 1933년 콜모고로프(Andrey Kolmogorov)가 확률을 “전체의 크기가 1인 측도”로 정의하면서 논쟁이 정리되었습니다.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> 이 정의는 고전적 확률과 기하학적 확률을 모두 특수한 경우로 품을 뿐 아니라, 측도론이 그동안 쌓아 온 도구를 확률론이 그대로 쓸 수 있게 해 주었습니다. 이 과목의 이름에 “측도론적”이라는 말이 붙는 이유가 여기에 있습니다.</p>
+<p>확률론계에서도 다른 길이 시도되었습니다. 실험을 한없이 반복했을 때 사건이 일어나는 비율의 극한을 확률로 정의하자는 생각이었습니다. 직관적으로는 그럴듯하지만, 그 극한이 왜, 언제 존재하는지에 답하기가 어려웠고, 반복할 수 없는 일의 확률에는 쓸 수도 없었습니다. 결국 1933년 콜모고로프(Andrey Kolmogorov)가 확률을 “전체의 크기가 1인 측도”로 정의하면서 논쟁이 정리되었습니다.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> 이 정의는 고전적 확률과 기하학적 확률을 모두 특수한 경우로 품을 뿐 아니라, 측도론이 그동안 쌓아 온 도구를 확률론이 그대로 쓸 수 있게 해 주었습니다. 이 과목의 이름에 “측도론적”이라는 말이 붙는 이유가 여기에 있습니다.</p>
 </section>
-<section id="운전하는-데-엔진의-원리까지-알아야-할까" class="level2">
-<h2 class="anchored" data-anchor-id="운전하는-데-엔진의-원리까지-알아야-할까">운전하는 데 엔진의 원리까지 알아야 할까</h2>
+<section id="확률을-위해서는-측도론은-필수인가" class="level2">
+<h2 class="anchored" data-anchor-id="확률을-위해서는-측도론은-필수인가">확률을 위해서는 측도론은 필수인가?</h2>
 <p>그렇다면 확률을 다루는 모든 사람이 측도론을 알아야 할까요? 솔직히 말하면 그렇지는 않습니다.</p>
 <p>자동차를 운전하는 데에는 엔진이 어떻게 돌아가는지 몰라도 됩니다. 핸들을 돌리면 방향이 바뀌고 페달을 밟으면 속도가 붙는다는 것만 알면 충분히 운전할 수 있습니다. 확률도 마찬가지입니다. 확률을 계산하고, 기대값과 분산을 구하고, 중심극한정리로 오차를 어림하고, 시뮬레이션을 돌리는 일은 측도론 없이도 대부분 해낼 수 있습니다. 실제로 통계학, 공학, 경제학에서 확률을 다루는 많은 사람들이 측도론을 따로 배우지 않고도 훌륭하게 일합니다.</p>
 <p>하지만 자동차가 <strong>왜</strong> 그렇게 움직이는지 이해하고 싶다면, 혹은 엔진을 고치거나 새로 설계하고 싶다면 이야기가 달라집니다. 그때는 엔진의 작동 방식을 알아야 합니다. 확률론에서 그런 질문들은 이런 것들입니다.</p>
@@ -865,7 +905,7 @@ window.Quarto = {
 <li>연속확률변수에서는 한 점의 확률이 0인데, “<span class="math inline">\(Y = y\)</span>라는 조건에서의 <span class="math inline">\(X\)</span>의 분포”는 어떻게 정의할 수 있을까요?</li>
 <li>확률변수의 수열이 “수렴한다”는 말에는 왜 여러 가지 뜻이 있고, 그 뜻들은 서로 어떤 관계일까요?</li>
 </ul>
-<p>이런 질문에 엄밀하게 답하려면 측도론의 언어가 꼭 필요합니다. 그리고 이 질문들은 확률해석학, 마르코프 연쇄 몬테카를로, 점근 통계학처럼 확률을 깊이 쓰는 분야로 갈수록 피할 수 없게 됩니다. 이 과목은 운전법이 아니라 엔진의 원리를 배우는 과목입니다.</p>
+<p>이런 질문에 엄밀하게 답하려면 측도론의 언어가 꼭 필요합니다. 그리고 이 질문들은 확률해석학, 마르코프 연쇄 몬테카를로, 점근 통계학처럼 확률을 깊이 쓰는 분야로 갈수록 피할 수 없게 됩니다. 이 과목은 운전법이 아니라 엔진의 원리를 배우는 과목으로, 운전을 잘 하기 위해선(확률을 응용) 비교적 중요하지 않을 수 있으나, 왜 운전이 가능한건지를 이해하여 다음 단계로 나아가기 위해서는 필수적인 과목입니다.</p>
 </section>
 <section id="이-과목의-구성" class="level2">
 <h2 class="anchored" data-anchor-id="이-과목의-구성">이 과목의 구성</h2>
@@ -880,7 +920,7 @@ window.Quarto = {
 </section>
 <section id="부-극한정리" class="level3">
 <h3 class="anchored" data-anchor-id="부-극한정리">3부 극한정리</h3>
-<p>같은 실험을 한없이 반복하면 무슨 일이 생기는지를 다루는 부로, 확률론의 고전적인 중심부입니다. <strong>마르코프 부등식</strong>과 <strong>체비셰프 부등식</strong> 같은 확률 부등식, <strong>보렐-칸텔리 보조정리</strong>와 <strong>0-1 법칙</strong>에서 시작해, 확률변수가 “수렴한다”는 말의 네 가지 뜻(<strong>거의 확실한 수렴</strong>, <strong>확률수렴</strong>, <strong>평균수렴</strong>, <strong>분포수렴</strong>)을 정리합니다. 그 위에서 <strong>큰 수의 법칙</strong>, <strong>약수렴</strong>과 <strong>특성함수</strong>, 그리고 <strong>중심극한정리</strong>를 증명하고, 정규근사가 얼마나 정확한지를 말하는 <strong>베리-에센 정리</strong>와 <strong>반복 로그 법칙</strong>까지 나아갑니다. <strong>균등 적분가능성</strong>과, 드물게 일어나는 일의 확률이 얼마나 빨리 작아지는지를 다루는 <strong>큰 편차</strong> 이론(<strong>체르노프 부등식</strong>, <strong>호에프딩 부등식</strong>, <strong>크라메르 정리</strong>)으로 3부를 마칩니다.</p>
+<p>같은 실험을 한없이 반복하면 무슨 일이 생기는지를 다루는 부로, 확률론의 고전적인 중심부입니다. <strong>마르코프 부등식</strong>과 <strong>체비셰프 부등식</strong> 같은 확률 부등식, <strong>보렐-칸텔리 보조정리</strong>와 <strong>0-1 법칙</strong>에서 시작해, 확률변수가 “수렴한다”는 말의 네 가지 뜻(<strong>거의 확실한 수렴</strong>, <strong>확률수렴</strong>, <strong>평균수렴</strong>, <strong>분포수렴</strong>)을 정리합니다. 그 위에서 <strong>큰 수의 법칙</strong>, <strong>약수렴</strong>과 <strong>특성함수</strong>, 그리고 <strong>중심극한정리</strong>를 증명하고, 정규근사가 얼마나 정확한지를 말하는 <strong>베리-에센 정리</strong>와 <strong>반복 로그 법칙</strong>까지 나아갑니다. <strong>균등 적분가능성</strong>과, 드물게 일어나는 일의 확률이 얼마나 빨리 작아지는지를 다루는 <strong>큰 편차</strong>* 이론(Large Deviation Theory)에서 중요한 부등식들(<strong>체르노프 부등식</strong>, <strong>호에프딩 부등식</strong>, <strong>크라메르 정리</strong>)로 3부를 마칩니다.</p>
 </section>
 <section id="부-조건부-기대값과-마틴게일" class="level3">
 <h3 class="anchored" data-anchor-id="부-조건부-기대값과-마틴게일">4부 조건부 기대값과 마틴게일</h3>
@@ -930,7 +970,7 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="연결되는-개념">연결되는 개념</h3>
 <ul>
 <li><span class="math inline">\(\leftarrow\)</span> <strong>이전 개념:</strong> <a href="../../stats/index.html">과목 전체 목차</a></li>
-<li><span class="math inline">\(\rightarrow\)</span> <strong>다음 개념:</strong> 1 σ-대수와 측도 (추후 작성 예정)</li>
+<li><span class="math inline">\(\rightarrow\)</span> <strong>다음 개념:</strong> <a href="../../stats/measure-prob/01-sigma-algebras-and-measures/index.html">1 σ-대수와 측도</a></li>
 </ul>
 
 
@@ -1059,6 +1099,22 @@ document.addEventListener("DOMContentLoaded", function () {
   en.className = "menu-subtitle";
   en.textContent = m[2];
   el.appendChild(en);
+});
+</script>
+
+<script>
+/* open-first-part: 과목 소개 글을 보고 있으면 사이드바의 첫 번째 부를 펼쳐 둠 */
+document.addEventListener("DOMContentLoaded", function () {
+  var root = document.querySelector("#quarto-sidebar .sidebar-menu-container > ul > li");
+  if (!root || !root.querySelector(":scope > .sidebar-item-container > a.active")) return;
+  var label = root.querySelector(":scope > .depth1 > li > .sidebar-item-container > a.sidebar-item-text:not([href])");
+  if (!label) return;
+  var part = label.closest("li");
+  part.querySelector(":scope > ul").classList.add("show");
+  part.querySelectorAll(':scope > .sidebar-item-container > [data-bs-toggle="collapse"]').forEach(function (a) {
+    a.classList.remove("collapsed");
+    a.setAttribute("aria-expanded", "true");
+  });
 });
 </script>
 <script data-goatcounter="https://xkwhd1557.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
@@ -1538,6 +1594,15 @@ document.addEventListener("DOMContentLoaded", function () {
   <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../stats/measure-prob/01-sigma-algebras-and-measures/index.html" class="pagination-link" aria-label="1 σ-대수와 측도">
+        <span class="nav-page-text">1 σ-대수와 측도</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
